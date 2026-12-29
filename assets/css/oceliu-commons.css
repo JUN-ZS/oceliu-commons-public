@@ -441,6 +441,42 @@
       padding: 16px;
     }
 
+    /* Dense evidence tables stay scrollable inside their own region on small screens. */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .table-wrap table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      border-spacing: 0;
+    }
+    .table-wrap th,
+    .table-wrap td {
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-wrap th {
+      color: var(--gold);
+      font-size: 12.5px;
+      background: rgba(214, 178, 94, 0.07);
+    }
+    .table-wrap td {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .table-wrap td code {
+      overflow-wrap: anywhere;
+    }
+
     /* Works: Continuous Chain & Poison Weed Cards */
     .flow-strip {
       display: grid;
