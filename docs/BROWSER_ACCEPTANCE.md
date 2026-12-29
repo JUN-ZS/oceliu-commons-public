@@ -22,7 +22,7 @@ The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to 
 - Spore draft follows oceliu.local_spore_draft.v1, retains LOCAL_ONLY_NO_PERSONAL_INFO, and downloads as oceliu_local_spore_draft.json.
 - G-32 calculates 3 / 4 as 75.0%; the Open Inquiry slider updates its output.
 - Each view was checked at 390 × 844. All five had documentElement.scrollWidth === innerWidth === 390.
-- No console errors, failed requests, or external runtime network requests were observed.
+- No console errors, failed requests, or external requests initiated by the page were observed.
 
 ## Defects found and corrected
 
@@ -36,7 +36,7 @@ Both defects were found by browser tests, not inferred from static source inspec
 - node --check — data, behavior, and browser smoke files passed.
 - python3 tools/validate_public_site.py — PASS.
 - python3 -m unittest discover -s tests -v — 4 / 4 passed.
-- GitHub Actions run #10 (52553984580) — success on browser-tested source commit 6caad03ab6fbb40c776756b39bef4447e107a0c4.
+- GitHub Actions run #10 (52553984580) — success on browser-tested source commit 6caad03ab6fbb40c776756b39bef4447e107a0c4. This is the repository's static / syntax / Python test workflow; it does not run Playwright. The browser smoke was run separately in the isolated sandbox.
 
 ## Boundaries not implied by this receipt
 
@@ -49,10 +49,10 @@ The test does not approve publication of private source media or any other asset
 From the repository root, install Playwright separately, start a local static server, then run:
 
 ~~~sh
-npm install --no-save playwright
-npx playwright install chromium
-python3 -m http.server 8000
-BASE_URL=http://127.0.0.1:8000 node tests/browser_smoke.cjs
+npm install --prefix /tmp/oceliu-playwright playwright
+/tmp/oceliu-playwright/node_modules/.bin/playwright install chromium
+python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/oceliu-http.log 2>&1 &
+NODE_PATH=/tmp/oceliu-playwright/node_modules BASE_URL=http://127.0.0.1:8000 node tests/browser_smoke.cjs
 ~~~
 
 The site itself remains static and has no Playwright runtime dependency.
