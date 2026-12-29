@@ -37,6 +37,68 @@ const { chromium } = require("playwright");
     await page.waitForSelector("#view-home.active");
     check("home visible", await page.locator("#view-home").isVisible());
 
+    await page.waitForTimeout(120);
+    const nodeButtons = page.locator("#nodePills .node-pill");
+    const nodeCount = await nodeButtons.count();
+    const nodeTarget = nodeButtons.nth(1);
+    const nodeId = await nodeTarget.getAttribute("data-node");
+    await nodeTarget.click();
+    check(
+      "3D relationship node selection updates readout",
+      nodeCount === 10 &&
+      (await nodeTarget.getAttribute("class")).includes("active") &&
+      (await page.locator("#readoutTitle").innerText()).startsWith(nodeId),
+      "nodes=" + nodeCount + "; selected=" + nodeId
+    );
+
+    const canvasState = await page.locator("#orbitalCanvas").evaluate(canvas => {
+      const context = canvas.getContext("2d");
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let paintedPixels = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] > 0) paintedPixels++;
+      }
+      return {
+        width: canvas.width,
+        height: canvas.height,
+        paintedPixels,
+        visible: canvas.getBoundingClientRect().width > 0
+      };
+    });
+    check(
+      "3D orbital canvas renders non-empty pixels",
+      canvasState.visible && canvasState.width > 0 &&
+      canvasState.height > 0 && canvasState.paintedPixels > 1000,
+      JSON.stringify(canvasState)
+    );
+
+    await page.evaluate(() => {
+      window.__browserSmokePointerMoves = 0;
+      window.addEventListener(
+        "pointermove",
+        () => window.__browserSmokePointerMoves++,
+        true
+      );
+    });
+    const canvasBox = await page.locator("#orbitalCanvas").boundingBox();
+    await page.mouse.move(
+      canvasBox.x + canvasBox.width / 2,
+      canvasBox.y + canvasBox.height / 2
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      canvasBox.x + canvasBox.width / 2 + 75,
+      canvasBox.y + canvasBox.height / 2 + 35,
+      { steps: 5 }
+    );
+    await page.mouse.up();
+    const pointerMoves = await page.evaluate(() => window.__browserSmokePointerMoves);
+    check(
+      "3D orbital canvas receives pointer-drag input",
+      pointerMoves >= 3,
+      "pointermove events=" + pointerMoves
+    );
+
     for (const view of ["home", "inquiry", "snack", "works", "mycelium"]) {
       await page.locator('.nav-btn[data-view="' + view + '"]').click();
       const active = await page.locator("#view-" + view).evaluate(node =>
@@ -91,6 +153,41 @@ const { chromium } = require("playwright");
     check(
       "XDL comparison table is keyboard-focusable",
       await page.locator(".table-wrap").evaluate(node => document.activeElement === node)
+    );
+
+    const segments = page.locator("#timelineGrid .seg-btn");
+    const segmentCount = await segments.count();
+    check("XDL timeline contains 20 ten-second segments", segmentCount === 20, String(segmentCount));
+    await segments.nth(19).click();
+    const activeSegment = await page.locator("#segActiveBadge").innerText();
+    check("XDL timeline selects the final 200-second segment", activeSegment.includes("S20"));
+
+    await page.locator("#segReadType").selectOption("COUNTER_READ");
+    const timelineNote = "Counter-read: <img src=x onerror=window.__xss=1>";
+    await page.locator("#segReadText").fill(timelineNote);
+    await page.locator("#addSegNoteBtn").click();
+    const segmentNoteText = await page.locator("#segNotesList").innerText();
+    const notedSegments = await page.locator("#timelineGrid .seg-btn.has-note").count();
+    check(
+      "XDL timeline records a typed local counter-read",
+      segmentNoteText.includes("COUNTER_READ") &&
+      segmentNoteText.includes(timelineNote) &&
+      notedSegments === 1,
+      "noted segments=" + notedSegments
+    );
+    check(
+      "XDL timeline note is rendered as text, not executable HTML",
+      await page.locator("#segNotesList img").count() === 0 &&
+      await page.evaluate(() => window.__xss === undefined)
+    );
+    await page.locator("#timelineGrid .seg-btn").first().click();
+    const firstSegmentText = await page.locator("#segNotesList").innerText();
+    await page.locator("#timelineGrid .seg-btn").nth(19).click();
+    const finalSegmentText = await page.locator("#segNotesList").innerText();
+    check(
+      "XDL timeline notes remain isolated to their selected segment",
+      firstSegmentText.includes("No viewer readings yet") &&
+      finalSegmentText.includes(timelineNote)
     );
 
     await page.locator('[data-view="mycelium"]').click();
