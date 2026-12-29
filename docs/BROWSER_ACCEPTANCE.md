@@ -3,7 +3,7 @@
 **Date:** 2026-12-29  
 **Repository:** JUN-ZS/oceliu-commons-public  
 **Branch:** refactor/modular-commons-structure-v1  
-**Browser-tested source commit:** 50c0bbd0359300322d762a6ef4c2bf8214edd476
+**Browser-tested source commit:** bfcaddbd29eae20200f522dd3dcdbdd4d006e27a
 
 ## Result
 
@@ -45,7 +45,8 @@ These defects were found by browser tests, not inferred only from static source 
 - python3 -m unittest discover -s tests -v — 4 / 4 passed.
 - Python Playwright responsive regression: **25 / 25** viewport × view checks passed, plus five direct hash routes and browser Back.
 - Node Playwright browser smoke: **74 / 74** checks passed on the exact browser-tested source commit above.
-- GitHub Actions #61 (52569360367) and #62 (52569369964) — both SUCCESS on exact source HEAD `50c0bbd0359300322d762a6ef4c2bf8214edd476`; the two jobs (`validate` and `browser-smoke`) passed. The browser job ran both Python and Node Playwright suites.
+- GitHub Actions #70 (52570967290) and #71 (52570977691) — both SUCCESS on exact source HEAD `bfcaddbd29eae20200f522dd3dcdbdd4d006e27a`; both `validate` and `browser-smoke` jobs passed. The browser job ran both Python and Node Playwright suites.
+- Runtime CSS / JavaScript asset URLs are root-absolute (`/assets/...`) so legacy deep-path rewrites load the same pinned modules instead of resolving under the old path.
 
 ## Boundaries not implied by this receipt
 
