@@ -1,20 +1,20 @@
 {
-  "artifact": "oceliu_commons_public.html",
-  "deploy_target": "index.html",
-  "status": "PASS",
-  "js_syntax_check": "PASS (node --check rc=0)",
-  "size_bytes": 135534,
-  "privacy_hits": {
-    "email": 0,
-    "drive_url": 0,
-    "external_cdn": 0,
-    "vm_path": 0,
-    "known_drive_ids": 0
+  "schema": "oceliu.public_site_audit.v4",
+  "audited_at_utc": null,
+  "target": "modular static site candidate",
+  "source_main_commit": "a0342f015f9fb13bf251d0fa0d08ac389eb6a0c5",
+  "source_index_blob_sha": "fac5ec381d643093da9578bf4fbefaf20b14098c",
+  "source_index_bytes": 111952,
+  "mode": "MODULAR_STATIC_OFFLINE_CANDIDATE",
+  "checks": {
+    "external_cdn_count": "PENDING_CI",
+    "personal_info_pattern_scan": "PENDING_CI",
+    "html_local_asset_references": "PENDING_CI",
+    "js_syntax": "PENDING_CI",
+    "module_index_schema": "PENDING_CI",
+    "local_spore_schema": "PENDING_CI",
+    "browser_interaction_smoke": "NOT_RUN"
   },
-  "track_separation_verified": true,
-  "v5_closed_with_gaps_disclosed": true,
-  "v5_formulas_synced": 6,
-  "poison_groups_total": 11,
-  "poison_groups_v5_native": 6,
-  "poison_groups_gate0016_separated": 5
+  "status": "CANDIDATE_NOT_AUDITED",
+  "note": "The previous receipt is preserved in archive/PRIVACY_AUDIT_RECEIPT_PRE_REFACTOR.json. Do not interpret this candidate receipt as a PASS. GitHub Actions must run against this exact refactor commit; interactive browser acceptance remains separate."
 }

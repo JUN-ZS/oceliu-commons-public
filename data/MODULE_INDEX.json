@@ -1,0 +1,88 @@
+{
+  "schema_version": "oceliu.module-index.v1",
+  "site": {
+    "name": "OCELIU Commons",
+    "edition": "Open Inquiry Public Edition",
+    "entrypoint": "index.html",
+    "language": "zh-Hant",
+    "external_cdn": false,
+    "offline_static": true
+  },
+  "views": [
+    {
+      "id": "home",
+      "title": "首頁／開放入口",
+      "runtime_id": "view-home",
+      "purpose": "10 節點語義軌道及全站入口"
+    },
+    {
+      "id": "snack",
+      "title": "SNACK／零食入口",
+      "runtime_id": "view-snack",
+      "purpose": "Branch A/B/C、2.5D 三層與七種 BYTE TWIST"
+    },
+    {
+      "id": "works",
+      "title": "PFWY／心斷連 V5",
+      "runtime_id": "view-works",
+      "purpose": "五代演化、技術配方、毒草脈絡及 20×10 秒閱讀時間軸"
+    },
+    {
+      "id": "mycelium",
+      "title": "MYCELIUM／Spore",
+      "runtime_id": "view-mycelium",
+      "purpose": "本機雙節點對帳模擬及匿名 JSON 草稿"
+    },
+    {
+      "id": "inquiry",
+      "title": "非定性公式沙盒",
+      "runtime_id": "view-inquiry",
+      "purpose": "C/P/S/H 條件演算、G-32 採納率與五層保險反問"
+    }
+  ],
+  "modules": [
+    {
+      "id": "SNACKS",
+      "path": "modules/SNACKS/README.md",
+      "kind": "interactive-view-and-concept",
+      "source_view": "snack"
+    },
+    {
+      "id": "PFWY_XDL_V5",
+      "path": "modules/PFWY/XIN_DUAN_LIAN_V5/README.md",
+      "kind": "empirical-case-and-lineage",
+      "source_view": "works",
+      "track_boundary": [
+        "V5_MV",
+        "GATE_0016_REFERENCE"
+      ]
+    },
+    {
+      "id": "MYCELIUM",
+      "path": "modules/MYCELIUM/README.md",
+      "kind": "receiver-owned-reconciliation-simulation",
+      "source_view": "mycelium"
+    },
+    {
+      "id": "OPEN_INQUIRY",
+      "path": "modules/OPEN_INQUIRY/README.md",
+      "kind": "hypothesis-sandbox",
+      "source_view": "inquiry"
+    }
+  ],
+  "runtime_files": {
+    "styles": "assets/css/oceliu-commons.css",
+    "behavior": "assets/js/oceliu-commons.js",
+    "structured_data": "assets/js/oceliu-data.js"
+  },
+  "evidence_states": [
+    "OBSERVED",
+    "DERIVED",
+    "HYPOTHETICAL",
+    "FIXED_IN_SCOPE",
+    "PARTIAL_UNRESOLVED",
+    "CLOSED_WITH_GAPS",
+    "LOCKED_OFF"
+  ],
+  "boundary": "Static explanatory experience. Spore drafts are generated and exported in the browser; no server intake or live peer network is implied."
+}
