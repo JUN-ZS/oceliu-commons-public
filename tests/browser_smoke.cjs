@@ -50,6 +50,16 @@ const { chromium } = require("playwright");
       );
       await routeContext.close();
     }
+    const legacyAnchorPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await legacyAnchorPage.goto(baseURL + "/#mycelium", { waitUntil: "networkidle" });
+    await legacyAnchorPage.locator("#view-mycelium.active").waitFor();
+    check(
+      "legacy reconciliation fragment anchor exists",
+      await legacyAnchorPage.locator("#mycelium").count() === 1 &&
+      await legacyAnchorPage.evaluate(() => location.hash) === "#mycelium"
+    );
+    await legacyAnchorPage.close();
+
     await page.goto(baseURL + "/#home", { waitUntil: "networkidle" });
     await page.locator('[data-view="snack"]').click();
     await page.goBack();
