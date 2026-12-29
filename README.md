@@ -52,4 +52,13 @@ Run the validator and tests with Python 3.12+ and Node 22+:
 
 GitHub Actions runs the same structural, local-reference, schema, privacy-pattern and JavaScript syntax checks. These checks do not replace an interactive browser acceptance test or a rights review.
 
+For an optional headless interaction smoke (Playwright + Chromium; no dependency is added to the site's runtime):
+
+    npm install --no-save playwright
+    npx playwright install chromium
+    python3 -m http.server 8000
+    BASE_URL=http://127.0.0.1:8000 node tests/browser_smoke.cjs
+
+See docs/BROWSER_ACCEPTANCE.md for the latest exact-commit test receipt and its limits.
+
 Detailed XDL V5 records are split into TECHNICAL_FORMULAS.md (six formula cards) and POISON_GROUPS.md (all 11 track-labelled groups).
