@@ -3,11 +3,11 @@
 **Date:** 2026-12-29  
 **Repository:** JUN-ZS/oceliu-commons-public  
 **Branch:** refactor/modular-commons-structure-v1  
-**Browser-tested source commit:** bfcaddbd29eae20200f522dd3dcdbdd4d006e27a
+**Browser-tested source commit:** 3973110d6f0536da670556c3937249fd1e41a310
 
 ## Result
 
-**74 / 74 browser smoke checks passed.** The test ran against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
+**74 / 74 Node Playwright browser smoke checks passed.** The test ran against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
 
 The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to the published site's runtime.
 
@@ -45,7 +45,9 @@ These defects were found by browser tests, not inferred only from static source 
 - python3 -m unittest discover -s tests -v — 4 / 4 passed.
 - Python Playwright responsive regression: **25 / 25** viewport × view checks passed, plus five direct hash routes and browser Back.
 - Node Playwright browser smoke: **74 / 74** checks passed on the exact browser-tested source commit above.
-- GitHub Actions #70 (52570967290) and #71 (52570977691) — both SUCCESS on exact source HEAD `bfcaddbd29eae20200f522dd3dcdbdd4d006e27a`; both `validate` and `browser-smoke` jobs passed. The browser job ran both Python and Node Playwright suites.
+- GitHub Actions #72 (52571504166) and #73 (52571514322) — both SUCCESS on exact source HEAD `3973110d6f0536da670556c3937249fd1e41a310`; both `validate` and `browser-smoke` jobs passed. The browser job ran the 25 / 25 Python responsive suite and 74 / 74 Node Playwright suite.
+- An independent local rerun on the same checkout HEAD passed `verify_option_b_contract.py` and Node Playwright 74 / 74, with zero page errors, failed requests and external requests.
+- `verify_option_b_contract.py` validates the nine legacy route declarations plus the three observed route declarations, their version, the SPA pathname resolver mappings, and the static Network Base / release-manifest route types. It does **not** make HTTP requests to Vercel or prove that the exported host rewrites return HTTP 200; that separate route-adapter / Site-only Exporter gate remains outstanding.
 - Runtime CSS / JavaScript asset URLs are root-absolute (`/assets/...`) so legacy deep-path rewrites load the same pinned modules instead of resolving under the old path.
 
 ## Boundaries not implied by this receipt
