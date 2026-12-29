@@ -1,20 +1,29 @@
 {
   "schema": "oceliu.public_site_audit.v4",
-  "audited_at_utc": null,
-  "target": "modular static site candidate",
+  "audited_at_utc": "2026-12-29T14:45:59Z",
+  "target": "OCELIU Commons modular static candidate",
   "source_main_commit": "a0342f015f9fb13bf251d0fa0d08ac389eb6a0c5",
+  "candidate_content_commit": "aa6c5851cabe4bc8403d565de516bb3785efa7a1",
   "source_index_blob_sha": "fac5ec381d643093da9578bf4fbefaf20b14098c",
   "source_index_bytes": 111952,
   "mode": "MODULAR_STATIC_OFFLINE_CANDIDATE",
   "checks": {
-    "external_cdn_count": "PENDING_CI",
-    "personal_info_pattern_scan": "PENDING_CI",
-    "html_local_asset_references": "PENDING_CI",
-    "js_syntax": "PENDING_CI",
-    "module_index_schema": "PENDING_CI",
-    "local_spore_schema": "PENDING_CI",
+    "external_cdn_pattern_scan": "PASS (0 hits)",
+    "personal_info_pattern_scan": "PASS (0 email / Google Drive URL / Windows user-path hits)",
+    "html_local_asset_references": "PASS",
+    "js_syntax": "PASS (Node 22 --check on data and behavior files)",
+    "module_index_schema": "PASS",
+    "local_spore_schema": "PASS",
+    "poison_group_integrity": "PASS (11 unique records: 6 V5 + 5 GATE-0016)",
+    "python_unit_tests": "PASS (4 tests)",
     "browser_interaction_smoke": "NOT_RUN"
   },
-  "status": "CANDIDATE_NOT_AUDITED",
-  "note": "The previous receipt is preserved in archive/PRIVACY_AUDIT_RECEIPT_PRE_REFACTOR.json. Do not interpret this candidate receipt as a PASS. GitHub Actions must run against this exact refactor commit; interactive browser acceptance remains separate."
+  "workflow": {
+    "run_id": 52544561417,
+    "url": "https://github.com/JUN-ZS/oceliu-commons-public/actions/runs/52544561417",
+    "conclusion": "success",
+    "head_sha": "aa6c5851cabe4bc8403d565de516bb3785efa7a1"
+  },
+  "status": "STATIC_CHECKS_PASS_BROWSER_SMOKE_NOT_RUN",
+  "note": "The automated checks cover static references, selected privacy patterns, syntax, structured data and unit tests. They do not prove absence of all personal/confidential information and do not replace a real browser interaction or rights review."
 }

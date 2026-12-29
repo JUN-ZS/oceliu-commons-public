@@ -1,11 +1,16 @@
 {
   "schema": "oceliu.public_site_refactor.v1",
   "source_commit": "a0342f015f9fb13bf251d0fa0d08ac389eb6a0c5",
+  "candidate_content_commit": "aa6c5851cabe4bc8403d565de516bb3785efa7a1",
   "source_index_blob_sha": "fac5ec381d643093da9578bf4fbefaf20b14098c",
   "source_index_bytes": 111952,
   "branch": "refactor/modular-commons-structure-v1",
-  "output_files": [
+  "changed_files": [
+    ".github/site-refactor/README.md",
+    ".github/workflows/public-site-validation.yml",
     "PRIVACY_AUDIT_RECEIPT.json",
+    "PUBLIC_SITE_REFACTOR_RECEIPT.json",
+    "README.md",
     "archive/PRIVACY_AUDIT_RECEIPT_PRE_REFACTOR.json",
     "archive/README.md",
     "assets/css/oceliu-commons.css",
@@ -19,10 +24,14 @@
     "index.html",
     "modules/MYCELIUM/README.md",
     "modules/OPEN_INQUIRY/README.md",
+    "modules/PFWY/XIN_DUAN_LIAN_V5/POISON_GROUPS.md",
     "modules/PFWY/XIN_DUAN_LIAN_V5/README.md",
+    "modules/PFWY/XIN_DUAN_LIAN_V5/TECHNICAL_FORMULAS.md",
     "modules/README.md",
     "modules/SNACKS/README.md",
-    "schemas/local-spore-draft.schema.json"
+    "schemas/local-spore-draft.schema.json",
+    "tests/test_public_site.py",
+    "tools/validate_public_site.py"
   ],
   "extracted_data_constants": [
     "NODES",
@@ -38,6 +47,13 @@
     "blob_sha": "b32f3f895c9dd7823d8733f4e693ba19c9a35214",
     "changed": false
   },
-  "audit_state": "CANDIDATE_NOT_AUDITED",
-  "note": "All extracted CSS, behavior and data are derived from the cited source commit. This receipt is not a browser or privacy PASS; check GitHub Actions on this refactor commit."
+  "ci": {
+    "run_id": 52544561417,
+    "url": "https://github.com/JUN-ZS/oceliu-commons-public/actions/runs/52544561417",
+    "conclusion": "success",
+    "head_sha": "aa6c5851cabe4bc8403d565de516bb3785efa7a1"
+  },
+  "browser_interaction_smoke": "NOT_RUN",
+  "status": "STATIC_CHECKS_PASS_BROWSER_SMOKE_NOT_RUN",
+  "note": "No pull request opened and main was not changed. The refactor remains isolated on the named branch."
 }
