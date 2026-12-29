@@ -24,7 +24,8 @@ def main() -> int:
         browser = p.chromium.launch(**launch_kwargs)
         for w in WIDTHS:
             page = browser.new_page(viewport={"width": w, "height": 844})
-            page.on("pageerror", lambda err: console_errors.append(f"pageerror@{w}: {err}"))
+            page.on("pageerror", lambda err, width=w: console_errors.append(f"pageerror@{width}: {err}"))
+            page.on("console", lambda msg, width=w: console_errors.append(f"console@{width}: {msg.text}") if msg.type == "error" else None)
             page.goto(INDEX_URL, wait_until="networkidle")
 
             for view in VIEWS:
@@ -38,7 +39,7 @@ def main() -> int:
                     clientW: document.documentElement.clientWidth,
                     bodyScrollW: document.body.scrollWidth
                 })""")
-                overflow = metrics["docScrollW"] > metrics["clientW"]
+                overflow = metrics["docScrollW"] > metrics["clientW"] or metrics["bodyScrollW"] > metrics["clientW"]
                 results.append({
                     "width": w,
                     "view": view,
@@ -67,6 +68,13 @@ def main() -> int:
                     assert v5_count == 6, f"Expected 6 V5 cards, got {v5_count}"
 
             page.close()
+        # Direct hash-entry checks are separate from the 25 width × view matrix assertions.
+        for view in VIEWS:
+            page = browser.new_page(viewport={"width": 320, "height": 844})
+            page.goto(INDEX_URL + "#" + view, wait_until="networkidle")
+            page.locator(f"#view-{view}.active").wait_for()
+            assert page.evaluate("() => location.hash") == "#" + view, f"Direct hash route failed: {view}"
+            page.close()
         browser.close()
 
     assert not console_errors, f"Console/Page errors detected: {console_errors}"
@@ -77,6 +85,7 @@ def main() -> int:
         "widths_tested": WIDTHS,
         "views_tested": VIEWS,
         "console_errors": 0,
+        "direct_hash_routes": len(VIEWS),
         "works_table_a11y_scroll": "PASS",
         "works_v5_vs_gate0016_filter_counts": {"V5_ALL": 6, "G16_ALL": 5},
     }
