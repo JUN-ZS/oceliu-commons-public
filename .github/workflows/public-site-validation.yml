@@ -68,7 +68,7 @@ jobs:
           done
           cat /tmp/oceliu-http.log
           exit 1
-      - name: Run 73-point Node browser smoke
+      - name: Run 74-point Node browser smoke
         env:
           NODE_PATH: /tmp/oceliu-node-playwright/node_modules
           BASE_URL: http://127.0.0.1:8000

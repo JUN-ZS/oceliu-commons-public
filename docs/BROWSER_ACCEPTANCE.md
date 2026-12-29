@@ -3,11 +3,11 @@
 **Date:** 2026-12-29  
 **Repository:** JUN-ZS/oceliu-commons-public  
 **Branch:** refactor/modular-commons-structure-v1  
-**Browser-tested source commit:** 2b4d8f51b330858493e232cae4ca5530d3c21f53
+**Browser-tested source commit:** 50c0bbd0359300322d762a6ef4c2bf8214edd476
 
 ## Result
 
-**67 / 67 browser smoke checks passed.** The test ran against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
+**74 / 74 browser smoke checks passed.** The test ran against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
 
 The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to the published site's runtime.
 
@@ -20,10 +20,12 @@ The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to 
 - SNACK Branch A / B / C each changes the displayed branch content.
 - XDL poison filters return 6 V5 groups, 2 V5 gap records, 5 GATE-0016 records, and 11 total; V5 CLOSED_WITH_GAPS and GATE-0016 LOCKED_OFF labels remain visible.
 - The XDL comparison table can receive keyboard focus.
+- The former Network Base #reconciliation deep link is migrated to the canonical MYCELIUM anchor (#mycelium); the anchor exists in the public SPA and the route is covered by the browser smoke.
 - The 200-second XDL reading map has 20 selectable ten-second segments. S20 can receive a typed COUNTER_READ; the note stays associated with that segment and is rendered as text rather than executable HTML.
 - MYCELIUM receive, replay idempotence, conflicting-byte quarantine, ignored source-claimed ACK, receiver-local ACK, and reset behave as specified by the local simulation.
 - Spore draft follows oceliu.local_spore_draft.v1, retains LOCAL_ONLY_NO_PERSONAL_INFO, and downloads as oceliu_local_spore_draft.json.
 - G-32 calculates 3 / 4 as 75.0%; the Open Inquiry slider updates its output.
+- Five direct SPA hash entry routes and browser Back history were checked.
 - Responsive layout was checked at seven viewport widths (320, 360, 390, 430, 768, 1024 and 1440px) across all five views: **35 / 35 checks passed** with no document or body horizontal overflow.
 - No console errors, failed requests, or external requests initiated by the page were observed.
 
@@ -34,15 +36,16 @@ The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to 
 3. At 320px, one-column CSS grid fallbacks using 1fr retained intrinsic min-content width. The narrow breakpoints now use minmax(0, 1fr).
 4. Long FAIL identifiers inside evidence badges could force a flex item wider than its card. Badges now allow shrinking and emergency wrapping with min-width: 0, max-width: 100% and overflow-wrap: anywhere.
 
-These defects were found by browser tests, not inferred only from static source inspection. The final 67-check rerun passed after all four fixes.
+These defects were found by browser tests, not inferred only from static source inspection. The final 74-check rerun passed after the original four responsive / keyboard fixes and the MYCELIUM legacy-fragment anchor migration.
 
 ## Additional validation
 
 - node --check — data, behavior, and browser smoke files passed.
 - python3 tools/validate_public_site.py — PASS.
 - python3 -m unittest discover -s tests -v — 4 / 4 passed.
-- GitHub Actions #18 (52555200374) — success on application / responsive CSS source commit 8ca630502327a156150822cefcf607b513fc0fed.
-- The expanded 67-check Playwright smoke was then run separately against test-source commit 2b4d8f51b330858493e232cae4ca5530d3c21f53. GitHub Actions validates static / syntax / Python tests; it does not run Playwright.
+- Python Playwright responsive regression: **25 / 25** viewport × view checks passed, plus five direct hash routes and browser Back.
+- Node Playwright browser smoke: **74 / 74** checks passed on the exact browser-tested source commit above.
+- GitHub Actions #61 (52569360367) and #62 (52569369964) — both SUCCESS on exact source HEAD `50c0bbd0359300322d762a6ef4c2bf8214edd476`; the two jobs (`validate` and `browser-smoke`) passed. The browser job ran both Python and Node Playwright suites.
 
 ## Boundaries not implied by this receipt
 

@@ -52,7 +52,7 @@ Run the validator and tests with Python 3.12+ and Node 22+:
 
 GitHub Actions runs the same structural, local-reference, schema, privacy-pattern and JavaScript syntax checks. These checks do not replace an interactive browser acceptance test or a rights review.
 
-For a repeatable headless interaction smoke (Playwright + Chromium), covering the five views, 3D node/canvas input, the 20-segment XDL reading map, and seven viewport widths from 320px to 1440px. The latest run passed 67 / 67 checks; no dependency is added to the site's runtime.
+For a repeatable headless interaction smoke (Playwright + Chromium), covering the five views, 3D node/canvas input, the 20-segment XDL reading map, and seven viewport widths from 320px to 1440px. The latest run passed 74 / 74 checks, including the MYCELIUM legacy-fragment anchor; no dependency is added to the site's runtime.
 
 Linux / macOS:
 
