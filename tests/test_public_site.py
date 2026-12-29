@@ -27,6 +27,11 @@ class PublicSiteTests(unittest.TestCase):
         docs = (ROOT / "modules/PFWY/XIN_DUAN_LIAN_V5/README.md").read_text(encoding="utf-8")
         self.assertIn("CLOSED_WITH_GAPS", docs)
         self.assertIn("LOCKED_OFF", docs)
+        formula_cards = (ROOT / "modules/PFWY/XIN_DUAN_LIAN_V5/TECHNICAL_FORMULAS.md").read_text(encoding="utf-8")
+        poison_ledger = (ROOT / "modules/PFWY/XIN_DUAN_LIAN_V5/POISON_GROUPS.md").read_text(encoding="utf-8")
+        self.assertIn("TECH 06", formula_cards)
+        self.assertEqual(poison_ledger.count("\n## "), 11)
+        self.assertIn("PG-05", poison_ledger)
 
     def test_spore_is_local_only_contract(self):
         schema = json.loads((ROOT / "schemas/local-spore-draft.schema.json").read_text(encoding="utf-8"))

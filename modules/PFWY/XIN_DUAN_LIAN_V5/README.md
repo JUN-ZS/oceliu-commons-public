@@ -50,3 +50,11 @@ PG-01 身份／鎖臉連鎖污染；PG-02 偽放大與殭屍板；PG-03 雙頻�
 - SHA-256 或可解碼不等於藝術、音訊、連續性及權利審核全部通過。
 - 模型或偵測器名稱不等於實際使用了相應訓練權重。
 - 後續護欄不會自動回溯修復歷史成片。
+
+
+## Detailed source ledgers
+
+- [Six technical formula cards](TECHNICAL_FORMULAS.md)
+- [All 11 poison groups](POISON_GROUPS.md)
+
+The technical cards preserve source-declared parameters and questions. The poison ledger preserves each group's track, state, FAIL references, symptom, recorded fix, boundary and open question.

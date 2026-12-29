@@ -21,6 +21,8 @@ REQUIRED = (
     ROOT / "schemas/local-spore-draft.schema.json",
     ROOT / "modules/SNACKS/README.md",
     ROOT / "modules/PFWY/XIN_DUAN_LIAN_V5/README.md",
+    ROOT / "modules/PFWY/XIN_DUAN_LIAN_V5/TECHNICAL_FORMULAS.md",
+    ROOT / "modules/PFWY/XIN_DUAN_LIAN_V5/POISON_GROUPS.md",
     ROOT / "modules/MYCELIUM/README.md",
     ROOT / "modules/OPEN_INQUIRY/README.md",
 )

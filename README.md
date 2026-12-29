@@ -51,3 +51,5 @@ Run the validator and tests with Python 3.12+ and Node 22+:
     python -m unittest discover -s tests -v
 
 GitHub Actions runs the same structural, local-reference, schema, privacy-pattern and JavaScript syntax checks. These checks do not replace an interactive browser acceptance test or a rights review.
+
+Detailed XDL V5 records are split into TECHNICAL_FORMULAS.md (six formula cards) and POISON_GROUPS.md (all 11 track-labelled groups).

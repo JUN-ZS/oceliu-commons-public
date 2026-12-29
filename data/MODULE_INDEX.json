@@ -55,6 +55,10 @@
       "track_boundary": [
         "V5_MV",
         "GATE_0016_REFERENCE"
+      ],
+      "detail_files": [
+        "modules/PFWY/XIN_DUAN_LIAN_V5/TECHNICAL_FORMULAS.md",
+        "modules/PFWY/XIN_DUAN_LIAN_V5/POISON_GROUPS.md"
       ]
     },
     {
