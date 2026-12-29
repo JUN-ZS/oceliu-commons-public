@@ -6,8 +6,8 @@
   "release_authority_repo": "ACCESS_CONTROLLED_PRIVATE_RELEASE_AUTHORITY_ROLE",
   "entry_artifact": {
     "path": "index.html",
-    "sha256": "41ecf3f9f3e9629edcf48717240cc7e35af43637d77c1ea95803381f4d1844ba",
-    "size_bytes": 61582,
+    "sha256": "d9339e513df22c43f550b973f388637e9236a0a0a437695f2fdf8b97a9862edb",
+    "size_bytes": 61585,
     "zero_cdn": true,
     "privacy_scrubbed": true,
     "generated_from_patch_input": "patch_input_artifact.sha256"
@@ -99,5 +99,6 @@
     "verify_observed_production_routes": true,
     "scan_all_public_runtime_assets": true,
     "verify_external_scripts_and_stylesheet_order": true
-  }
+  },
+  "required_runtime_asset_prefix": "/assets/"
 }
