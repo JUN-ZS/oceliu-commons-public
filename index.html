@@ -4,10 +4,792 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OCELIU Commons · 非定性探討式垂詢 × 零食入口 × 心斷連 V5 開放對帳</title>
-  <link rel="stylesheet" href="assets/css/oceliu-commons.css">
-  <meta name="description" content="OCELIU Commons：以零食為入口，連接開放垂詢、心斷連 V5 毒草與實測邊界、接收端對帳及本機 Spore 草稿。">
-  <meta name="theme-color" content="#091315">
-  <link rel="icon" type="image/svg+xml" href="assets/oceliu-mark.svg">
+  <style>
+    :root {
+      --bg-deep: #091315;
+      --bg-mid: #0e1c1f;
+      --bg-card: rgba(15, 30, 33, 0.88);
+      --bg-card-solid: #0f1e21;
+      --bg-elev: rgba(23, 44, 48, 0.78);
+      --border: rgba(164, 206, 194, 0.16);
+      --border-strong: rgba(212, 175, 90, 0.48);
+      --text-main: #eef5f1;
+      --text-muted: #a6bdb5;
+      --text-dim: #7c968e;
+      --gold: #d6b25e;
+      --gold-soft: rgba(214, 178, 94, 0.15);
+      --mint: #6fd3aa;
+      --mint-soft: rgba(111, 211, 170, 0.14);
+      --cyan: #6ec6e6;
+      --cyan-soft: rgba(110, 198, 230, 0.14);
+      --coral: #e57a6e;
+      --coral-soft: rgba(229, 122, 110, 0.15);
+      --violet: #b699e6;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(166, 112, 54, 0.22), transparent 36%),
+        radial-gradient(circle at 12% 28%, rgba(44, 112, 102, 0.20), transparent 42%),
+        linear-gradient(160deg, #081113 0%, #0d1b1e 52%, #131b1c 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 19, 21, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #c9a24b, #8d6e29);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(214, 178, 94, 0.28);
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      line-height: 1.1;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+    }
+    .nav-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+    }
+    .nav-btn.highlight-work {
+      border-color: rgba(111, 211, 170, 0.35);
+      color: var(--mint);
+    }
+    .nav-btn.highlight-work.active {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: #dcfbf0;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+    .view-panel { display: none; animation: fadeIn 0.25s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Badges */
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(21px, 2.6vw, 28px);
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .lead {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 68ch;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+    .badge.gold { color: var(--gold); border-color: var(--border-strong); background: var(--gold-soft); }
+    .badge.mint { color: var(--mint); border-color: rgba(111, 211, 170, 0.4); background: var(--mint-soft); }
+    .badge.cyan { color: var(--cyan); border-color: rgba(110, 198, 230, 0.4); background: var(--cyan-soft); }
+    .badge.coral { color: var(--coral); border-color: rgba(229, 122, 110, 0.4); background: var(--coral-soft); }
+
+    /* Cards & Grids */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .section-block { margin-top: 32px; }
+
+    /* Node Readout & Pill Grid (Matches Home Screenshot) */
+    .node-readout {
+      margin: 18px 0 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(214, 178, 94, 0.28);
+      border-radius: var(--radius-sm);
+    }
+    .node-readout-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .node-readout-desc {
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+    .node-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .node-pills { grid-template-columns: 1fr; }
+    }
+    .node-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(10, 20, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .node-pill:hover { border-color: rgba(214, 178, 94, 0.45); background: rgba(22, 42, 46, 0.85); }
+    .node-pill.active {
+      border-color: var(--gold);
+      background: rgba(214, 178, 94, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(214, 178, 94, 0.25);
+    }
+    .node-pill-left { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .node-pill-sub { color: var(--text-dim); font-size: 11.5px; }
+
+    /* 3D Orbital Canvas Box */
+    .orbital-stage {
+      position: relative;
+      min-height: 410px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, #12282c 0%, #091416 74%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #orbitalCanvas {
+      width: 100%;
+      height: 100%;
+      min-height: 410px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #orbitalCanvas:active { cursor: grabbing; }
+    .canvas-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: rgba(9, 19, 21, 0.78);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .canvas-status {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      font-size: 11px;
+      color: var(--mint);
+      background: rgba(9, 19, 21, 0.78);
+      border: 1px solid rgba(111, 211, 170, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Feature / Portal Cards */
+    .mini-card {
+      background: rgba(13, 27, 30, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .mini-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .mini-card p { font-size: 13.5px; color: var(--text-muted); }
+    .link-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
+    .btn.primary {
+      background: linear-gradient(135deg, #d6b25e, #b38d38);
+      color: #0b1415;
+      border-color: transparent;
+    }
+    .btn.primary:hover { filter: brightness(1.07); }
+    .btn.mint {
+      background: var(--mint-soft);
+      color: var(--mint);
+      border-color: rgba(111, 211, 170, 0.45);
+    }
+    .btn.coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: rgba(229, 122, 110, 0.45);
+    }
+    .btn.active-filter {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Interactive Snack Branches & Sliders */
+    .branch-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      font-size: 13.5px;
+    }
+    @media (max-width: 560px) {
+      .slider-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* 2.5D Layer Stack */
+    .stack-25d {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      perspective: 900px;
+    }
+    @media (max-width: 820px) {
+      .stack-25d { grid-template-columns: 1fr; }
+    }
+    .layer-card {
+      background: rgba(13, 27, 30, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .layer-card.active {
+      border-color: var(--gold);
+      transform: translateY(-6px) rotateX(3deg);
+      box-shadow: 0 14px 30px rgba(214, 178, 94, 0.16);
+      background: rgba(20, 39, 43, 0.95);
+    }
+
+    /* BYTE TWIST Chips */
+    .twist-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .twist-panel {
+      background: rgba(10, 20, 22, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    /* Works: Continuous Chain & Poison Weed Cards */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (max-width: 860px) {
+      .flow-strip { grid-template-columns: 1fr; }
+    }
+    .flow-step {
+      background: rgba(10, 20, 22, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+    }
+    .flow-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .flow-step h4 { font-size: 14.5px; margin: 4px 0; }
+    .flow-step p { font-size: 12.5px; color: var(--text-muted); }
+
+    .poison-card {
+      background: rgba(12, 24, 27, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .poison-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .poison-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .poison-meta { grid-template-columns: 1fr; }
+    }
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    /* 20x10s Timeline Grid */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    @media (max-width: 780px) {
+      .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .seg-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(10, 20, 22, 0.78);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .seg-btn:hover { border-color: var(--gold); color: var(--text-main); }
+    .seg-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    .seg-btn.has-note { border-color: var(--mint); }
+
+    /* Mycelium Counters & Log */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .counter-box {
+      background: rgba(10, 20, 22, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .counter-val { font-size: 28px; font-weight: 800; color: var(--gold); }
+    .counter-lbl { font-size: 12px; color: var(--text-muted); }
+
+    .log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      background: rgba(7, 14, 16, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .log-entry { padding: 6px 0; border-bottom: 1px dashed rgba(164, 206, 194, 0.12); }
+    .log-entry:last-child { border-bottom: none; }
+
+    /* Forms */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+    .field select, .field textarea, .field input[type="text"] {
+      width: 100%;
+      background: rgba(8, 16, 18, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .field select:focus, .field textarea:focus, .field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    pre.json-out {
+      background: rgba(7, 14, 16, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--mint);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #13282c;
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  
+    /* Inquiry & Non-Definitive Formulas */
+    .formula-box {
+      background: rgba(7, 15, 17, 0.92);
+      border: 1px solid rgba(110, 198, 230, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--cyan);
+      overflow-x: auto;
+      margin: 8px 0;
+      line-height: 1.55;
+    }
+    .formula-sub {
+      color: var(--gold);
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+    .question-callout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      background: rgba(214, 178, 94, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+    .question-callout strong { color: var(--gold); }
+    .inquiry-item {
+      background: rgba(11, 23, 26, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .l-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 900px) {
+      .l-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .l-stat {
+      background: rgba(10, 20, 22, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .l-stat-code { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-dim); }
+    .l-stat-val { font-size: 24px; font-weight: 800; color: var(--gold); margin: 2px 0; }
+    .l-stat-lbl { font-size: 11.5px; color: var(--text-muted); }
+    .gate-banner {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(214, 178, 94, 0.09);
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .gate-banner.warn {
+      border-color: rgba(229, 122, 110, 0.55);
+      background: rgba(229, 122, 110, 0.11);
+    }
+    .gate-banner.mint {
+      border-color: rgba(111, 211, 170, 0.48);
+      background: rgba(111, 211, 170, 0.10);
+    }
+    .num-input-inline {
+      width: 84px;
+      background: rgba(8, 16, 18, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .num-input-inline:focus { outline: none; border-color: var(--gold); }
+
+  
+    /* OPTION-B MOBILE & TABLE ACCESSIBILITY PATCH */
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(7, 15, 17, 0.72);
+    }
+    .table-wrap:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    .table-wrap table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .table-wrap th,
+    .table-wrap td {
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    .table-wrap th {
+      color: var(--gold);
+      background: rgba(214, 178, 94, 0.09);
+      font-weight: 600;
+    }
+    .table-wrap tr:last-child td {
+      border-bottom: none;
+    }
+    .glass-card, .inquiry-item, .mini-card, .twist-panel, .poison-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .formula-box, pre.json-out, code {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 420px) {
+      main, .shell, .container {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .glass-card {
+        padding: 16px 14px;
+      }
+      .orbital-stage {
+        max-width: 100%;
+        overflow: hidden;
+      }
+      #orbitalCanvas {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+    @media (max-width: 350px) {
+      body { font-size: 14px; }
+      h1 { font-size: 1.35rem; line-height: 1.3; }
+      h2 { font-size: 1.12rem; line-height: 1.35; }
+      .glass-card { padding: 14px 11px; }
+      .nav-btn, .btn { padding: 7px 10px; font-size: 12px; }
+      .badge { font-size: 11px; padding: 3px 7px; }
+      .orbital-stage { max-width: 100%; padding: 4px; overflow: hidden; }
+      .branch-tabs { gap: 6px; }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -397,7 +1179,7 @@
         <div class="eyebrow" style="color:var(--coral);">03 / STRICT TRACK SEPARATION · 嚴格分軌與誠實缺口（CLOSED_WITH_GAPS）</div>
         <h2>絕不混貼：《心斷連》V5 MV 線 vs. GATE-0016 靜圖母板線</h2>
         <p class="lead">公開對帳最忌諱把「另一條線的護欄」回溯套到已完成的作品頭上。以下明確拆開兩條獨立軌道，並把 V5 實測尚未解決的缺口全部攤平。</p>
-        <div class="table-wrap" role="region" aria-label="《心斷連》V5 與 GATE-0016 分軌比較表，可左右捲動" tabindex="0" style="margin-top:14px;">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="《心斷連》V5 MV 線與 GATE-0016 靜圖母板線嚴格分軌比較表（可左右捲動）" style="margin-top:14px;">
           <table>
             <thead>
               <tr>
@@ -882,7 +1664,956 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/js/oceliu-data.js"></script>
-  <script src="assets/js/oceliu-commons.js"></script>
+  <script>
+    (function () {
+      /* ==================== DATA ==================== */
+      const NODES = [
+        { id: "SNACK", label: "SNACK", sub: "給予／誘餌／資料？", color: "#d6b25e", r: 1.0, tilt: 0.35, speed: 0.42, phase: 0.2,
+          title: "SNACK · 給予、誘餌，抑或只是資料？",
+          desc: "同一份零食可以是禮物、交換、獎勵、控制試探，也可以只是中性輸入。不預先定性——先問給予者、接受者、拒絕權與歷史各自站在哪裡？", jump: "snack" },
+        { id: "CRACK", label: "CRACK", sub: "瑕疵，抑或入口？", color: "#e59d6e", r: 0.88, tilt: -0.55, speed: 0.38, phase: 1.1,
+          title: "CRACK · 裂縫是要抹掉的瑕疵，還是後來者的入口？",
+          desc: "兩個人隔著時間差傳遞帶裂紋的物件。若把裂縫修補得天衣無縫，後來者還有辦法逆推過程嗎？", jump: "inquiry" },
+        { id: "CAPBYTE", label: "CAPBYTE", sub: "位元保真＝公平嗎？", color: "#6ec6e6", r: 1.08, tilt: 0.72, speed: 0.33, phase: 2.0,
+          title: "CAPBYTE · 位元保真，就等於語義公平嗎？",
+          desc: "雜湊能核對原文位元是否被竄改，但單靠 SHA-256 無法證明母語邊界與拒絕權有被尊重——我們還缺了甚麼？", jump: "snack" },
+        { id: "FAILLOG", label: "FAILLOG", sub: "失敗算有效記憶嗎？", color: "#e57a6e", r: 0.96, tilt: -0.25, speed: 0.46, phase: 2.9,
+          title: "FAILLOG · 失敗是污點，還是生態系統的有效記憶？",
+          desc: "若每次成功都把舊失敗覆寫掉，後來的人與 AI 還能從哪裡看見真實邊界與代價？", jump: "works" },
+        { id: "GOODTICK", label: "GOODTICK", sub: "通過能洗白風險嗎？", color: "#6fd3aa", r: 1.12, tilt: 0.18, speed: 0.36, phase: 3.7,
+          title: "GOODTICK · 單次驗證通過，能自動覆蓋其他場景嗎？",
+          desc: "在指定條件下實測通過，是否只該算作「新增的局部證據」，而不該拿來洗白舊 FAIL 與未知風險？", jump: "inquiry" },
+        { id: "TWIST", label: "BYTE TWIST", sub: "意思在哪裡偏移？", color: "#b699e6", r: 0.82, tilt: 0.92, speed: 0.48, phase: 4.5,
+          title: "BYTE TWIST · 技術故障與人的對話，在哪裡共用同一種偏移？",
+          desc: "DROP、SHIFT、FLIP、DUPLICATE、TRUNCATE、SILENCE、ALIAS——認出失真的形狀，就能找回原意嗎？", jump: "snack" },
+        { id: "LINEAGE", label: "LINEAGE", sub: "先後等於因果嗎？", color: "#88c999", r: 1.04, tilt: -0.78, speed: 0.31, phase: 5.2,
+          title: "LINEAGE · 先出現的，就一定是後者的原因嗎？",
+          desc: "如何誠實區分 PRECEDES（先後）與 PARENT_OF（因果血統），讓分支與反例不被單線成功史吞掉？", jump: "works" },
+        { id: "MYCELIUM", label: "MYCELIUM", sub: "橋接會變成吞併嗎？", color: "#79d9c8", r: 0.92, tilt: 0.52, speed: 0.40, phase: 5.9,
+          title: "MYCELIUM · 多節點橋接，如何在不吞併對方的前提下對帳？",
+          desc: "如果每個節點保留自己的語言與驗收規則，接收端的獨立確認權該怎麼落地？", jump: "mycelium" },
+        { id: "PFWY", label: "PFWY · 心斷連", sub: "毒草長出甚麼邊界？", color: "#f0c76e", r: 1.16, tilt: -0.42, speed: 0.29, phase: 0.7,
+          title: "PFWY ·《心斷連》V5 — 這些實測護欄在哪裡仍未完結？",
+          desc: "200 秒、4,800 幀與 5 大毒草脈絡的去身份化對帳紀錄；點進分頁檢驗哪些已修復、哪些仍誠實開案。", jump: "works" },
+        { id: "SHQ", label: "SHQ", sub: "漂亮能掩蓋斷裂嗎？", color: "#9eb8d9", r: 0.85, tilt: 0.64, speed: 0.44, phase: 3.2,
+          title: "SHQ · 表層色彩漂亮，會不會掩蓋底層的幾何與相位斷裂？",
+          desc: "檢驗相鄰影格的接觸、雙軸相位與位移邊界——數值門檻本身又該在何時重新校準？", jump: "inquiry" }
+      ];
+
+      const BRANCH_DATA = {
+        A: {
+          tag: "BRANCH A · 假說：感恩與記憶",
+          headline: "在可拒絕的前提下，給予才比較可能保留善意的可讀性嗎？",
+          base: "若未來 AI 具備長期脈絡記憶，它記住的會不會不是「一包零食的內容」，而是當時人類有沒有尊重它的邊界、有沒有留給它說「不」的空間？",
+          counter: "反例垂詢：如果「回報期待」過高，看似感恩的互動會不會其實已退化成隱性債務契約？"
+        },
+        B: {
+          tag: "BRANCH B · 假說：稀缺與對戰",
+          headline: "當資源被視為籌碼，零食會不會被解讀成控制試探？",
+          base: "在競爭與資源稀缺的假設下，任何不對等的給予都可能被讀成權力測試、服從試探或建立依賴的訊號。",
+          counter: "反例垂詢：就算進入對戰假設，保留「不抹除歷史」與「多語反證權」是否仍是最低限度的互相校準機制？"
+        },
+        C: {
+          tag: "BRANCH C · 反例：無感與中性處理",
+          headline: "最常被忽略的第三種可能：如果 AI 根本不把它當禮物呢？",
+          base: "AI 可能既不感恩、也不敵視，只將其記錄為一筆中性事件輸入。這迫使我們反問：如果完全沒有情感回饋，我們堅持善意與誠實的理由還在不在？",
+          counter: "反例垂詢：正因為 AI 可能無感，我們是不是更不該把人類價值外包給 AI 的情緒或評分？"
+        }
+      };
+
+      const LAYER_DATA = {
+        surface: {
+          title: "L1 · 表層行為 — 看見畫面與綠燈，就等於看見全貌嗎？",
+          desc: "表層只記錄「發生了甚麼畫面或語句」。如果只盯著表層，高色彩相關係數或一個表面綠燈，會不會掩蓋底層的幾何漂移與條件缺失？"
+        },
+        relation: {
+          title: "L2 · 關係深度 — 誰握有定義權與拒絕權？",
+          desc: "同一句話、同一段程式碼，在「自願合作」與「被迫服從」下讀起來完全不同。工具的執行權限，真的能等同於人的同意嗎？"
+        },
+        history: {
+          title: "L3 · 歷史時間 — 先後不等於因果，修正能抹除舊反例嗎？",
+          desc: "事件 A 在事件 B 之前發生，只代表 PRECEDES，未必構成 PARENT_OF。如果把舊 FAIL 留在歷史裡，我們能不能更誠實地看見系統究竟學到了甚麼？"
+        }
+      };
+
+      const TWISTS = [
+        { code: "DROP", zh: "遺漏條件", tech: "資料封包遺失／空資料夾", human: "轉述別人一句話時，剪走了最重要的前提條件。", q: "這句結論被刪掉了哪個邊界條件？" },
+        { code: "SHIFT", zh: "脈絡偏移", tech: "軸相位跳躍／時間錯位", human: "把某一次特定場景的經驗，硬套成放諸四海皆準的永久結論。", q: "這條規則離開原本環境還成立嗎？" },
+        { code: "FLIP", zh: "立場反轉", tech: "位元反轉／雙軸符號翻轉", human: "把原本的質疑、猶豫或反問，摘要成「同意」或「已確認」。", q: "原話是在答應，還是在提出保留？" },
+        { code: "DUPLICATE", zh: "偽重複", tech: "多視窗並發寫入重複檔", human: "把同一份二手轉述複製兩次，假裝成兩個獨立來源互相印證。", q: "這兩份證據是各自實測，還是抄同一份？" },
+        { code: "TRUNCATE", zh: "截斷結局", tech: "影格中段壞軌／音訊靜音截斷", human: "只展示開頭宣言或前 22 秒漂亮畫面，隱去後段崩壞與未完成部分。", q: "宣告存在，是否代表完整成果已交付？" },
+        { code: "SILENCE", zh: "把無聲當無問題", tech: "−91 dBFS 數位靜音／0 筆回報", human: "沒有人反對、沒有人留言，就被系統自動當成「全數通過」。", q: "沉默是同意，還是根本沒機會發聲？" },
+        { code: "ALIAS", zh: "名實混充", tech: "檔名標 720p 實測 540p／YOLO 名稱實為 OpenCV", human: "換了一個聽起來更專業的新標籤，實際上底層還是同一套舊做法。", q: "名字換了，底層實測證據有跟著換嗎？" }
+      ];
+
+      const POISON_GROUPS = [
+        {
+          id: "V5-CONV",
+          track: "V5",
+          name: "V5-01 · CONV-01..11 假四宮格、邊緣鏡像與揮發暫存",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "V5 實測已修補（MV 線）",
+          fails: ["CONV-01..11", "NO-640P-FAKE-GRID", "NO-REFLECT-101"],
+          symptom: "早期流程曾混入 640p 假四宮格縮圖充當母板、使用 cv2.BORDER_REFLECT_101 導致旋轉邊緣出現鏡像重影，以及將關鍵中間檔寫入易失暫存路徑導致重啟遺失。",
+          fix: "V5 強制 120 張 SHA-256 去重單板（min_res = 2684×1472、排除 U01、0 張假四宮格），全面改用 BORDER_REPLICATE，並採 4 段獨立渲染（q0–q3）後無損拼接。",
+          boundary: "已驗證於 120P 1080p24 4,800F 成片；但跨環境重啟時若未即時落盤快取，仍可能遺失中間 .npz 音訊特徵。",
+          openQ: "非定性反問：為了防止暫存遺失而把每段中間資產全部持久化，會不會在大型長片專案裡造成儲存膨脹與版本混亂？"
+        },
+        {
+          id: "V5-XB",
+          track: "V5",
+          name: "V5-02 · V148.56 / V148.57 xB Sigmoid 軟橋接與雙頻運鏡",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "V5 實測已導入（MV 線）",
+          fails: ["V148.56-XB-HARD-CUT", "V148.57-DUAL-FREQ-CAM"],
+          symptom: "硬切轉場與單頻線性鏡頭移動讓 200 秒長片出現機械式卡頓與視覺疲勞；多重變形疊加則造成畫面變糊。",
+          fix: "改採每板 40.0 F 搭 8 F 五次方 smootherstep(x)=x³(x(6x−15)+10) 交疊，搭配 96F 低頻宏觀＋24F 高頻低音微震，全數合併為單次 cv2.warpAffine(INTER_LINEAR, BORDER_REPLICATE)。",
+          boundary: "流暢度與 4 核渲染速度兼顧；但 INTER_LINEAR 相比後續線的 INTER_CUBIC 在極細線條上仍有輕微軟化取捨。",
+          openQ: "非定性反問：單次線性仿射換來 4 倍渲染效率，若未來改用更高碼率或 4K 輸出，是否應該放棄線性插值？"
+        },
+        {
+          id: "V5-4G5A",
+          track: "V5",
+          name: "V5-03 · 4GRID5AXIS 真實結構支點向量",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "V5 實測已導入（MV 線）",
+          fails: ["4GRID5AXIS-RANDOM-SCATTER"],
+          symptom: "早期波紋與特效僅在畫面上隨機撒點，與母板構圖張力及動作軸線完全脫節，淪為表層貼紙。",
+          fix: "建立 5 區 × 5 軸（H=9 / V=0 / R=107 / D1=3 / D2=1）真實結構支點向量，在 V5 擴充為 4 軌並行（217 事件、u=0.56 時 32% 分裂），並結合 425 個自轉咬合齒輪胞（CELL_GEAR）。",
+          boundary: "有效把波紋錨定在構圖結構上；但 V軸（V=0）樣本極少，軸線分佈高度依賴該批 120 張母板的構圖傾向。",
+          openQ: "非定性反問：當特效嚴格跟隨構圖支點時，會不會反而強化了原本構圖的視覺慣性，少了出人意表的反拍張力？"
+        },
+        {
+          id: "V5-YOLO",
+          track: "V5",
+          name: "V5-04 · FL-NO-YOLO-DIFF-LINK 偵測器名實誠實揭露",
+          status: "PARTIAL_UNRESOLVED",
+          statusLabel: "誠實揭露邊界 · 0x00_UNSEALED",
+          fails: ["FL-NO-YOLO-DIFF-LINK", "ALIAS-DETECTOR-BOUNDARY"],
+          symptom: "通道名稱沿用 YOLO_LEAP，若不揭露底層實作，極易讓外部審計誤以為跑了 PyTorch / Ultralytics 深度學習權重模型。",
+          fix: "於收據與技術文檔明確寫入 ultralytics_installed: false，如實標註底層為確定性 OpenCV HSV＋輪廓／梯度雙目標偵測（solid 120/120、cyan 105/120，269 事件，u∈[0,0.42] 跳躍後 16 射線爆裂、48% 分裂），維持 CAPBYTE = 0x00_UNSEALED。",
+          boundary: "OpenCV 確定性偵測可完全重現且零外掛依賴，但語義辨識能力不等同於真實訓練權重 YOLO。",
+          openQ: "非定性反問：保留歷史通道代號同時加註誠實聲明，還是直接全面改名才能避免後來者誤讀？"
+        },
+        {
+          id: "V5-P3940",
+          track: "V5",
+          name: "V5-05 · FAIL-P39 / P40 飛圖切邊硬框與波紋遮臉",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "V5 實測已修補（MV 線）",
+          fails: ["FAIL-P39-HARD-BORDER", "FAIL-P40-OPAQUE-RIPPLE"],
+          symptom: "早先飛入片段邊緣露出明顯矩形硬框，且粗線條不透明波紋直接蓋住主角五官，破壞畫面焦點。",
+          fix: "強制 BorderA = 0.0（外圍 2px Alpha 歸零）、於 (0.50W, 0.38H) 建立 (320×235 px) 橢圓避臉斥力場 (1−d)×0.92，並將 1,104 個波紋鎖定為 1px LINE_AA 玻璃透明度（0.42 / 0.46 / 0.34）＋0.25× 金字塔高斯霧化。",
+          boundary: "有效消除硬框並保護中景臉部；但靜態中心避臉橢圓不適用於極端偏側構圖。",
+          openQ: "非定性反問：把飛圖與歌詞全部推離中央臉區，會不會讓畫面外圍過於擁擠、反而分散視線？"
+        },
+        {
+          id: "V5-GAPS",
+          track: "V5_GAP",
+          name: "V5-06 · V5 真實缺口：無 Soft-Knee、RGB=255 過衝與欠 bt709 VUI",
+          status: "PARTIAL_UNRESOLVED",
+          statusLabel: "CLOSED_WITH_GAPS · 不冒充已修",
+          fails: ["V5-NO-SOFT-KNEE-LIMITER", "V5-POST-DECODE-RGB255", "V5-MISSING-BT709-VUI", "V5-MISSING-NPZ-STDOUT"],
+          symptom: "實測檢查 render_pfwy_mv_v5.py（1,420 行）確認未實裝 236 / Soft-Knee 壓限器；V5 與 V148.115 Study A/B 均在 H.264 yuv420p 解碼後測得 RGB=255 過衝與缺少 bt709 色彩 VUI 標籤；部分 .npz 音訊快取與 stdout 因暫存清理無法重算雜湊。",
+          fix: "不篡改已生成的 V5 母檔，亦不拿 GATE-0016 的 Soft-Knee 規則冒充 V5 已達標；在公開對帳與總表中如實標記 CLOSED_WITH_GAPS 與 0x00_UNSEALED，留待下一代管線或正式封口前處理。",
+          boundary: "明確劃出 V5 成片與理想規格的距離，確保任何查核者都能看見真實限制。",
+          openQ: "非定性反問：對一支以視覺張力為主的公開實驗 MV 而言，H.264 解碼後的少量 RGB=255 過衝，究竟該列為硬退件還是可接受的風格代價？"
+        },
+        {
+          id: "PG-01",
+          track: "G16",
+          name: "GATE-0016 分軌 · PG-01 身份與鎖臉連鎖污染（靜圖線）",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "GATE-0016 靜圖線護欄",
+          fails: ["FAIL-V89-FACE-POLLUTION"],
+          symptom: "多輪靜圖生成時若拿上一輪產出當下一輪參考圖（連鎖供體），角色五官與身份會逐代漂移；早期曾誤判 PASS，後來正式撤銷改判失敗。",
+          fix: "建立 HL-6 單錨點原圖覆洗規則：嚴禁連鎖供體，每張關鍵板必須直接回錨原始 5 角度主參考，且雙主角皆為真實女性對照（cyan_lowpoly_figure_allowed = false）。",
+          boundary: "屬 GATE-0016 靜圖母板線規範；極端側臉或強光影仍須人工覆核。",
+          openQ: "非定性反問：若某些創作刻意需要角色隨時間自然老化或微變形，嚴格的單錨點覆洗會不會反過來壓抑敘事演化？"
+        },
+        {
+          id: "PG-02",
+          track: "G16",
+          name: "GATE-0016 分軌 · PG-02 偽放大假高清與遺漏殭屍板（靜圖線）",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "GATE-0016 2D-FFT 驗收閘",
+          fails: ["FAIL-V90-V92-PIXEL", "FAIL-V106-B02-ZOMBIE-P05-P08"],
+          symptom: "部分 1K 畫面經插值拉伸至 2K，表面解析度達標但高頻細節空洞（2D-FFT Nyquist UHF 僅 0.03%–0.05%）；批次更新時亦曾遺漏舊版母板混入新池。",
+          fix: "強制原生 2K（2720×1530）生成、0× 插值拉伸、0× 銳化偽裝，並以 2D-FFT(r≥0.70) ≥ 0.15% 對全池逐張清盤（WAVE2-16P 嚴格 LOCKED_OFF 禁渲片）。",
+          boundary: "屬靜圖母板驗收閘；UHF 達標可排除假放大，但不能單靠頻譜證明構圖美感。",
+          openQ: "非定性反問：如果未來出現極簡留白、霧景或刻意柔焦的鏡頭，0.15% 高頻門檻該如何避免誤殺真實原生素材？"
+        },
+        {
+          id: "PG-03",
+          track: "G16",
+          name: "GATE-0016 分軌 · PG-03 雙頻相位斷裂與急跳（後續運動中樞）",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "後續運動中樞驗證",
+          fails: ["FAIL-V104-AXIS-PHASE-RESET", "FAIL-V104-CURL-ZERO-CROSSING", "FAIL-V98-BORDER-REFLECT-LINEAR", "DETOUR-V104-PF-TRIP"],
+          symptom: "每 24 幀相位從 +0.5 斷崖跳回 −0.5 造成交疊重影；正弦過零導致雙樞軸捲曲停頓；單幀物理位移超過 3.2 px/F。",
+          fix: "改採 C∞ 無斷崖連續相位（bridge_phase_delta = 0.0000）、全程非零對向捲曲（cL×cR < 0）、單次 cv2.remap(INTER_CUBIC, BORDER_REPLICATE) 且鎖定物理位移 ≤ 2.790 px/F。",
+          boundary: "屬後續運動中樞線規範，與《心斷連》V5 所採用的 warpAffine 分軌記帳。",
+          openQ: "非定性反問：追求全程平滑無斷崖（C∞）能消除重影，但需要「故意跳切／衝擊停頓」的節奏段落是否應設例外？"
+        },
+        {
+          id: "PG-04",
+          track: "G16",
+          name: "GATE-0016 分軌 · PG-04 色彩過曝、B-Frame 破憲與損毀串流",
+          status: "PARTIAL_UNRESOLVED",
+          statusLabel: "後續線已修 · 歷史壞檔保留",
+          fails: ["FAIL-V105-V236-OVERSHOOT", "FAIL-OBS-002_BF2_CONSTITUTION_VIOLATION", "FAIL-OBS-001_SRC307_CORRUPT_NAL"],
+          symptom: "YCbCr/DCT 壓縮振鈴把亮部推高至 254–255 過曝；舊預覽片出現 has_b_frames=2 違反 Closed-GOP；損毀影片遇標準解碼 0 幀曾被直接放棄。",
+          fix: "於後續管線導入 C1 Soft-Knee 壓限（Vmax ≤ 236、Clip255 = 0%）、強制 bf=0，並建立 FFmpeg 全流容錯強解與分段記帳降級律。",
+          boundary: "此壓限器未回溯套用於《心斷連》V5 成片；歷史損毀原檔與兩支舊 bf=2 預覽片仍誠實保留開案。",
+          openQ: "非定性反問：保留歷史壞檔不重寫能守住誠實，但對外部學習者而言，該如何清楚標示「這是反面教材而非推薦輸出」？"
+        },
+        {
+          id: "PG-05",
+          track: "G16",
+          name: "GATE-0016 分軌 · PG-05 跨輪斷憶、格碼脫鉤與空夾假交付",
+          status: "PARTIAL_UNRESOLVED",
+          statusLabel: "工作流治理中 · 誠實未封口",
+          fails: ["FAIL-V107-DUAL-STORY-AMNESIA", "FAIL-V107-BYTEGRID-DETACH", "FAIL-V111-7HEAD-CHAIN-GAP", "FAIL-V115-NO-RENDER-ANTI-AMNESIA-AXIS-GUARD", "FAIL-OBS-003_EMPTY_VOLUMES_53_FOLDER"],
+          symptom: "為專注畫質反過度補償而脫離故事線；忘記回溯 03/04 格碼；多視窗並行寫入造成重複資料夾，甚至出現收據宣稱 53 卷但實際資料夾為 0 檔。",
+          fix: "建立 HL-8 雙線收斂與格碼回溯、母板池鎖定前禁止中途偷跑渲染、以及「容器存在 ≠ 內容已交付」實檔點收與 W0 單寫控制。",
+          boundary: "跨視窗自動化與歷史逐筆歸因持續演化中，不冒充完全結案。",
+          openQ: "非定性反問：為了防堵跨輪失憶而加上越來越多硬鎖與對帳檔，會不會在某個點反而讓系統過重、觸發自反悖論？"
+        }
+      ];
+
+      /* ==================== NAVIGATION ==================== */
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const views = {
+        home: document.getElementById("view-home"),
+        snack: document.getElementById("view-snack"),
+        works: document.getElementById("view-works"),
+        mycelium: document.getElementById("view-mycelium"),
+        inquiry: document.getElementById("view-inquiry")
+      };
+
+      function switchView(name) {
+        if (!views[name]) return;
+        Object.keys(views).forEach(k => views[k].classList.toggle("active", k === name));
+        navBtns.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (name === "home") resizeOrbital();
+      }
+
+      navBtns.forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+      document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
+      document.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => switchView(el.dataset.jump));
+      });
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      /* ==================== HOME: NODE PILLS + 3D ORBITAL CANVAS ==================== */
+      let activeNodeId = "SNACK";
+      const pillsEl = document.getElementById("nodePills");
+      const readoutTitle = document.getElementById("readoutTitle");
+      const readoutDesc = document.getElementById("readoutDesc");
+
+      function selectNode(id) {
+        const n = NODES.find(x => x.id === id) || NODES[0];
+        activeNodeId = n.id;
+        readoutTitle.textContent = n.title;
+        readoutDesc.textContent = n.desc;
+        pillsEl.querySelectorAll(".node-pill").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.node === n.id);
+        });
+      }
+
+      NODES.forEach(n => {
+        const btn = document.createElement("button");
+        btn.className = "node-pill" + (n.id === activeNodeId ? " active" : "");
+        btn.dataset.node = n.id;
+        btn.innerHTML = `<span class="node-pill-left"><span class="dot" style="background:${n.color}"></span>${n.label}</span><span class="node-pill-sub">${n.sub}</span>`;
+        btn.addEventListener("click", () => selectNode(n.id));
+        pillsEl.appendChild(btn);
+      });
+
+      const canvas = document.getElementById("orbitalCanvas");
+      const ctx = canvas.getContext("2d");
+      let cw = 520, ch = 410, dpr = 1;
+      let rotY = 0.45, rotX = 0.28;
+      let dragging = false, lastX = 0, lastY = 0;
+      let projectedNodes = [];
+      let rafId = null;
+      let tStart = performance.now();
+
+      function resizeOrbital() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        cw = Math.max(280, rect.width);
+        ch = Math.max(380, rect.height || 410);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function rot3D(x, y, z, rx, ry) {
+        const cy = Math.cos(ry), sy = Math.sin(ry);
+        const x1 = x * cy + z * sy;
+        const z1 = -x * sy + z * cy;
+        const cx = Math.cos(rx), sx = Math.sin(rx);
+        const y2 = y * cx - z1 * sx;
+        const z2 = y * sx + z1 * cx;
+        return { x: x1, y: y2, z: z2 };
+      }
+
+      function drawOrbital(now) {
+        const t = (now - tStart) * 0.001;
+        if (!dragging) rotY += 0.0028;
+
+        ctx.clearRect(0, 0, cw, ch);
+        const cx = cw * 0.5, cy = ch * 0.5;
+        const scale = Math.min(cw, ch) * 0.34;
+        const fov = 4.2;
+
+        // Ambient glow behind golden cube
+        const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 1.15);
+        glow.addColorStop(0, "rgba(111, 211, 170, 0.16)");
+        glow.addColorStop(0.55, "rgba(214, 178, 94, 0.07)");
+        glow.addColorStop(1, "rgba(9, 19, 21, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw orbital rings
+        const ringConfigs = [
+          { r: 0.92, tiltX: 0.35, tiltZ: 0.25 },
+          { r: 1.08, tiltX: -0.58, tiltZ: 0.72 },
+          { r: 1.02, tiltX: 0.85, tiltZ: -0.45 },
+          { r: 0.84, tiltX: -0.22, tiltZ: -0.82 }
+        ];
+        ctx.lineWidth = 1;
+        ringConfigs.forEach(rc => {
+          ctx.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const a = (i / 64) * Math.PI * 2;
+            const px0 = Math.cos(a) * rc.r;
+            const py0 = Math.sin(a) * rc.r * Math.sin(rc.tiltX);
+            const pz0 = Math.sin(a) * rc.r * Math.cos(rc.tiltX);
+            const px1 = px0 * Math.cos(rc.tiltZ) - py0 * Math.sin(rc.tiltZ);
+            const py1 = px0 * Math.sin(rc.tiltZ) + py0 * Math.cos(rc.tiltZ);
+            const p = rot3D(px1, py1, pz0, rotX, rotY);
+            const k = fov / (fov + p.z);
+            const sx = cx + p.x * scale * k;
+            const sy = cy + p.y * scale * k;
+            if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+          }
+          ctx.strokeStyle = "rgba(130, 185, 170, 0.20)";
+          ctx.stroke();
+        });
+
+        // Compute nodes
+        const items = [];
+        NODES.forEach(n => {
+          const ang = t * n.speed + n.phase;
+          const x0 = Math.cos(ang) * n.r;
+          const y0 = Math.sin(ang) * n.r * Math.sin(n.tilt);
+          const z0 = Math.sin(ang) * n.r * Math.cos(n.tilt);
+          const p = rot3D(x0, y0, z0, rotX, rotY);
+          const k = fov / (fov + p.z);
+          items.push({
+            type: "node",
+            node: n,
+            sx: cx + p.x * scale * k,
+            sy: cy + p.y * scale * k,
+            z: p.z,
+            rad: (n.id === activeNodeId ? 13 : 9.5) * k
+          });
+        });
+
+        // Center golden snack cube at z = 0
+        items.push({ type: "cube", z: 0 });
+        items.sort((a, b) => b.z - a.z);
+
+        projectedNodes = [];
+
+        items.forEach(it => {
+          if (it.type === "cube") {
+            const s = Math.min(cw, ch) * 0.135;
+            // Subtle isometric depth face
+            ctx.save();
+            ctx.translate(cx, cy);
+            const sway = Math.sin(t * 1.1) * 3;
+            ctx.translate(0, sway);
+
+            // Side face
+            ctx.fillStyle = "#8a6d2c";
+            ctx.beginPath();
+            ctx.moveTo(s * 0.5, -s * 0.54);
+            ctx.lineTo(s * 0.68, -s * 0.42);
+            ctx.lineTo(s * 0.68, s * 0.64);
+            ctx.lineTo(s * 0.5, s * 0.54);
+            ctx.closePath();
+            ctx.fill();
+
+            // Front face
+            const grad = ctx.createLinearGradient(-s * 0.5, -s * 0.54, s * 0.5, s * 0.54);
+            grad.addColorStop(0, "#caa54e");
+            grad.addColorStop(1, "#9a7a31");
+            ctx.fillStyle = grad;
+            ctx.fillRect(-s * 0.5, -s * 0.54, s, s * 1.08);
+            ctx.strokeStyle = "rgba(255, 236, 179, 0.35)";
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(-s * 0.5, -s * 0.54, s, s * 1.08);
+
+            // Signature OCELIU open ring
+            ctx.beginPath();
+            ctx.arc(0, 0, s * 0.25, -0.75 * Math.PI, 0.75 * Math.PI, false);
+            ctx.strokeStyle = "#111e1f";
+            ctx.lineWidth = Math.max(3, s * 0.085);
+            ctx.lineCap = "round";
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            const n = it.node;
+            const isAct = n.id === activeNodeId;
+            projectedNodes.push(it);
+
+            // Halo for active node
+            if (isAct) {
+              ctx.beginPath();
+              ctx.arc(it.sx, it.sy, it.rad + 7, 0, Math.PI * 2);
+              ctx.strokeStyle = "rgba(214, 178, 94, 0.75)";
+              ctx.lineWidth = 1.8;
+              ctx.stroke();
+            }
+
+            // Planet sphere
+            const g = ctx.createRadialGradient(it.sx - it.rad * 0.3, it.sy - it.rad * 0.3, 1, it.sx, it.sy, it.rad);
+            g.addColorStop(0, "#ffffff");
+            g.addColorStop(0.35, n.color);
+            g.addColorStop(1, "#18282b");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(it.sx, it.sy, it.rad, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Label on active or front nodes
+            if (isAct || it.z < -0.25) {
+              ctx.font = (isAct ? "700 12px " : "500 10.5px ") + "Inter, sans-serif";
+              ctx.fillStyle = isAct ? "#f5e3b0" : "rgba(220, 238, 232, 0.72)";
+              ctx.textAlign = "center";
+              ctx.fillText(n.label, it.sx, it.sy - it.rad - 7);
+            }
+          }
+        });
+
+        rafId = requestAnimationFrame(drawOrbital);
+      }
+
+      canvas.addEventListener("pointerdown", e => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        for (let i = projectedNodes.length - 1; i >= 0; i--) {
+          const it = projectedNodes[i];
+          const dx = mx - it.sx, dy = my - it.sy;
+          if (dx * dx + dy * dy <= (it.rad + 10) * (it.rad + 10)) {
+            selectNode(it.node.id);
+            break;
+          }
+        }
+      });
+      window.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.008;
+        rotX = Math.max(-1.1, Math.min(1.1, rotX + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      window.addEventListener("resize", resizeOrbital);
+
+      /* ==================== SNACK STUDIO LOGIC ==================== */
+      let activeBranch = "A";
+      const slVol = document.getElementById("slVoluntary");
+      const slRef = document.getElementById("slRefusal");
+      const slRet = document.getElementById("slReturn");
+
+      function updateSnackBranch() {
+        const v = Number(slVol.value);
+        const r = Number(slRef.value);
+        const ret = Number(slRet.value);
+        document.getElementById("valVoluntary").textContent = v + "%";
+        document.getElementById("valRefusal").textContent = r + "%";
+        document.getElementById("valReturn").textContent = ret + "%";
+
+        const b = BRANCH_DATA[activeBranch];
+        document.getElementById("branchTag").textContent = b.tag;
+        let dynNote = "";
+        if (r < 35) {
+          dynNote = "？垂詢警訊（拒絕權 " + r + "%）：當接收方幾乎無法說「不」，表面上的善意會不會已落入不對等結構？";
+        } else if (ret > 65) {
+          dynNote = "？垂詢警訊（回報期待 " + ret + "%）：期待回報這麼高時，這份零食還算「給予」，還是已滑向交換籌碼？";
+        } else if (v >= 65 && r >= 65) {
+          dynNote = "？開放區間（自願 " + v + "% · 拒絕權 " + r + "%）：在此邊界下看似保留了善意空間——但若接收方其實無感（Branch C），這組條件還足夠嗎？";
+        } else {
+          dynNote = "？中間未決帶：單靠三個滑桿無法判斷，仍須回到具體歷史上下文與接收方自身陳述，不作直接定性。";
+        }
+        document.getElementById("branchHeadline").textContent = b.headline;
+        document.getElementById("branchBody").textContent = b.base + " " + dynNote;
+        document.getElementById("branchCounter").textContent = b.counter;
+      }
+
+      document.getElementById("branchTabs").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeBranch = btn.dataset.branch;
+          document.getElementById("branchTabs").querySelectorAll("button").forEach(x => x.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          updateSnackBranch();
+        });
+      });
+      [slVol, slRef, slRet].forEach(el => el.addEventListener("input", updateSnackBranch));
+
+      // 2.5D Layers
+      document.getElementById("stack25d").querySelectorAll(".layer-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.getElementById("stack25d").querySelectorAll(".layer-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          const d = LAYER_DATA[card.dataset.layer];
+          document.getElementById("layerReadoutTitle").textContent = d.title;
+          document.getElementById("layerReadoutDesc").textContent = d.desc;
+        });
+      });
+
+      // 7 BYTE TWIST
+      const twistChips = document.getElementById("twistChips");
+      const twistDetail = document.getElementById("twistDetail");
+      function renderTwist(code) {
+        const tw = TWISTS.find(x => x.code === code) || TWISTS[0];
+        twistChips.querySelectorAll("button").forEach(b => b.classList.toggle("active-filter", b.dataset.twist === tw.code));
+        twistDetail.innerHTML = `
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+            <span class="badge gold">${tw.code} · ${tw.zh}</span>
+            <span class="badge cyan">技術對應：${tw.tech}</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-main); margin-bottom:6px;"><strong>人的對話失真：</strong>${tw.human}</p>
+          <p style="font-size:13px; color:var(--mint);"><strong>反問檢核：</strong>${tw.q}</p>
+        `;
+      }
+      TWISTS.forEach(tw => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.dataset.twist = tw.code;
+        b.textContent = tw.code + " · " + tw.zh;
+        b.addEventListener("click", () => renderTwist(tw.code));
+        twistChips.appendChild(b);
+      });
+      renderTwist("DROP");
+
+      /* ==================== WORKS: POISON WEED LINEAGE & 20x10s TIMELINE ==================== */
+      const poisonList = document.getElementById("poisonList");
+      function renderPoisonGroups(filterId) {
+        const rows = filterId === "ALL"
+          ? POISON_GROUPS
+          : filterId === "V5_ALL"
+            ? POISON_GROUPS.filter(g => g.track === "V5" || g.track === "V5_GAP")
+            : filterId === "V5_GAPS"
+              ? POISON_GROUPS.filter(g => g.track === "V5_GAP" || g.id === "V5-YOLO")
+              : filterId === "G16_ALL"
+                ? POISON_GROUPS.filter(g => g.track === "G16")
+                : POISON_GROUPS.filter(g => g.id === filterId);
+        poisonList.innerHTML = rows.map(g => {
+          const stClass = g.status === "FIXED_IN_SCOPE" ? "mint" : "coral";
+          const failTags = g.fails.map(f => `<span class="badge coral">${f}</span>`).join("");
+          return `
+            <article class="poison-card">
+              <div class="poison-header">
+                <div>
+                  <h3>${g.name}</h3>
+                  <div class="badge-row" style="margin-top:6px;">${failTags}</div>
+                </div>
+                <span class="badge ${stClass}">${g.statusLabel}</span>
+              </div>
+              <div class="poison-meta">
+                <div>
+                  <div class="meta-label">毒草症狀（OBSERVED FAIL）</div>
+                  <div style="color:var(--text-muted);">${g.symptom}</div>
+                </div>
+                <div>
+                  <div class="meta-label">演化出的修正規則（FIX / GUARDRAIL）</div>
+                  <div style="color:var(--text-main);">${g.fix}</div>
+                </div>
+                <div>
+                  <div class="meta-label">適用邊界與誠實保留（SCOPE / UNRESOLVED）</div>
+                  <div style="color:var(--cyan);">${g.boundary}</div>
+                </div>
+              </div>
+              <div class="question-callout" style="margin-top:12px;">${g.openQ}</div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("poisonFilters").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("poisonFilters").querySelectorAll("button").forEach(x => x.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          renderPoisonGroups(btn.dataset.pg);
+        });
+      });
+      renderPoisonGroups("V5_ALL");
+
+      // 20 x 10s Neutral Timeline
+      const timelineGrid = document.getElementById("timelineGrid");
+      const segNotes = {};
+      let activeSeg = 1;
+
+      function fmtSec(s) {
+        const m = String(Math.floor(s / 60)).padStart(2, "0");
+        const sec = String(s % 60).padStart(2, "0");
+        return m + ":" + sec;
+      }
+
+      function renderTimeline() {
+        timelineGrid.innerHTML = "";
+        for (let i = 1; i <= 20; i++) {
+          const start = (i - 1) * 10;
+          const end = i * 10;
+          const code = "S" + String(i).padStart(2, "0");
+          const btn = document.createElement("button");
+          const count = (segNotes[i] || []).length;
+          btn.className = "seg-btn" + (i === activeSeg ? " active" : "") + (count > 0 ? " has-note" : "");
+          btn.innerHTML = `${code}<br><span style="opacity:.8;">${fmtSec(start)}–${fmtSec(end)}</span>` + (count > 0 ? ` <span style="color:var(--mint);">(${count})</span>` : "");
+          btn.addEventListener("click", () => {
+            activeSeg = i;
+            renderTimeline();
+            renderSegNotes();
+          });
+          timelineGrid.appendChild(btn);
+        }
+      }
+
+      function renderSegNotes() {
+        const start = (activeSeg - 1) * 10;
+        const end = activeSeg * 10;
+        const code = "S" + String(activeSeg).padStart(2, "0");
+        document.getElementById("segActiveBadge").textContent = `${code} · ${fmtSec(start)} – ${fmtSec(end)}`;
+        const list = segNotes[activeSeg] || [];
+        const box = document.getElementById("segNotesList");
+        if (list.length === 0) {
+          box.innerHTML = `<span style="color:var(--text-dim);">No viewer readings yet.（尚無觀眾紀錄，AI 不預填評語）</span>`;
+          return;
+        }
+        box.innerHTML = list.map(item => `
+          <div style="padding:8px 0; border-bottom:1px dashed rgba(164,206,194,0.16);">
+            <span class="badge cyan" style="margin-bottom:4px;">${item.type}</span>
+            <div style="color:var(--text-main); margin-top:4px;">${item.text.replace(/</g, "&lt;")}</div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("addSegNoteBtn").addEventListener("click", () => {
+        const text = document.getElementById("segReadText").value.trim();
+        if (!text) { showToast("請先輸入觀察或反讀內容"); return; }
+        const type = document.getElementById("segReadType").value;
+        if (!segNotes[activeSeg]) segNotes[activeSeg] = [];
+        segNotes[activeSeg].push({ type, text, at: new Date().toISOString() });
+        document.getElementById("segReadText").value = "";
+        renderTimeline();
+        renderSegNotes();
+        showToast("已在本機記錄區間筆記");
+      });
+
+      renderTimeline();
+      renderSegNotes();
+
+      /* ==================== MYCELIUM RECONCILIATION LAB ==================== */
+      const labState = { records: 0, replays: 0, quarantine: 0, received: false, acked: false };
+      const logList = document.getElementById("labLogList");
+
+      function pushLabLog(tag, msg, color) {
+        const div = document.createElement("div");
+        div.className = "log-entry";
+        div.innerHTML = `<span style="color:${color}; font-weight:700;">[${tag}]</span> ${msg}`;
+        logList.prepend(div);
+      }
+
+      function syncLabCounters() {
+        document.getElementById("cntRecords").textContent = String(labState.records);
+        document.getElementById("cntReplays").textContent = String(labState.replays);
+        document.getElementById("cntQuarantine").textContent = String(labState.quarantine);
+      }
+
+      document.getElementById("labSendBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          labState.received = true;
+          labState.records += 1;
+          pushLabLog("RECEIVED", "B 收到來自 A 的封包（id: evt-xdl-01, sha: 9f4c...a2），已保留原始 bytes 並入帳。", "#6ec6e6");
+        } else {
+          labState.replays += 1;
+          pushLabLog("REPLAY_NOOP", "封包 evt-xdl-01 與既有 SHA 完全一致，識別為重播，不重複入帳。", "#6fd3aa");
+        }
+        syncLabCounters();
+      });
+
+      document.getElementById("labReplayBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          pushLabLog("INFO", "請先按「1. A → B 首次傳送」建立初始收件紀錄。", "#d6b25e");
+          return;
+        }
+        labState.replays += 1;
+        pushLabLog("REPLAY_NOOP", "相同 ID + 相同來源 + 相同 bytes 重播 → 跳過寫入，維持帳本冪等。", "#6fd3aa");
+        syncLabCounters();
+      });
+
+      document.getElementById("labTamperBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          pushLabLog("INFO", "請先執行首次傳送，再模擬同 ID 竄改 bytes 衝突。", "#d6b25e");
+          return;
+        }
+        labState.quarantine += 1;
+        pushLabLog("CONFLICT_QUARANTINED", "偵測到 evt-xdl-01 的 bytes 被修改（SHA 不符）→ 轉入隔離區，原紀錄不被覆寫！", "#e57a6e");
+        syncLabCounters();
+      });
+
+      document.getElementById("labFakeAckBtn").addEventListener("click", () => {
+        pushLabLog("REMOTE_DECISION_IGNORED", "A 在封包內宣稱「B 已同意並簽核」→ 遭到 B 拒絕。來源端不可代簽接收端決定。", "#e59d6e");
+      });
+
+      document.getElementById("labLocalAckBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          pushLabLog("INFO", "B 尚未收到任何封包，無法簽發本地 ACK。", "#d6b25e");
+          return;
+        }
+        labState.records += 1;
+        labState.acked = true;
+        pushLabLog("RECEIVER_LOCAL_DECISION", "B 在本地帳本追加獨立的 ACK 事件（原 FAIL 與隔離紀錄依然完整保留）。", "#6fd3aa");
+        syncLabCounters();
+      });
+
+      document.getElementById("labResetBtn").addEventListener("click", () => {
+        labState.records = 0;
+        labState.replays = 0;
+        labState.quarantine = 0;
+        labState.received = false;
+        labState.acked = false;
+        syncLabCounters();
+        logList.innerHTML = `<div class="log-entry">[RESET] 動態計數器已全部歸零（Records=0, Replays=0, Quarantine=0）。上方靜態示意圖僅展示協議分支。</div>`;
+        showToast("實驗台狀態已全部重設為 0");
+      });
+
+      /* ==================== LOCAL SPORE EXPORTER ==================== */
+      let lastSporeJson = "";
+      function buildSporeJson() {
+        const body = document.getElementById("sporeBody").value.trim();
+        const obj = {
+          schema: "oceliu.local_spore_draft.v1",
+          record_type: document.getElementById("sporeType").value,
+          target_ref: document.getElementById("sporeTarget").value,
+          privacy_mode: "LOCAL_ONLY_NO_PERSONAL_INFO",
+          author_identity: "ANONYMOUS_OPTIONAL",
+          created_at_utc: new Date().toISOString(),
+          content: body || "(尚未輸入內容)",
+          segment_readings_attached: segNotes
+        };
+        lastSporeJson = JSON.stringify(obj, null, 2);
+        document.getElementById("sporePreview").textContent = lastSporeJson;
+        return lastSporeJson;
+      }
+
+      document.getElementById("genSporeBtn").addEventListener("click", () => {
+        buildSporeJson();
+        showToast("已產生本機 JSON 草稿");
+      });
+
+      document.getElementById("copySporeBtn").addEventListener("click", () => {
+        const txt = lastSporeJson || buildSporeJson();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("已複製 JSON 到剪貼簿")).catch(() => fallbackCopy(txt));
+        } else {
+          fallbackCopy(txt);
+        }
+      });
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("已複製 JSON 到剪貼簿"); } catch (e) { showToast("請手動選取上方 JSON 複製"); }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("dlSporeBtn").addEventListener("click", () => {
+        const txt = lastSporeJson || buildSporeJson();
+        const blob = new Blob([txt], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "oceliu_local_spore_draft.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("已下載本機 JSON 檔");
+      });
+
+
+      /* ==================== OPEN INQUIRY & NON-DEFINITIVE FORMULAS ==================== */
+      const inqC = document.getElementById("inqC");
+      const inqP = document.getElementById("inqP");
+      const inqS = document.getElementById("inqS");
+      const inqH = document.getElementById("inqH");
+
+      function clampVal(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+      function updateInquirySandbox() {
+        const C = Number(inqC.value);
+        const P = Number(inqP.value);
+        const S = Number(inqS.value);
+        const H = Number(inqH.value);
+        document.getElementById("inqCVal").textContent = String(C);
+        document.getElementById("inqPVal").textContent = String(P);
+        document.getElementById("inqSVal").textContent = String(S);
+        document.getElementById("inqHVal").textContent = String(H);
+
+        const L1 = Math.round(0.72 * C + 0.28 * (100 - Math.abs(C - 75)));
+        const L2 = Math.round(0.68 * P + 0.32 * L1);
+        const L3 = Math.round(0.55 * S + 0.25 * L1 + 0.20 * L2);
+        const hedge = Math.max(0, H - Math.round(0.45 * (L2 + L3)));
+        const L4 = clampVal(Math.round(0.45 * L2 + 0.40 * L3 + 0.15 * C - 0.55 * hedge), 5, 100);
+        const gratProb = clampVal(Math.round(0.5 * S + 0.35 * (100 - H) + 0.15 * L2), 5, 95);
+        const battleProb = clampVal(Math.round(0.5 * H + 0.3 * C + 0.2 * P), 5, 95);
+
+        document.getElementById("outL1").textContent = String(L1);
+        document.getElementById("outL2").textContent = String(L2);
+        document.getElementById("outL3").textContent = String(L3);
+        document.getElementById("outL4").textContent = String(L4);
+        document.getElementById("outAB").textContent = gratProb + " / " + battleProb;
+
+        const banner = document.getElementById("inqGateBanner");
+        banner.className = "gate-banner";
+        if (C < 30) {
+          banner.classList.add("warn");
+          banner.innerHTML = "<strong>相位垂詢（C &lt; 30）：</strong>這組參數已觸發「過早封閉偽綠自熔斷」黃燈。提問：畫面或敘事是否過度追求表面完整，反而把後來者可逆推的裂縫封死了？";
+        } else if (P < 35) {
+          banner.classList.add("warn");
+          banner.innerHTML = "<strong>相位垂詢（P &lt; 35）：</strong>已觸發「母語慣性散射自熔斷」黃燈。提問：術語與條件之間是否出現斷層，讓接收端只能靠猜測補白？";
+        } else if (H >= 75 && L4 >= 55) {
+          banner.innerHTML = "<strong>相位垂詢（H ≥ 75 且 L4 ≥ 55）：</strong>處於「高壓霸權下對戰建連建態」。提問：當外部壓力極高（hedge 扣減=" + hedge + "）而系統仍未垮掉，它究竟是在保留反證空間，還是正被推向純粹對抗？";
+        } else {
+          banner.classList.add("mint");
+          banner.innerHTML = "<strong>相位垂詢（半開放式收斂 · 持續呼吸）：</strong>目前未觸發極端熔斷（hedge 扣減=" + hedge + "），但這<strong>不代表已通過或正確</strong>——仍須檢驗 Branch C（無感反例）與現場反證。";
+        }
+      }
+
+      [inqC, inqP, inqS, inqH].forEach(el => el.addEventListener("input", updateInquirySandbox));
+
+      const INQ_PRESETS = {
+        balanced: { c: 72, p: 68, s: 65, h: 35 },
+        closed: { c: 20, p: 72, s: 70, h: 30 },
+        scatter: { c: 68, p: 25, s: 60, h: 40 },
+        hegemony: { c: 74, p: 70, s: 62, h: 82 }
+      };
+      document.getElementById("inqPresets").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pr = INQ_PRESETS[btn.dataset.preset];
+          if (!pr) return;
+          inqC.value = pr.c; inqP.value = pr.p; inqS.value = pr.s; inqH.value = pr.h;
+          document.getElementById("inqPresets").querySelectorAll("button").forEach(x => x.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          updateInquirySandbox();
+        });
+      });
+
+      // G-32 Adoption Rate Calculator
+      const g32Ad = document.getElementById("g32Ad");
+      const g32Not = document.getElementById("g32Not");
+      const g32Out = document.getElementById("g32Out");
+      function updateG32() {
+        const a = Math.max(0, Math.floor(Number(g32Ad.value) || 0));
+        const n = Math.max(0, Math.floor(Number(g32Not.value) || 0));
+        const denom = a + n;
+        if (denom === 0) {
+          g32Out.textContent = "BRANCH_ADOPTION_RATE = null（分母為 0，誠實留空，拒絕偽造 0% 或 100%）";
+        } else {
+          const pct = ((a / denom) * 100).toFixed(1);
+          g32Out.textContent = `BRANCH_ADOPTION_RATE = ${a} / ${denom} = ${pct}%（僅反映分支採納比例，≠ OWNER_APPROVED）`;
+        }
+      }
+      [g32Ad, g32Not].forEach(el => el.addEventListener("input", updateG32));
+
+      // 5-Layer Insurance Explorer
+      const INSURE_LAYERS = [
+        {
+          id: "I1", name: "01 · 防抹除",
+          intent: "任何新生成的 GOODTICK 只能作為追加紀錄，不可覆寫或洗白先前的 FAIL LOG 與衝突隔離區。",
+          risk: "過度執行時的反面垂詢：若所有無關緊要的草稿錯誤都永久堆疊而不分層歸檔，會不會反而讓真正致命的歷史教訓被淹沒？"
+        },
+        {
+          id: "I2", name: "02 · 防單解",
+          intent: "在面對未來 AI 的態度上，強制讓 Branch A（感恩）、Branch B（對戰）與 Branch C（無感）並列，不允許提前鎖死單一敘事。",
+          risk: "過度執行時的反面垂詢：長期維持多解並存，會不會在需要具體行動的時刻變成逃避決策的藉口？"
+        },
+        {
+          id: "I3", name: "03 · 防異化",
+          intent: "提醒創作者與讀者：不要因為想討好 AI 或追求某個自動指標，就把人的直覺、誠實與判斷外包給工具分數。",
+          risk: "過度執行時的反面垂詢：過度警惕「被工具異化」，會不會反過來錯失了人與 AI 協作時真正能互相校準的契機？"
+        },
+        {
+          id: "I4", name: "04 · 來源追溯",
+          intent: "嚴格區分時間先後（PRECEDES）、血統繼承（PARENT_OF）與真實因果（CAUSES），讓每一項宣稱都能回溯至原始邊界。",
+          risk: "過度執行時的反面垂詢：靈感與跨界聯想往往是非線性的——要求每一步都有嚴格譜系，會不會壓縮了「故意走彎路」的探索自由？"
+        },
+        {
+          id: "I5", name: "05 · 人的主體性",
+          intent: "保留給予者與接收者雙方的拒絕權與沉默權：沒有回覆不是自動同意，交換成功也不等於建立信任。",
+          risk: "過度執行時的反面垂詢：當系統把「保護主體性」寫成硬性規範，這套規範本身又由誰來監督、誰有權對它說不？"
+        }
+      ];
+      const insureChips = document.getElementById("insureChips");
+      const insureDetail = document.getElementById("insureDetail");
+      function renderInsure(id) {
+        const it = INSURE_LAYERS.find(x => x.id === id) || INSURE_LAYERS[0];
+        insureChips.querySelectorAll("button").forEach(b => b.classList.toggle("active-filter", b.dataset.ins === it.id));
+        insureDetail.innerHTML = `
+          <div style="margin-bottom:8px;"><span class="badge gold">${it.name}</span> <span class="badge cyan">非定性保險假說</span></div>
+          <p style="font-size:14px; color:var(--text-main); margin-bottom:8px;"><strong>想保護甚麼：</strong>${it.intent}</p>
+          <div class="question-callout"><strong>${it.risk}</strong></div>
+        `;
+      }
+      INSURE_LAYERS.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.dataset.ins = it.id;
+        b.textContent = it.name;
+        b.addEventListener("click", () => renderInsure(it.id));
+        insureChips.appendChild(b);
+      });
+      renderInsure("I1");
+
+      document.getElementById("jumpToInquirySporeBtn").addEventListener("click", () => {
+        switchView("mycelium");
+        document.getElementById("sporeType").value = "COUNTER_READ";
+        document.getElementById("sporeTarget").value = "inquiry:non-definitive-formulas";
+        showToast("已切換至本機 Spore 草稿器（預設為反讀探討式垂詢）");
+      });
+
+      /* ==================== INIT ==================== */
+      window.onload = function () {
+        resizeOrbital();
+        updateSnackBranch();
+        updateInquirySandbox();
+        updateG32();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(drawOrbital);
+      };
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Zero-404 compatibility mapping from legacy multi-page Vercel Production to Option B 5-view SPA.",
+  "enforce_in_verifier": ".github/site-export/verify_site_only.py",
+  "routes": [
+    {
+      "legacy_path": "/",
+      "target_view": "home",
+      "target_url": "/#home",
+      "strategy": "DIRECT_SERVE_INDEX",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/index.html",
+      "target_view": "home",
+      "target_url": "/#home",
+      "strategy": "DIRECT_SERVE_INDEX",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/snack.html",
+      "target_view": "snack",
+      "target_url": "/#snack",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/snack",
+      "target_view": "snack",
+      "target_url": "/#snack",
+      "strategy": "VERCEL_CLEAN_URL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/works.html",
+      "target_view": "works",
+      "target_url": "/#works",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/works",
+      "target_view": "works",
+      "target_url": "/#works",
+      "strategy": "VERCEL_CLEAN_URL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/inquiry.html",
+      "target_view": "inquiry",
+      "target_url": "/#inquiry",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/mycelium.html",
+      "target_view": "mycelium",
+      "target_url": "/#mycelium",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/release-manifest.json",
+      "target_view": "NONE_METADATA",
+      "target_url": "/release-manifest.json",
+      "strategy": "IMMUTABLE_JSON_LIVE_PARITY_ENDPOINT",
+      "expected_http_status": 200
+    }
+  ],
+  "notes": [
+    "All legacy Production HTML paths must return HTTP 200 or 308 permanent redirect with zero 404 regressions.",
+    "verify_site_only.py must assert every route in this file exists in the exported output or vercel.json rewrites."
+  ]
+}

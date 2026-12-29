@@ -1,0 +1,79 @@
+{
+  "contract_schema_version": "1.0.0",
+  "architecture_mode": "OPTION_B_SINGLE_WRITER_BY_DOMAIN",
+  "public_ui_single_writer_repo": "JUN-ZS/oceliu-commons-public",
+  "private_exporter_consumer_repo": "oceliu-commons",
+  "release_authority_repo": "oceliu-core",
+  "entry_artifact": {
+    "path": "index.html",
+    "sha256": "c7ba238a8f03b2b3bf347ac617912cfb197aaaf32592e0ade5efffa1334eabbf",
+    "size_bytes": 137703,
+    "zero_cdn": true,
+    "privacy_scrubbed": true
+  },
+  "modular_surface_paths": [
+    "index.html",
+    "assets/css/oceliu-commons.css",
+    "assets/js/oceliu-commons.js",
+    "assets/js/oceliu-data.js",
+    "data/",
+    "modules/",
+    "schemas/",
+    "tests/"
+  ],
+  "required_views": [
+    {
+      "id": "view-home",
+      "nav_target": "home",
+      "role": "open_inquiry_portal"
+    },
+    {
+      "id": "view-inquiry",
+      "nav_target": "inquiry",
+      "role": "non_definitive_formula_sandbox"
+    },
+    {
+      "id": "view-snack",
+      "nav_target": "snack",
+      "role": "snack_entrance_and_byte_twists"
+    },
+    {
+      "id": "view-works",
+      "nav_target": "works",
+      "role": "xinduanlian_v5_and_gate0016_separated_audit"
+    },
+    {
+      "id": "view-mycelium",
+      "nav_target": "mycelium",
+      "role": "local_spore_draft_exporter"
+    }
+  ],
+  "required_dom_guards": [
+    {
+      "selector": "#view-works .table-wrap[tabindex='0'][role='region']",
+      "purpose": "390px_independent_horizontal_scroll_and_a11y"
+    },
+    {
+      "selector": "#poisonFilters",
+      "purpose": "v5_vs_gate0016_filter_separation"
+    },
+    {
+      "selector": "#orbitalCanvas",
+      "purpose": "3d_relationship_orbit_canvas"
+    }
+  ],
+  "invariants": {
+    "v5_audit_state": "CLOSED_WITH_GAPS",
+    "v5_capbyte_seal": "0x00_UNSEALED",
+    "gate0016_still_track_state": "LOCKED_OFF",
+    "raw_v5_media_allowed_in_public": false,
+    "private_repo_locators_allowed_in_public": false,
+    "mobile_zero_overflow_widths_px": [
+      320,
+      390,
+      768,
+      1280,
+      1440
+    ]
+  }
+}
