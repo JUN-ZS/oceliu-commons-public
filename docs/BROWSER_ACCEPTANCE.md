@@ -3,37 +3,40 @@
 **Date:** 2026-12-29  
 **Repository:** JUN-ZS/oceliu-commons-public  
 **Branch:** refactor/modular-commons-structure-v1  
-**Browser-tested source commit:** 51525aee23ddcd7282b020a9be2ba1e2e597c9f9
+**Browser-tested source commit:** 6caad03ab6fbb40c776756b39bef4447e107a0c4
 
 ## Result
 
-**26 / 26 browser smoke checks passed.** The smoke was run against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
+**29 / 29 browser smoke checks passed.** The test ran against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
 
 The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to the published site's runtime.
 
 ## Coverage
 
 - All five navigation views open: Home, Open Inquiry, SNACK, PFWY / XDL V5, and MYCELIUM.
+- The brand home control responds to both Enter and Space.
 - SNACK Branch A / B / C each changes the displayed branch content.
 - XDL poison filters return 6 V5 groups, 2 V5 gap records, 5 GATE-0016 records, and 11 total; V5 CLOSED_WITH_GAPS and GATE-0016 LOCKED_OFF labels remain visible.
-- MYCELIUM receive, replay idempotence, conflicting-byte quarantine, ignored source-claimed ACK, receiver-local ACK, and reset all behave as specified by the local simulation.
+- The XDL comparison table can receive keyboard focus.
+- MYCELIUM receive, replay idempotence, conflicting-byte quarantine, ignored source-claimed ACK, receiver-local ACK, and reset behave as specified by the local simulation.
 - Spore draft follows oceliu.local_spore_draft.v1, retains LOCAL_ONLY_NO_PERSONAL_INFO, and downloads as oceliu_local_spore_draft.json.
 - G-32 calculates 3 / 4 as 75.0%; the Open Inquiry slider updates its output.
-- Each of the five views was checked at 390 × 844. All had documentElement.scrollWidth === innerWidth === 390.
+- Each view was checked at 390 × 844. All five had documentElement.scrollWidth === innerWidth === 390.
 - No console errors, failed requests, or external runtime network requests were observed.
 
-## Defect found and corrected
+## Defects found and corrected
 
-The first mobile pass exposed a real defect in the Works view: the three-column V5 / GATE-0016 comparison table expanded the document to 503px on a 390px viewport.
+1. The Works view's three-column V5 / GATE-0016 comparison table initially expanded the document to 503px on a 390px viewport. It is now contained in a constrained, horizontally scrollable region with a keyboard focus target and accessible region label.
+2. The brand home control had role=button and tabindex=0 but only a mouse click handler. Enter and Space handlers have been added and tested.
 
-The table now sits in a constrained, horizontally scrollable region. The wrapper has a keyboard focus target and an accessible region label. The rerun passed for all five views.
+Both defects were found by browser tests, not inferred from static source inspection.
 
 ## Additional validation
 
 - node --check — data, behavior, and browser smoke files passed.
 - python3 tools/validate_public_site.py — PASS.
 - python3 -m unittest discover -s tests -v — 4 / 4 passed.
-- GitHub Actions run #7 (52553568611) — success on the browser-tested source commit 51525aee23ddcd7282b020a9be2ba1e2e597c9f9.
+- GitHub Actions run #10 (52553984580) — success on browser-tested source commit 6caad03ab6fbb40c776756b39bef4447e107a0c4.
 
 ## Boundaries not implied by this receipt
 
