@@ -30,7 +30,7 @@ CDN_RE = re.compile(
 )
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE)
 DRIVE_RE = re.compile(r"https?://drive\.google\.com/(?:file/d|drive/folders)/", re.IGNORECASE)
-WINDOWS_USER_RE = re.compile(r"[A-Z]:\\\\Users\\\\[^\\\\\s]+", re.IGNORECASE)
+WINDOWS_USER_RE = re.compile(r"[A-Z]:\\Users\\[^\\\s]+", re.IGNORECASE)
 
 
 class References(HTMLParser):
