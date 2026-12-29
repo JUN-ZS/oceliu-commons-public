@@ -1,14 +1,14 @@
 (function () {
       /* ==================== DATA ==================== */
-      const NODES = window.OCELIU_DATA.NODES;;
+      const NODES = window.OCELIU_DATA.NODES;
 
-      const BRANCH_DATA = window.OCELIU_DATA.BRANCH_DATA;;
+      const BRANCH_DATA = window.OCELIU_DATA.BRANCH_DATA;
 
-      const LAYER_DATA = window.OCELIU_DATA.LAYER_DATA;;
+      const LAYER_DATA = window.OCELIU_DATA.LAYER_DATA;
 
-      const TWISTS = window.OCELIU_DATA.TWISTS;;
+      const TWISTS = window.OCELIU_DATA.TWISTS;
 
-      const POISON_GROUPS = window.OCELIU_DATA.POISON_GROUPS;;
+      const POISON_GROUPS = window.OCELIU_DATA.POISON_GROUPS;
 
       /* ==================== NAVIGATION ==================== */
       const navBtns = document.querySelectorAll(".nav-btn");
@@ -643,7 +643,7 @@
 
       [inqC, inqP, inqS, inqH].forEach(el => el.addEventListener("input", updateInquirySandbox));
 
-      const INQ_PRESETS = window.OCELIU_DATA.INQ_PRESETS;;
+      const INQ_PRESETS = window.OCELIU_DATA.INQ_PRESETS;
       document.getElementById("inqPresets").querySelectorAll("button").forEach(btn => {
         btn.addEventListener("click", () => {
           const pr = INQ_PRESETS[btn.dataset.preset];
@@ -673,7 +673,7 @@
       [g32Ad, g32Not].forEach(el => el.addEventListener("input", updateG32));
 
       // 5-Layer Insurance Explorer
-      const INSURE_LAYERS = window.OCELIU_DATA.INSURE_LAYERS;;
+      const INSURE_LAYERS = window.OCELIU_DATA.INSURE_LAYERS;
       const insureChips = document.getElementById("insureChips");
       const insureDetail = document.getElementById("insureDetail");
       function renderInsure(id) {
