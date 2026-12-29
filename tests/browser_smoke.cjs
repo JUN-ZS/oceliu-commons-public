@@ -150,14 +150,21 @@ const { chromium } = require("playwright");
     const after = await page.locator("#inqCVal").innerText();
     check("Open Inquiry slider responds", before !== after, before + " -> " + after);
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    for (const view of ["home", "snack", "works", "mycelium", "inquiry"]) {
-      await page.locator('.nav-btn[data-view="' + view + '"]').click();
-      const width = await page.evaluate(() => ({
-        scroll: document.documentElement.scrollWidth,
-        viewport: window.innerWidth
-      }));
-      check("mobile width: " + view, width.scroll <= width.viewport, JSON.stringify(width));
+    for (const viewportWidth of [320, 360, 390, 430, 768, 1024, 1440]) {
+      await page.setViewportSize({ width: viewportWidth, height: 844 });
+      for (const view of ["home", "snack", "works", "mycelium", "inquiry"]) {
+        await page.locator('.nav-btn[data-view="' + view + '"]').click();
+        const width = await page.evaluate(() => ({
+          scroll: document.documentElement.scrollWidth,
+          body: document.body.scrollWidth,
+          viewport: window.innerWidth
+        }));
+        check(
+          "responsive width " + viewportWidth + "px: " + view,
+          width.scroll <= width.viewport && width.body <= width.viewport,
+          JSON.stringify(width)
+        );
+      }
     }
     check("no external CDN/network requests", externalRequests.length === 0);
   } catch (error) {
