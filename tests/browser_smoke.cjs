@@ -37,6 +37,25 @@ const { chromium } = require("playwright");
     await page.waitForSelector("#view-home.active");
     check("home visible", await page.locator("#view-home").isVisible());
 
+    for (const view of ["home", "snack", "works", "inquiry", "mycelium"]) {
+      const routeResponse = await page.goto(baseURL + "/#" + view, { waitUntil: "networkidle" });
+      await page.waitForSelector("#view-" + view + ".active");
+      check(
+        "direct hash route: " + view,
+        routeResponse?.status() === 200 &&
+        await page.locator("#view-" + view).evaluate(node => node.classList.contains("active")) &&
+        await page.evaluate(() => window.location.hash) === "#" + view
+      );
+    }
+    await page.goto(baseURL + "/#home", { waitUntil: "networkidle" });
+    await page.locator('[data-view="snack"]').click();
+    await page.goBack();
+    check(
+      "browser back restores the previous view",
+      await page.locator("#view-home").evaluate(node => node.classList.contains("active")) &&
+      await page.evaluate(() => window.location.hash) === "#home"
+    );
+
     await page.waitForTimeout(120);
     const nodeButtons = page.locator("#nodePills .node-pill");
     const nodeCount = await nodeButtons.count();
