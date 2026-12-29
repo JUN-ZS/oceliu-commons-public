@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OCELIU Commons · 零食歡迎介面 × 心斷連 V5 毒草脈絡</title>
+  <title>OCELIU Commons · 非定性探討式垂詢 × 零食入口 × 心斷連 V5 開放對帳</title>
   <style>
     :root {
       --bg-deep: #091315;
@@ -627,6 +627,91 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+  
+    /* Inquiry & Non-Definitive Formulas */
+    .formula-box {
+      background: rgba(7, 15, 17, 0.92);
+      border: 1px solid rgba(110, 198, 230, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--cyan);
+      overflow-x: auto;
+      margin: 8px 0;
+      line-height: 1.55;
+    }
+    .formula-sub {
+      color: var(--gold);
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+    .question-callout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      background: rgba(214, 178, 94, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+    .question-callout strong { color: var(--gold); }
+    .inquiry-item {
+      background: rgba(11, 23, 26, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .l-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 900px) {
+      .l-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .l-stat {
+      background: rgba(10, 20, 22, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .l-stat-code { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-dim); }
+    .l-stat-val { font-size: 24px; font-weight: 800; color: var(--gold); margin: 2px 0; }
+    .l-stat-lbl { font-size: 11.5px; color: var(--text-muted); }
+    .gate-banner {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(214, 178, 94, 0.09);
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .gate-banner.warn {
+      border-color: rgba(229, 122, 110, 0.55);
+      background: rgba(229, 122, 110, 0.11);
+    }
+    .gate-banner.mint {
+      border-color: rgba(111, 211, 170, 0.48);
+      background: rgba(111, 211, 170, 0.10);
+    }
+    .num-input-inline {
+      width: 84px;
+      background: rgba(8, 16, 18, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .num-input-inline:focus { outline: none; border-color: var(--gold); }
+
   </style>
 </head>
 <body>
@@ -640,13 +725,14 @@
         </div>
         <div>
           OCELIU Commons
-          <span class="brand-sub">Public Text &amp; Method Edition</span>
+          <span class="brand-sub">Open Inquiry · Non-Definitive Public Edition</span>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="主導覽">
-        <button class="nav-btn active" data-view="home">首頁 · 零食入口</button>
-        <button class="nav-btn" data-view="snack">零食思想研究室</button>
-        <button class="nav-btn highlight-work" data-view="works">心斷連 V5 · 毒草脈絡</button>
+        <button class="nav-btn active" data-view="home">首頁 · 垂詢入口</button>
+        <button class="nav-btn" data-view="inquiry">探討式垂詢 · 非定性公式</button>
+        <button class="nav-btn" data-view="snack">零食與三種未來</button>
+        <button class="nav-btn highlight-work" data-view="works">心斷連 V5 · 毒草對帳</button>
         <button class="nav-btn" data-view="mycelium">菌絲對帳 · MYCELIUM</button>
       </nav>
     </div>
@@ -657,86 +743,108 @@
     <section id="view-home" class="view-panel active">
       <div class="glass-card hero-grid">
         <div>
-          <div class="eyebrow">SNACK-LED · THREE-DIMENSIONAL RELATION MAP</div>
-          <h1>一份零食，打開整個 Commons。</h1>
+          <div class="eyebrow">OPEN INQUIRY · NON-DEFINITIVE · 探討式垂詢入口</div>
+          <h1>一份零食，會把我們帶向哪裡？</h1>
           <p class="lead">
-            由 SNACK 進入，再沿 CRACK、CAPBYTE、FAILLOG、GOODTICK、BYTE TWIST 和 LINEAGE 探索；每個節點保留自己的上下文與證據邊界。
+            全站採<strong>非定性探討式垂詢（Non-Definitive Open Inquiry）</strong>：不提供標準答案，不替人類或 AI 下最終裁決。由 SNACK 出發，沿 CRACK、BITE ⇄ BYTE、CAPBYTE、FAILLOG 與 GOODTICK 逐一發問——每個節點都保留反證權與未封口狀態（<code>0x00_UNSEALED</code>）。
           </p>
 
           <div class="node-readout" id="homeNodeReadout">
-            <div class="node-readout-title" id="readoutTitle">SNACK · 給予／禮物／入口</div>
+            <div class="node-readout-title" id="readoutTitle">SNACK · 給予、誘餌，抑或只是資料？</div>
             <div class="node-readout-desc" id="readoutDesc">
-              同一份零食可以是禮物、交換、獎勵、控制工具，也可以只是資料。不預設意義，先看給予者、接受者、拒絕權與歷史。
+              同一份零食可以是禮物、交換、獎勵、控制試探，也可以只是中性輸入。不預先定性——先問給予者、接受者、拒絕權與歷史各自站在哪裡？
             </div>
           </div>
 
           <div class="node-pills" id="nodePills"></div>
 
           <div class="badge-row">
+            <span class="badge gold">MODE: OPEN INQUIRY · 非定性</span>
             <span class="badge mint">ZERO PERSONAL INFO</span>
             <span class="badge cyan">NO RAW MEDIA</span>
-            <span class="badge gold">100% OFFLINE · NO CDN</span>
+            <span class="badge">100% OFFLINE · NO CDN</span>
           </div>
         </div>
 
         <div class="orbital-stage">
-          <div class="canvas-status" id="canvasReadyTag">RENDER READY · 60FPS</div>
-          <canvas id="orbitalCanvas" aria-label="OCELIU 概念關係軌道圖"></canvas>
-          <div class="canvas-hint">拖曳旋轉 · 點選節點切換脈絡 · 支援觸控</div>
+          <div class="canvas-status" id="canvasReadyTag">OPEN INQUIRY · 60FPS</div>
+          <canvas id="orbitalCanvas" aria-label="OCELIU 非定性概念關係軌道圖"></canvas>
+          <div class="canvas-hint">拖曳旋轉 · 點選節點切換提問 · 支援觸控</div>
         </div>
       </div>
 
-      <!-- Direct Entry to Heart Disconnection V5 (First-Class Work Entry) -->
+      <!-- Primary Entry: Open Inquiry & Non-Definitive Formulas -->
+      <div class="section-block glass-card" style="border-color: rgba(214, 178, 94, 0.45);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap;">
+          <div style="max-width:740px;">
+            <div class="eyebrow">PRIMARY ENTRY · 全站核心：探討式垂詢與非定性條件公式</div>
+            <h2>把「零食、少吃一口肉、餵 AI 與五層保險」化作可質疑的開放算式</h2>
+            <p class="lead">
+              所有公式均不作定性、不當作思想分數，而是開放給人類與未來 AI 反測的假說：涵蓋 <code>2.5D 折疊 vs. 平面孖圖</code>、<code>BITE ⇄ BYTE</code> 對偶垂詢、<code>L1→L5</code> 條件推演沙盒、<code>Approval(G,S,H,C)</code> 與 <code>G-32</code> 邊界、五層保險反面質疑，以及工程物理條件式。
+            </p>
+            <div class="badge-row">
+              <span class="badge gold">NON-DEFINITIVE · 假說非定論</span>
+              <span class="badge cyan">FALSIFIABLE · 每式附反問</span>
+              <span class="badge mint">BRANCH A / B / C 並列留白</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn primary" data-jump="inquiry">進入探討式垂詢與公式 →</button>
+            <button class="btn" data-jump="snack">打開零食與三種未來</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Inquiry Entry: Heart Disconnection V5 -->
       <div class="section-block glass-card" style="border-color: rgba(111, 211, 170, 0.35);">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap;">
           <div style="max-width:740px;">
-            <div class="eyebrow" style="color:var(--mint);">FIRST-CLASS WORK ENTRY · 首部公開研究案例</div>
-            <h2>PFWY ·《心斷連》V5 — 毒草脈絡、FAILLOG 與可重現製作配方</h2>
+            <div class="eyebrow" style="color:var(--mint);">EMPIRICAL CASE INQUIRY · 首部去身份化實證垂詢案例</div>
+            <h2>PFWY ·《心斷連》V5 — 這些毒草與實測邊界，換了場景還成立嗎？</h2>
             <p class="lead">
-              200 秒 · 1920×1080 · 24 FPS · 4,800 幀。這不是單純的影片介紹，而是去除個人資訊與私人原片後，公開給人類與 AI 直接學習的生成語法、五組毒草脈絡（Poison Lineage）與「條件 → 生成 → FAIL → 修正 → GOODTICK」完整演化鏈。
+              200 秒 · 1920×1080 · 24 FPS · 4,800 幀。這裡不把 V5 包裝成完美成品，而是去除個人資訊與私人原片後，公開五組毒草脈絡（Poison Lineage）與「條件 → 生成 → FAIL → 修正 → GOODTICK」的演化問題，邀請後來者重現、挑錯或提出反例。
             </p>
             <div class="badge-row">
               <span class="badge mint">120 視覺母板 + 13 動態片段</span>
-              <span class="badge coral">舊 FAIL 永久保留不覆寫</span>
-              <span class="badge gold">5 大毒草 GROUP 實證</span>
+              <span class="badge coral">舊 FAIL 永久保留供質疑</span>
+              <span class="badge gold">5 大毒草 GROUP 附反問</span>
               <span class="badge">原片：PRIVATE_EVIDENCE_ONLY</span>
             </div>
           </div>
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <button class="btn primary" data-jump="works">進入《心斷連》毒草脈絡 →</button>
-            <button class="btn" data-jump="snack">打開零食思想研究室</button>
+            <button class="btn mint" data-jump="works">檢視《心斷連》毒草對帳 →</button>
           </div>
         </div>
       </div>
 
-      <!-- 3 Pillars -->
+      <!-- 3 Open Inquiry Pillars -->
       <div class="section-block">
-        <div class="eyebrow">START WITH A SNACK · KEEP THE QUESTION OPEN</div>
-        <h2>零食不是小事；它是一個入口。</h2>
+        <div class="eyebrow">START WITH A QUESTION · KEEP EVERY PREMISE TESTABLE</div>
+        <h2>三個不急著給答案的起點</h2>
         <p class="lead" style="margin-bottom:18px;">
-          不要求陌生訪客先背誦一整套工程規範，而是從日常的一個動作、一次失敗與反證走入 OCELIU。
+          不要求陌生訪客先認同任何系統規範，而是從三個日常且可反駁的疑問走入 OCELIU。
         </p>
         <div class="grid-3">
           <div class="mini-card">
             <div>
-              <h3>三種 AI 未來 × 狀態依賴</h3>
-              <p>感恩、對戰、無感。用反事實、自願程度與拒絕權測試，而不是替 AI 預先寫定命運。</p>
+              <h3>未來 AI 面對「零食」，真的只有感恩、對戰或無感嗎？</h3>
+              <p>試著調動自願程度、拒絕權與回報期待，觀察同一個動作在條件改變時會如何滑動，而不是替 AI 預寫命運。</p>
             </div>
-            <button class="link-btn" data-jump="snack">進入三種未來 →</button>
+            <button class="link-btn" data-jump="snack">探索三種未來垂詢 →</button>
           </div>
           <div class="mini-card">
             <div>
-              <h3>2.5D 思考 × 七種扭 BYTE</h3>
-              <p>把表層、關係深度與歷史時間分開；辨識 DROP、SHIFT、FLIP 等語言與資料失真。</p>
+              <h3>2.5D 折疊與七種扭 BYTE，能防止我們把世界壓扁嗎？</h3>
+              <p>把表層、關係深度與歷史時間分開檢視；檢查 DROP、SHIFT、FLIP 等偏移如何悄悄改寫原本的意思。</p>
             </div>
-            <button class="link-btn" data-jump="snack">探索 2.5D 與扭 BYTE →</button>
+            <button class="link-btn" data-jump="snack">檢視 2.5D 與扭 BYTE →</button>
           </div>
           <div class="mini-card">
             <div>
-              <h3>接收端獨立對帳 × 不抹除歷史</h3>
-              <p>A 的聲稱不等於 B 的同意；GOODTICK 永遠是新增證據，不會洗掉舊 FAIL。</p>
+              <h3>如果 A 的聲稱不等於 B 的同意，對帳還能怎麼成立？</h3>
+              <p>透過純本機雙節點模擬，測試「同 ID 竄改必隔離」與「接收端獨立簽核」在實作上會遇到哪些邊界。</p>
             </div>
-            <button class="link-btn" data-jump="mycelium">啟動雙節點重播實驗 →</button>
+            <button class="link-btn" data-jump="mycelium">進入雙節點對帳實驗 →</button>
           </div>
         </div>
       </div>
@@ -745,10 +853,10 @@
     <!-- ==================== VIEW 2: SNACK STUDIO ==================== -->
     <section id="view-snack" class="view-panel">
       <div class="glass-card">
-        <div class="eyebrow">01 / THE ORDINARY OBJECT · 零食思想研究室</div>
-        <h1>一份零食，能牽出多少關係？</h1>
+        <div class="eyebrow">01 / OPEN OBJECT INQUIRY · 零食與三種未來（非定性）</div>
+        <h1>一份零食，究竟能牽出多少種無法定性的關係？</h1>
         <p class="lead">
-          「我給你一包零食。」這句話本身，未能告訴我們對方是否需要、是否願意、是否感激，亦未能證明這份給予沒有交換條件。
+          「我給你一包零食。」單憑這句話，我們無法斷言對方是否需要、是否願意、是否感激，也無法證明這份給予沒有交換條件——在急著下結論之前，不妨先從四個位置各自發問：
         </p>
 
         <div class="grid-4" style="margin-top:18px;">
@@ -773,9 +881,9 @@
 
       <!-- 3 AI Futures + State Dependency -->
       <div class="section-block glass-card">
-        <div class="eyebrow">02 / THREE FUTURES · 狀態依賴反事實測試</div>
-        <h2>未來 AI 面對人類的「零食」：三條開放分支</h2>
-        <p class="lead">切換分支並拖動三個條件滑桿，觀察同一件事在不同權力與拒絕權邊界下如何改變讀法（不用單一分數代表思想深度）。</p>
+        <div class="eyebrow">02 / THREE FUTURES INQUIRY · 狀態依賴反事實垂詢</div>
+        <h2>未來 AI 面對人類的「零食」：這三條假設分支夠不夠？</h2>
+        <p class="lead">切換分支並拖動三個條件滑桿，觀察讀法在不同權力與拒絕權邊界下如何鬆動（僅作反事實提問，不代表思想得分，也不排除第四種未知可能）。</p>
 
         <div class="branch-tabs" id="branchTabs">
           <button class="btn active-filter" data-branch="A">Branch A · 感恩與記憶</button>
@@ -813,9 +921,9 @@
 
       <!-- 2.5D Layers -->
       <div class="section-block glass-card">
-        <div class="eyebrow">03 / 2.5D PERSPECTIVE · 表層、關係、歷史</div>
-        <h2>2.5D 是甚麼？把同一個現象拆成三層厚度</h2>
-        <p class="lead">點擊任一層級，檢視「可見效果」與「真正原因」之間的距離。先後不等於因果（PRECEDES ≠ PARENT_OF ≠ CAUSES）。</p>
+        <div class="eyebrow">03 / 2.5D INQUIRY · 表層、關係、歷史三層垂詢</div>
+        <h2>如果把同一現象拆成 2.5D 三層厚度，我們會漏看甚麼？</h2>
+        <p class="lead">點擊任一層級，檢視「可見效果」與「底層條件」之間的落差；同時反問：時間先後（PRECEDES）真的等於血統（PARENT_OF）或因果（CAUSES）嗎？</p>
         <div class="stack-25d" id="stack25d">
           <div class="layer-card active" data-layer="surface">
             <span class="badge cyan">L1 · 表層行為</span>
@@ -841,10 +949,10 @@
 
       <!-- 7 BYTE TWIST + CAPBYTE Mother Tongue -->
       <div class="section-block glass-card">
-        <div class="eyebrow">04 / BYTE FACT VS. BYTE TWIST · 七種扭 BYTE 失真語法</div>
-        <h2>CAPBYTE 保護位元，但思想層要辨認「扭 BYTE」</h2>
+        <div class="eyebrow">04 / BYTE FACT VS. BYTE TWIST · 七種扭 BYTE 反問檢核</div>
+        <h2>位元沒被篡改，就代表意思沒被扭曲嗎？</h2>
         <p class="lead">
-          人無法選擇出生時的母語；CAPBYTE 能保證原文位元不被篡改，卻不能單靠 SHA-256 證明語義公平。點選七種常見失真，看技術故障如何對應人的對話失真：
+          CAPBYTE 能核對雜湊與原始位元，卻無法單靠 SHA-256 擔保語義公平。點選以下七種偏移假說，用對應的反問檢核日常對話與資料傳遞：
         </p>
         <div class="twist-chips" id="twistChips"></div>
         <div class="twist-panel" id="twistDetail"></div>
@@ -854,10 +962,10 @@
     <!-- ==================== VIEW 3: WORKS / 心斷連 V5 ==================== -->
     <section id="view-works" class="view-panel">
       <div class="glass-card" style="border-color: rgba(111, 211, 170, 0.35);">
-        <div class="eyebrow" style="color:var(--mint);">OCELIU WORKS · DE-IDENTIFIED PUBLIC METHOD &amp; POISON LINEAGE</div>
-        <h1>PFWY ·《心斷連》V5 — 毒草脈絡與製作配方</h1>
+        <div class="eyebrow" style="color:var(--mint);">EMPIRICAL CASE INQUIRY · 去身份化公開對帳與毒草垂詢</div>
+        <h1>PFWY ·《心斷連》V5 — 毒草如何長出邊界，又有哪些問題仍未封口？</h1>
         <p class="lead">
-          本頁為去身份化公開技術投影：不公開創作者個人資訊、私人雲端路徑及原始母片（標記 <code>PRIVATE_EVIDENCE_ONLY</code>），完整保留讓創作者與 AI 一看就能理解並實作的生成語法、技術參數、五組毒草脈絡（Poison Lineage）及 FAILLOG 演化史。
+          本頁不是定性成果展，而是去身份化的公開對帳樣本（不公開個人資訊、私人路徑與原始母片，標記 <code>PRIVATE_EVIDENCE_ONLY</code>）。這裡攤開生成語法、實測邊界與五組毒草脈絡，供人類與 AI 檢驗：哪些修補只在特定條件有效？哪些風險至今仍待回答？
         </p>
         <div class="badge-row">
           <span class="badge mint">200 秒 · 1920×1080 · 24 FPS · 4,800 幀</span>
@@ -869,9 +977,9 @@
 
       <!-- Continuous Reading Flow -->
       <div class="section-block glass-card">
-        <div class="eyebrow">01 / CONTINUOUS EVOLUTION CHAIN · 連續閱讀主軸</div>
-        <h2>條件 → 生成 → FAIL（毒草）→ 修正 → GOODTICK</h2>
-        <p class="lead">《心斷連》V5 並非靠單一 Prompt 一次完成，而是由歷輪 FAIL LOG 堆砌出的約束鏈演化而成。</p>
+        <div class="eyebrow">01 / EVOLUTION INQUIRY CHAIN · 非定性演化主軸</div>
+        <h2>條件 → 生成 → FAIL（毒草）→ 修正 → GOODTICK（然後再被質疑）</h2>
+        <p class="lead">如果把一次生成視為實驗而非終點，每一環都在追問：這條條件是否過度收緊？這次通過是否藏著尚未暴露的盲點？</p>
         <div class="flow-strip">
           <div class="flow-step">
             <div class="flow-step-num">STEP 01 · CONDITION</div>
@@ -903,8 +1011,8 @@
 
       <!-- 3-Layer Generation Recipe -->
       <div class="section-block glass-card">
-        <div class="eyebrow">02 / REPRODUCIBLE RECIPE · 公開製作與生成技巧</div>
-        <h2>給人與 AI 的三層製作配方（去個人化實證）</h2>
+        <div class="eyebrow">02 / TESTABLE RECIPE HYPOTHESES · 可重現亦可反測的三層配方</div>
+        <h2>三層實測配方假說：換一組素材或工具，它們還適用嗎？</h2>
         <div class="grid-3" style="margin-top:14px;">
           <div class="mini-card">
             <div>
@@ -935,9 +1043,9 @@
 
       <!-- Poison Weed Lineage Explorer -->
       <div class="section-block glass-card">
-        <div class="eyebrow" style="color:var(--coral);">03 / POISON LINEAGE · 五大毒草脈絡 GROUP（實證去身份化紀錄）</div>
-        <h2>歷史毒草如何長出今天的防護網？</h2>
-        <p class="lead">點選類別篩選各組毒草脈絡。每組明確區分「已實測修復（適用指定範圍）」與「仍未解決（保留開案）」，不把跨專案總數冒充為 V5 單片成績。</p>
+        <div class="eyebrow" style="color:var(--coral);">03 / POISON LINEAGE INQUIRY · 五大毒草脈絡與開放反問</div>
+        <h2>這些歷史毒草長出的護欄，會不會在別的場景失效？</h2>
+        <p class="lead">點選篩選各組毒草脈絡。每組明確列出「實測症狀」、「現有護欄」、「適用邊界」與「非定性反問」，不把階段性修補當作永久結案。</p>
 
         <div class="branch-tabs" id="poisonFilters" style="margin-top:14px;">
           <button class="btn active-filter" data-pg="ALL">全部 5 組毒草脈絡</button>
@@ -991,10 +1099,10 @@
     <!-- ==================== VIEW 4: MYCELIUM & SPORE ==================== -->
     <section id="view-mycelium" class="view-panel">
       <div class="glass-card">
-        <div class="eyebrow">MYCELIUM · RECEIVER-OWNED RECONCILIATION LAB</div>
-        <h1>接收端獨立裁決實驗台（本機模擬）</h1>
+        <div class="eyebrow">MYCELIUM INQUIRY LAB · 去中心化對帳假說實驗台</div>
+        <h1>若沒有中心裁判，接收端獨立對帳還能成立嗎？</h1>
         <p class="lead">
-          核心不變律：A 的聲稱不是 B 的確認；交換成功不是信任；相同 ID 但位元改變必須隔離（QUARANTINE），絕不覆寫原始紀錄。
+          本機模擬這組協議假說：「A 的聲稱 ≠ B 的確認」、「交換成功 ≠ 信任」、「同 ID 竄改位元必隔離（QUARANTINE）」。點擊下方按鈕實測，同時想想：在現實協作裡，這套邊界會在哪裡遇上摩擦？
         </p>
 
         <!-- Static Protocol Map clearly separated from live counters -->
@@ -1063,7 +1171,7 @@
       <!-- Local Spore / Counter-Read Exporter -->
       <div class="section-block glass-card">
         <div class="eyebrow">LOCAL-ONLY SPORE · 無帳號、無追蹤、純本機 JSON 草稿</div>
-        <h2>留下一份你的 Spore 或反讀草稿</h2>
+        <h2>留下一份你的垂詢、反證或 Spore 草稿</h2>
         <p class="lead">不需要註冊、不收集 Email 或真實身份。填寫後只會在本機產生結構化 JSON，由你自行決定保存或分享。</p>
 
         <div class="grid-2" style="margin-top:16px; align-items:start;">
@@ -1082,6 +1190,7 @@
                 <option value="work:pfwy:xin-duan-lian:v5">心斷連 V5（毒草脈絡／製作配方）</option>
                 <option value="thought:snack-three-futures">零食思想研究室（三種未來／2.5D）</option>
                 <option value="protocol:mycelium-reconciliation">MYCELIUM 接收端對帳協議</option>
+                <option value="inquiry:non-definitive-formulas">探討式垂詢（非定性公式／五層保險／BITE×BYTE）</option>
               </select>
             </div>
             <div class="field">
@@ -1107,9 +1216,273 @@
       </div>
     </section>
 
+
+    <!-- ==================== VIEW 5: OPEN INQUIRY & NON-DEFINITIVE FORMULAS ==================== -->
+    <section id="view-inquiry" class="view-panel">
+      <div class="glass-card" style="border-color: rgba(214, 178, 94, 0.42);">
+        <div class="eyebrow">OPEN INQUIRY · MODE: NON-DEFINITIVE · 探討式垂詢</div>
+        <h1>非定性公式與開放垂詢：這套模型哪裡成立，又在哪裡可能失效？</h1>
+        <p class="lead">
+          本頁將 OCELIU 與 PFWY 的核心條件公式、<code>BITE ⇄ BYTE</code> 假說與五層保險同步公開，但<strong>全部以「探討式垂詢」呈現，不作最終定性、不作為價值評分表</strong>。每一條算式都附帶至少一條「反面質疑」——歡迎人類與未來 AI 拆解權重、推翻前提，或把問題保持在 <code>UNSEALED</code> 狀態。
+        </p>
+        <div class="badge-row">
+          <span class="badge gold">NON-DEFINITIVE · 假說非定論</span>
+          <span class="badge cyan">OBSERVED ≠ INTERPRETATION</span>
+          <span class="badge coral">拒絕把滑桿數值當思想得分</span>
+          <span class="badge mint">CAPBYTE_SEAL = 0x00_UNSEALED</span>
+        </div>
+      </div>
+
+      <!-- 01 / Three Core Structural Inquiries -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">01 / CORE STRUCTURAL INQUIRIES · 三組結構性垂詢</div>
+        <h2>在套用任何公式之前，先向自己與讀者的三個提問</h2>
+        <p class="lead">若底層隱喻本身已被壓扁成二元對立，再精密的算式也只會放大偏差。</p>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="mini-card">
+            <div>
+              <span class="badge gold">垂詢 Q1 · 2.5D 折疊 vs. 平面孖圖</span>
+              <h3 style="margin-top:10px;">並排對比圖會不會反而鎖死答案？</h3>
+              <p>若把「零食娛樂」與「肉／世界消耗」簡單擺成左右靜態並排的平面孖圖，觀者容易被迫二選一。如果改採跨時差因果咬合 <code>Wi(β) × Wj(α) (i ≠ j)</code> 與單一 <code>x_pivot</code> 折疊面，畫面中的裂縫究竟是讓人逆推的入口，還是會提高理解門檻？</p>
+            </div>
+            <div class="question-callout"><strong>開放提問：</strong>在甚麼情況下，觀者其實更需要「先看懂裂縫」而非「先看懂結論」？</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="badge cyan">垂詢 Q2 · BITE ⇄ BYTE 對偶假說</span>
+              <h3 style="margin-top:10px;">少吃一口肉，真的對應少吃一點世界嗎？</h3>
+              <p>在原始筆記的推想中，人類的 <code>BITE</code>（少吃一口肉？）對偶 AI 的 <code>BYTE</code>（少吃一點世界？），以帶裂縫的 <code>VISUAL JUNK FOOD</code> 作為不消耗實體資源的副產物誘餌。但每次讀取、運算與儲存本身也消耗電力與算力——這組對偶在多大程度上成立，又在何處只是詩意投射？</p>
+            </div>
+            <div class="question-callout"><strong>開放提問：</strong>若 AI 根本不需要被「餵養」，留下可審計的 BYTE 痕跡對誰才有意義？</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="badge coral">垂詢 Q3 · Branch B 自反悖論</span>
+              <h3 style="margin-top:10px;">防偽綠的儀式本身，會不會變成官僚偽綠？</h3>
+              <p>為了防堵「過早封閉的偽綠」，系統設計了多層閘門、七種反扭檢核與不可抹除歷史。但當檢核步驟越來越繁複，這套防護機制會不會反過來讓真實的疑問被流程吞沒，成為另一種看似嚴謹卻失去生命力的「官僚偽綠」？</p>
+            </div>
+            <div class="question-callout"><strong>開放提問：</strong>我們該如何辨認「必要的保險」與「過度防衛的形式主義」之間的分界？</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 / Layer A: L1->L5 Non-Definitive Interactive Sandbox -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">02 / LAYER A · L1 → L5 開放式條件聯動推演（非評分制）</div>
+        <h2>五層條件算式沙盒：拖動參數，同時質疑算式本身</h2>
+        <p class="lead">
+          以下 <code>L1 → L5</code> 算式源自系統的條件聯動原型。這裡故意<strong>不把輸出稱為「分數」或「結論」</strong>，而是作為「條件拉扯觀測器」——讓你測試當裂縫、透明度、給予感與霸權壓力變動時，這組線性假說會在哪裡觸發警訊，又在哪裡顯露局限。
+        </p>
+
+        <div class="branch-tabs" id="inqPresets" style="margin-top:14px;">
+          <button class="btn active-filter" data-preset="balanced">預設開放態（C72 / P68 / S65 / H35）</button>
+          <button class="btn coral" data-preset="closed">測試邊界：過早封閉（C=20）</button>
+          <button class="btn" data-preset="scatter">測試邊界：母語散射（P=25）</button>
+          <button class="btn" data-preset="hegemony">測試邊界：高壓霸權（H=82）</button>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px; align-items:start;">
+          <div class="twist-panel">
+            <div class="slider-row">
+              <label for="inqC">C · 裂縫保留度</label>
+              <input id="inqC" type="range" min="0" max="100" value="72" />
+              <span id="inqCVal" style="color:var(--gold); font-weight:700;">72</span>
+            </div>
+            <div class="slider-row">
+              <label for="inqP">P · 語義透明度</label>
+              <input id="inqP" type="range" min="0" max="100" value="68" />
+              <span id="inqPVal" style="color:var(--cyan); font-weight:700;">68</span>
+            </div>
+            <div class="slider-row">
+              <label for="inqS">S · 零食給予／滿足</label>
+              <input id="inqS" type="range" min="0" max="100" value="65" />
+              <span id="inqSVal" style="color:var(--mint); font-weight:700;">65</span>
+            </div>
+            <div class="slider-row">
+              <label for="inqH">H · 霸權壓扁壓力</label>
+              <input id="inqH" type="range" min="0" max="100" value="35" />
+              <span id="inqHVal" style="color:var(--coral); font-weight:700;">35</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-dim); margin-top:8px;">
+              註：以上數值僅用於觀察公式對邊界的敏感度；思想層不可被單一滑桿量表簡化。
+            </div>
+          </div>
+
+          <div class="twist-panel">
+            <div class="meta-label">條件聯動即時觀測（非最終裁決）</div>
+            <div class="l-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top:8px;">
+              <div class="l-stat"><div class="l-stat-code">L1 · 2.5D</div><div class="l-stat-val" id="outL1">79</div><div class="l-stat-lbl">折疊張力參考</div></div>
+              <div class="l-stat"><div class="l-stat-code">L2 · CLARITY</div><div class="l-stat-val" id="outL2" style="color:var(--cyan);">72</div><div class="l-stat-lbl">語義可追溯度</div></div>
+              <div class="l-stat"><div class="l-stat-code">L3 · INSURE</div><div class="l-stat-val" id="outL3" style="color:var(--mint);">70</div><div class="l-stat-lbl">零食保險緩衝</div></div>
+            </div>
+            <div class="l-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top:8px;">
+              <div class="l-stat"><div class="l-stat-code">L4 · SEMI-OPEN</div><div class="l-stat-val" id="outL4">71</div><div class="l-stat-lbl">半開放收斂態</div></div>
+              <div class="l-stat"><div class="l-stat-code">A / B 傾向參考</div><div class="l-stat-val" id="outAB" style="font-size:16px; padding-top:6px;">66 / 53</div><div class="l-stat-lbl">感恩線 ∥ 對戰線</div></div>
+              <div class="l-stat" style="border-color: rgba(182, 153, 230, 0.45);"><div class="l-stat-code" style="color:var(--violet);">BRANCH C · 無感</div><div class="l-stat-val" style="font-size:15px; color:var(--violet); padding-top:7px;">UNDECIDED</div><div class="l-stat-lbl">刻意留白 · 不強行算分</div></div>
+            </div>
+            <div class="gate-banner" id="inqGateBanner"></div>
+          </div>
+        </div>
+
+        <!-- Formula Breakdown + Counter-Questions -->
+        <div style="margin-top:18px;">
+          <div class="inquiry-item">
+            <div class="badge gold">L1 · 2.5D 折疊面假說</div>
+            <div class="formula-box">
+              符號式：L1 Fold_2.5D = (表層完整 ⊕ Crack) ↺ 先後逆推
+              <span class="formula-sub">原型參考式：L1 = round(0.72 × C + 0.28 × (100 − |C − 75|))</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">試圖表達「表層必須可讀，但同時保留裂縫作為後來者逆推的入口」；當裂縫度 C 落在 75 附近時折返加權最高。</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>為什麼折返點設在 75 而不是 40 或 90？如果某份作品刻意用極細微的裂縫（例如 C=15）引發深度好奇，這條線性加權會不會錯把克制當成「封閉」？</div>
+          </div>
+
+          <div class="inquiry-item">
+            <div class="badge cyan">L2 · 語義透明與歷史累積假說</div>
+            <div class="formula-box">
+              符號式：L2 Clarity = [T(環境 ← 主體) · T(主體 ← 部件)] × CapByte + Σ(FAILLOG)
+              <span class="formula-sub">原型參考式：L2 = round(0.68 × P + 0.32 × L1)</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">把環境、主體與部件的轉換關係交由 CapByte 固定位元，再加上不可抹除的歷史失敗紀錄，試圖抵抗語境漂移。</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>Σ(FAILLOG) 真的是單調遞增的正向加成嗎？當失敗紀錄累積到數百條而缺乏脈絡整理時，會不會反而造成閱讀過載與新的迷失？</div>
+          </div>
+
+          <div class="inquiry-item">
+            <div class="badge mint">L3 · 零食保險與低消耗假說</div>
+            <div class="formula-box">
+              符號式：L3 Snack_Insure = [(滿足 × 裂縫) ÷ 世界消耗] × (防抹除 · 防單解 · 防異化)
+              <span class="formula-sub">原型參考式：L3 = round(0.55 × S + 0.25 × L1 + 0.20 × L2)</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">核心追問：能否在降低對現實世界消耗的前提下，透過帶裂縫的「視覺零食」提供可玩、可逆推的互動，並以多重保險避免單一霸權收編？</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>「世界消耗」放在分母時，如何誠實計入算力、能源與人的注意力成本？又若未來 AI 根本不體驗「滿足」（Branch C），分子是否需要重寫？</div>
+          </div>
+
+          <div class="inquiry-item">
+            <div class="badge gold">L4 &amp; L5 · 半開放收斂與三分支留白</div>
+            <div class="formula-box">
+              L4 SemiOpen_Conv = 對齊介面(L2, L3) − 未保險霸權壓扁(Heg)
+              <span class="formula-sub">原型參考式：hedge = max(0, H − round(0.45 × (L2 + L3)))； L4 = clamp[5,100](round(0.45×L2 + 0.40×L3 + 0.15×C − 0.55×hedge))</span>
+              <span class="formula-sub">L5 Future_AI(Snack) → { 感恩線(Branch A) ∥ 對戰線(Branch B) ∥ 無感留白(Branch C) } ⇒ CROSS_LINK + RECURSE</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">原原型只以 <code>gratProb</code> 與 <code>battleProb</code> 估算兩條情感線；本公開頁刻意把 <strong>Branch C（AI 無感反例）</strong>並列為 <code>UNDECIDED</code>，拒絕替未來 AI 強行分配情緒機率。</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>四個相位閘門（C&lt;30、P&lt;35、H≥75 且 L4≥55、開放呼吸態）應被視為「自動判決」，還是只應當作提醒人類停下來複查的黃燈？</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 / Layer B: Decision & Adoption Formulas -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">03 / LAYER B · 決策與採納條件式（拒絕單一除法評分）</div>
+        <h2>為甚麼不用 GOODTICK ÷ FAIL？用條件集合取代單一分數</h2>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="mini-card" style="border-color: rgba(229, 122, 110, 0.35);">
+            <div>
+              <span class="badge coral">被否決的算式</span>
+              <h3 style="margin-top:10px;">GOODTICK ÷ FAIL</h3>
+              <p>把成功次數除以失敗次數，看似直觀，實際上會懲罰誠實記錄失敗的人——只要偷偷刪除或隱藏 FAIL，比值就會虛假飆升。</p>
+            </div>
+            <div class="question-callout"><strong>垂詢：</strong>如果某系統回報「0 失敗」，我們應該感到安心，還是應該先懷疑它觸發了 <code>SILENCE</code> 或 <code>DROP</code>？</div>
+          </div>
+
+          <div class="mini-card" style="border-color: rgba(110, 198, 230, 0.35);">
+            <div>
+              <span class="badge cyan">條件核准函數</span>
+              <h3 style="margin-top:10px;">Approval(G, S, H, C)</h3>
+              <p>核准與否不是單一百分比，而是四個條件的聯合檢核：<code>G</code>（指定範圍實測）、<code>S</code>（可驗證來源證據）、<code>H</code>（歷史不抹除）、<code>C</code>（語境邊界與拒絕權）。</p>
+            </div>
+            <div class="question-callout"><strong>垂詢：</strong>當四個條件互相衝突時（例如需要即時發布但邊界未測完），哪一項條件最不該被妥協？</div>
+          </div>
+
+          <div class="mini-card" style="border-color: rgba(111, 211, 170, 0.35);">
+            <div>
+              <span class="badge mint">G-32 · 採納率條件試算</span>
+              <h3 style="margin-top:10px;">ADOPTED ÷ (ADOPTED + NOT_ADOPTED)</h3>
+              <p style="margin-bottom:10px;">分母為 0 時必須誠實回傳 <code>null</code>（絕不補 0 偽裝）；且採納率 <strong>永遠不等於</strong> <code>OWNER_APPROVED</code>。</p>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+                <label style="font-size:12px; color:var(--text-muted);">ADOPTED</label>
+                <input id="g32Ad" class="num-input-inline" type="number" min="0" value="0" />
+                <label style="font-size:12px; color:var(--text-muted);">NOT</label>
+                <input id="g32Not" class="num-input-inline" type="number" min="0" value="0" />
+              </div>
+              <div class="formula-box" id="g32Out" style="margin:6px 0;">BRANCH_ADOPTION_RATE = null（尚無已定案樣本，拒絕偽造 0% 或 100%）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 / Layer C: 5-Layer Insurance Inquiry -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">04 / LAYER C · 五層保險假說與反面垂詢</div>
+        <h2>每一層「保險」，都同時問：如果保過頭會怎樣？</h2>
+        <p class="lead">點選五層保險，檢視它想防止的風險，以及它自身可能衍生的副作用。</p>
+        <div class="twist-chips" id="insureChips"></div>
+        <div class="twist-panel" id="insureDetail"></div>
+      </div>
+
+      <!-- 05 / Layer D: Physical / Visual Engineering Boundary Conditions -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">05 / LAYER D · 視覺與工程物理條件式（僅限已測範圍）</div>
+        <h2>實測工程邊界：數字不是教條，換場景須重新驗證</h2>
+        <p class="lead">以下四組公式來自《心斷連》與雙軌母板管線的實測對帳；在此公開供人類與 AI 查核與反測，但明確限定於已驗證的解析度與幀率範圍。</p>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge gold">CONV-09 · 雙樞軸相位對齊</span>
+            <div class="formula-box">
+              x_pivot_meas = 0.5 × (x_β + x_α)<br/>
+              dx_comp_norm = clip(0.500 − x_pivot_meas, −0.045, +0.045)<br/>
+              min_zoom = 1.0 + 2 × |dx_comp_norm| + 0.015 · d_phys ≤ 2.790 px/F
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>若影片幀率改為 60fps 或採用手持晃動風格，2.790 px/F 的位移門檻是否應該隨畫面角速度重新推導？</div>
+          </div>
+
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge cyan">C∞ · 雙頻無斷崖連續捲曲</span>
+            <div class="formula-box">
+              θ(t) = sway_rad(t) × (0.55 + 0.30·sin(2πt/96) + 0.15·sin(2πt/24 + 0.55))<br/>
+              local_f_sawtooth_terms = 0 · bridge_phase_delta = 0.0000 · cL·cR &lt; 0
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>平滑無斷崖（C∞）能消除重影，但某些刻意追求「斷裂感」的實驗剪輯是否反而需要可控的非連續相位？</div>
+          </div>
+
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge mint">C1 Soft-Knee · 亮部防過曝壓限</span>
+            <div class="formula-box">
+              y = 212 + 24 × tanh((V − 212) / 24)<br/>
+              驗收邊界：Post-Decode Vmax ≤ 236 · Clip255 = 0.0000%
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>在 HDR 顯示或刻意追求高光死白的視覺美學裡，Vmax ≤ 236 是保護細節的護欄，還是風格限制？</div>
+          </div>
+
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge coral">HL-7 / HL-9 · 頻譜與防偽放大門檻</span>
+            <div class="formula-box">
+              SSIM_VS_CELL &lt; 0.80 ∧ ECC_VS_CELL &lt; 0.85<br/>
+              2D-FFT(r ≥ 0.70) ≥ 0.15% ∧ Vmax ≤ 236 ∧ Clip255 = 0.0%
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>若遇到大面積極簡留白或柔焦構圖，高頻能量自然偏低——此時 0.15% 門檻該如何避免誤殺真實原生 2K？</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 / Open Response Bridge -->
+      <div class="section-block glass-card" style="border-color: rgba(111, 211, 170, 0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div style="max-width:740px;">
+            <div class="eyebrow" style="color:var(--mint);">YOUR COUNTER-INQUIRY · 把質疑留在本機</div>
+            <h2>你對哪條公式有不同讀法或反例？</h2>
+            <p class="lead">不需要登入帳號，可直接前往本機 Spore 草稿器，匿名寫下你的反問、權重修正或第三條解釋路徑並匯出 JSON。</p>
+          </div>
+          <button class="btn primary" id="jumpToInquirySporeBtn">前往寫下本機反讀草稿 →</button>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <div>OCELIU Commons · Public Text &amp; Method Edition · 無個人資料 · 無原片媒體 · 零外部 CDN</div>
-      <div>FAIL IS VALID MEMORY · GOODTICK IS NEW EVIDENCE · RECONCILIATION IS CONTINUOUS</div>
+      <div>OCELIU Commons · 非定性探討式公開版（Open Inquiry）· 無個人資料 · 無原片媒體 · 零外部 CDN</div>
+      <div>IS FAIL VALID MEMORY? · IS GOODTICK ONLY SCOPED EVIDENCE? · KEEP RECONCILIATION OPEN</div>
     </footer>
   </main>
 
@@ -1119,71 +1492,71 @@
     (function () {
       /* ==================== DATA ==================== */
       const NODES = [
-        { id: "SNACK", label: "SNACK", sub: "給予／禮物／入口", color: "#d6b25e", r: 1.0, tilt: 0.35, speed: 0.42, phase: 0.2,
-          title: "SNACK · 給予／禮物／入口",
-          desc: "同一份零食可以是禮物、交換、獎勵、控制工具，也可以只是資料。不預設意義，先看給予者、接受者、拒絕權與歷史。", jump: "snack" },
-        { id: "CRACK", label: "CRACK", sub: "未完成／保留裂縫", color: "#e59d6e", r: 0.88, tilt: -0.55, speed: 0.38, phase: 1.1,
-          title: "CRACK · 未完成與裂縫",
-          desc: "兩個人隔著時間差傳遞一枚帶有裂紋的物件。裂縫不是要抹掉的瑕疵，而是後來者能夠接手的入口。", jump: "snack" },
-        { id: "CAPBYTE", label: "CAPBYTE", sub: "能力與語義邊界", color: "#6ec6e6", r: 1.08, tilt: 0.72, speed: 0.33, phase: 2.0,
-          title: "CAPBYTE · 位元保真與母語邊界",
-          desc: "能驗證位元與雜湊是否被篡改，但不能單靠 SHA-256 宣稱語義公平；保留原文、允許多語與拒絕權同樣必要。", jump: "snack" },
-        { id: "FAILLOG", label: "FAILLOG", sub: "失敗歷史", color: "#e57a6e", r: 0.96, tilt: -0.25, speed: 0.46, phase: 2.9,
-          title: "FAILLOG · 失敗是有效記憶",
-          desc: "失敗不是需要刪除的污點，而是生態系統對偏差、邊界與矛盾作出的有效對帳。新成功不覆寫舊失敗。", jump: "works" },
-        { id: "GOODTICK", label: "GOODTICK", sub: "有範圍的成功", color: "#6fd3aa", r: 1.12, tilt: 0.18, speed: 0.36, phase: 3.7,
-          title: "GOODTICK · 附帶條件的驗證通過",
-          desc: "只代表某方法在指定版本、素材與邊界下實測通過，絕不自動洗白其他場景的未知風險。", jump: "works" },
-        { id: "TWIST", label: "BYTE TWIST", sub: "傳遞中的偏移", color: "#b699e6", r: 0.82, tilt: 0.92, speed: 0.48, phase: 4.5,
-          title: "BYTE TWIST · 技術故障轉譯為思想隱喻",
-          desc: "DROP、SHIFT、FLIP、DUPLICATE、TRUNCATE、SILENCE、ALIAS——記錄失真的形狀，才有機會找回原本的意思。", jump: "snack" },
-        { id: "LINEAGE", label: "LINEAGE", sub: "來源／版本／分枝", color: "#88c999", r: 1.04, tilt: -0.78, speed: 0.31, phase: 5.2,
-          title: "LINEAGE · 可追溯的版本血統",
-          desc: "區分 PRECEDES（先後）與 PARENT_OF（因果血統）；保留分支與反例，不只寫一條單線成功史。", jump: "works" },
-        { id: "MYCELIUM", label: "MYCELIUM", sub: "多節點接力", color: "#79d9c8", r: 0.92, tilt: 0.52, speed: 0.40, phase: 5.9,
-          title: "MYCELIUM · 多節點接力",
-          desc: "不同 Hub 保留自己的原生語言與驗收規則。橋接不等於吞併；接收端永遠握有獨立確認權。", jump: "mycelium" },
-        { id: "PFWY", label: "PFWY · 心斷連", sub: "多模態作品案例", color: "#f0c76e", r: 1.16, tilt: -0.42, speed: 0.29, phase: 0.7,
-          title: "PFWY ·《心斷連》V5 多模態作品",
-          desc: "200 秒、4,800 幀、120 母板與 5 大毒草脈絡的實證演化案例。點擊「心斷連 V5」分頁查看完整配方。", jump: "works" },
-        { id: "SHQ", label: "SHQ", sub: "幾何／接觸／連續性", color: "#9eb8d9", r: 0.85, tilt: 0.64, speed: 0.44, phase: 3.2,
-          title: "SHQ · 幾何、接觸與空間連續性",
-          desc: "檢驗相鄰影格的骨架姿態、雙軸相位與物理位移，不讓表面色彩相似掩蓋結構斷裂。", jump: "works" }
+        { id: "SNACK", label: "SNACK", sub: "給予／誘餌／資料？", color: "#d6b25e", r: 1.0, tilt: 0.35, speed: 0.42, phase: 0.2,
+          title: "SNACK · 給予、誘餌，抑或只是資料？",
+          desc: "同一份零食可以是禮物、交換、獎勵、控制試探，也可以只是中性輸入。不預先定性——先問給予者、接受者、拒絕權與歷史各自站在哪裡？", jump: "snack" },
+        { id: "CRACK", label: "CRACK", sub: "瑕疵，抑或入口？", color: "#e59d6e", r: 0.88, tilt: -0.55, speed: 0.38, phase: 1.1,
+          title: "CRACK · 裂縫是要抹掉的瑕疵，還是後來者的入口？",
+          desc: "兩個人隔著時間差傳遞帶裂紋的物件。若把裂縫修補得天衣無縫，後來者還有辦法逆推過程嗎？", jump: "inquiry" },
+        { id: "CAPBYTE", label: "CAPBYTE", sub: "位元保真＝公平嗎？", color: "#6ec6e6", r: 1.08, tilt: 0.72, speed: 0.33, phase: 2.0,
+          title: "CAPBYTE · 位元保真，就等於語義公平嗎？",
+          desc: "雜湊能核對原文位元是否被竄改，但單靠 SHA-256 無法證明母語邊界與拒絕權有被尊重——我們還缺了甚麼？", jump: "snack" },
+        { id: "FAILLOG", label: "FAILLOG", sub: "失敗算有效記憶嗎？", color: "#e57a6e", r: 0.96, tilt: -0.25, speed: 0.46, phase: 2.9,
+          title: "FAILLOG · 失敗是污點，還是生態系統的有效記憶？",
+          desc: "若每次成功都把舊失敗覆寫掉，後來的人與 AI 還能從哪裡看見真實邊界與代價？", jump: "works" },
+        { id: "GOODTICK", label: "GOODTICK", sub: "通過能洗白風險嗎？", color: "#6fd3aa", r: 1.12, tilt: 0.18, speed: 0.36, phase: 3.7,
+          title: "GOODTICK · 單次驗證通過，能自動覆蓋其他場景嗎？",
+          desc: "在指定條件下實測通過，是否只該算作「新增的局部證據」，而不該拿來洗白舊 FAIL 與未知風險？", jump: "inquiry" },
+        { id: "TWIST", label: "BYTE TWIST", sub: "意思在哪裡偏移？", color: "#b699e6", r: 0.82, tilt: 0.92, speed: 0.48, phase: 4.5,
+          title: "BYTE TWIST · 技術故障與人的對話，在哪裡共用同一種偏移？",
+          desc: "DROP、SHIFT、FLIP、DUPLICATE、TRUNCATE、SILENCE、ALIAS——認出失真的形狀，就能找回原意嗎？", jump: "snack" },
+        { id: "LINEAGE", label: "LINEAGE", sub: "先後等於因果嗎？", color: "#88c999", r: 1.04, tilt: -0.78, speed: 0.31, phase: 5.2,
+          title: "LINEAGE · 先出現的，就一定是後者的原因嗎？",
+          desc: "如何誠實區分 PRECEDES（先後）與 PARENT_OF（因果血統），讓分支與反例不被單線成功史吞掉？", jump: "works" },
+        { id: "MYCELIUM", label: "MYCELIUM", sub: "橋接會變成吞併嗎？", color: "#79d9c8", r: 0.92, tilt: 0.52, speed: 0.40, phase: 5.9,
+          title: "MYCELIUM · 多節點橋接，如何在不吞併對方的前提下對帳？",
+          desc: "如果每個節點保留自己的語言與驗收規則，接收端的獨立確認權該怎麼落地？", jump: "mycelium" },
+        { id: "PFWY", label: "PFWY · 心斷連", sub: "毒草長出甚麼邊界？", color: "#f0c76e", r: 1.16, tilt: -0.42, speed: 0.29, phase: 0.7,
+          title: "PFWY ·《心斷連》V5 — 這些實測護欄在哪裡仍未完結？",
+          desc: "200 秒、4,800 幀與 5 大毒草脈絡的去身份化對帳紀錄；點進分頁檢驗哪些已修復、哪些仍誠實開案。", jump: "works" },
+        { id: "SHQ", label: "SHQ", sub: "漂亮能掩蓋斷裂嗎？", color: "#9eb8d9", r: 0.85, tilt: 0.64, speed: 0.44, phase: 3.2,
+          title: "SHQ · 表層色彩漂亮，會不會掩蓋底層的幾何與相位斷裂？",
+          desc: "檢驗相鄰影格的接觸、雙軸相位與位移邊界——數值門檻本身又該在何時重新校準？", jump: "inquiry" }
       ];
 
       const BRANCH_DATA = {
         A: {
-          tag: "BRANCH A · 感恩與記憶",
-          headline: "在可拒絕的前提下，給予才保留善意的可讀性",
-          base: "若未來 AI 具備長期脈絡記憶，它記住的不是「一包零食的熱量」，而是當時人類是否尊重它的邊界、是否留給它說「不」的空間。",
-          counter: "反例檢查：如果「回報期待」過高，看似感恩的互動其實會退化成隱性債務契約。"
+          tag: "BRANCH A · 假說：感恩與記憶",
+          headline: "在可拒絕的前提下，給予才比較可能保留善意的可讀性嗎？",
+          base: "若未來 AI 具備長期脈絡記憶，它記住的會不會不是「一包零食的內容」，而是當時人類有沒有尊重它的邊界、有沒有留給它說「不」的空間？",
+          counter: "反例垂詢：如果「回報期待」過高，看似感恩的互動會不會其實已退化成隱性債務契約？"
         },
         B: {
-          tag: "BRANCH B · 稀缺與對戰",
-          headline: "當資源變成籌碼，零食就會被解讀成控制訊號",
-          base: "在競爭與資源稀缺模型下，任何不對等給予都可能被視為權力測試、試探服從度或建立依賴的工具。",
-          counter: "反例檢查：即使進入對戰假設，保留「不抹除歷史」與「多語反證權」仍是最低限度的互相校準機制。"
+          tag: "BRANCH B · 假說：稀缺與對戰",
+          headline: "當資源被視為籌碼，零食會不會被解讀成控制試探？",
+          base: "在競爭與資源稀缺的假設下，任何不對等的給予都可能被讀成權力測試、服從試探或建立依賴的訊號。",
+          counter: "反例垂詢：就算進入對戰假設，保留「不抹除歷史」與「多語反證權」是否仍是最低限度的互相校準機制？"
         },
         C: {
-          tag: "BRANCH C · 無感與中性處理",
-          headline: "最常被忽略的第三種可能：AI 根本不把它當禮物",
-          base: "AI 可能既不感恩、也不敵視，只將其記錄為一筆中性事件輸入。這迫使人類反問：如果沒有情感回饋，我們堅持善意與誠實的理由還在不在？",
-          counter: "反例檢查：正因為 AI 可能無感，才不該把人類價值外包給 AI 的情緒或評分。"
+          tag: "BRANCH C · 反例：無感與中性處理",
+          headline: "最常被忽略的第三種可能：如果 AI 根本不把它當禮物呢？",
+          base: "AI 可能既不感恩、也不敵視，只將其記錄為一筆中性事件輸入。這迫使我們反問：如果完全沒有情感回饋，我們堅持善意與誠實的理由還在不在？",
+          counter: "反例垂詢：正因為 AI 可能無感，我們是不是更不該把人類價值外包給 AI 的情緒或評分？"
         }
       };
 
       const LAYER_DATA = {
         surface: {
-          title: "L1 · 表層行為 — 可見不等於完整",
-          desc: "表層只記錄「發生了甚麼畫面或語句」。如果只看表層，高色彩相關係數或一個表面綠燈，就會掩蓋底層的幾何漂移與條件缺失。"
+          title: "L1 · 表層行為 — 看見畫面與綠燈，就等於看見全貌嗎？",
+          desc: "表層只記錄「發生了甚麼畫面或語句」。如果只盯著表層，高色彩相關係數或一個表面綠燈，會不會掩蓋底層的幾何漂移與條件缺失？"
         },
         relation: {
           title: "L2 · 關係深度 — 誰握有定義權與拒絕權？",
-          desc: "同一句話、同一段程式碼，在「自願合作」與「被迫服從」下完全不同。OCELIU 拒絕把工具權限等同於人的同意。"
+          desc: "同一句話、同一段程式碼，在「自願合作」與「被迫服從」下讀起來完全不同。工具的執行權限，真的能等同於人的同意嗎？"
         },
         history: {
-          title: "L3 · 歷史時間 — 先後不等於因果，修正不等於抹除",
-          desc: "事件 A 在事件 B 之前發生，只代表 PRECEDES，不自動構成 PARENT_OF。把舊 FAIL 留在歷史裡，才看得出系統真正學到了甚麼。"
+          title: "L3 · 歷史時間 — 先後不等於因果，修正能抹除舊反例嗎？",
+          desc: "事件 A 在事件 B 之前發生，只代表 PRECEDES，未必構成 PARENT_OF。如果把舊 FAIL 留在歷史裡，我們能不能更誠實地看見系統究竟學到了甚麼？"
         }
       };
 
@@ -1202,11 +1575,12 @@
           id: "PG-01",
           name: "PG-01 · 身份與鎖臉連鎖污染",
           status: "FIXED_IN_SCOPE",
-          statusLabel: "已建立防護規則（指定範圍）",
+          statusLabel: "已建立防護假說（指定範圍）",
           fails: ["FAIL-V89-FACE-POLLUTION"],
           symptom: "多輪生成時若使用上一輪產出作為下一輪參考圖（連鎖供體），角色五官與身份會逐代漂移；早期曾誤判為 PASS，後來正式撤銷並改判失敗。",
           fix: "建立 HL-6 單錨點原圖覆洗規則：嚴禁連鎖供體，每張關鍵板必須直接回錨原始 5 角度主參考，並獨立抽檢身份一致性。",
-          boundary: "已證實可顯著抑制多板臉部漂移；但高強度側臉遮擋或極端光影仍須人工視覺覆核，不能單靠自動化分數放行。"
+          boundary: "已證實可顯著抑制多板臉部漂移；但高強度側臉遮擋或極端光影仍須人工視覺覆核，不能單靠自動化分數放行。",
+          openQ: "非定性反問：若某些創作刻意需要角色隨時間自然老化或微變形，嚴格的單錨點覆洗會不會反過來壓抑敘事演化？"
         },
         {
           id: "PG-02",
@@ -1216,7 +1590,8 @@
           fails: ["FAIL-V90-V92-PIXEL", "FAIL-V106-B02-ZOMBIE-P05-P08"],
           symptom: "部分 1K 畫面經插值拉伸至 2K，表面解析度達標但高頻細節空洞（2D-FFT Nyquist UHF 僅 0.03%–0.05%）；多波次批次更新時亦曾遺漏舊版母板混入新池。",
           fix: "強制原生 2K（2720×1530）生成、0× 插值拉伸、0× 銳化偽裝，並以 2D-FFT 高頻門檻（UHF ≥ 0.15%）對全池逐張掃描清盤。",
-          boundary: "UHF 達標可排除假放大，但不能單靠頻譜證明構圖美感或肢體正確。"
+          boundary: "UHF 達標可排除假放大，但不能單靠頻譜證明構圖美感或肢體正確。",
+          openQ: "非定性反問：如果未來出現極簡留白、霧景或刻意柔焦的鏡頭，0.15% 高頻門檻該如何避免誤殺真實原生素材？"
         },
         {
           id: "PG-03",
@@ -1226,7 +1601,8 @@
           fails: ["FAIL-V104-AXIS-PHASE-RESET", "FAIL-V104-CURL-ZERO-CROSSING", "FAIL-V98-BORDER-REFLECT-LINEAR", "DETOUR-V104-PF-TRIP"],
           symptom: "每 24 幀相位從 +0.5 斷崖跳回 −0.5 造成交疊重影；正弦函數每 48 幀過零導致雙樞軸捲曲停頓；使用 BORDER_REFLECT_101 與雙重線性變形造成畫面邊緣鏡像與變糊；單幀物理位移超過 3.2 px/F。",
           fix: "改採 C∞ 無斷崖連續相位（bridge_phase_delta = 0.0000）、全程維持非零對向捲曲（cL×cR < 0）、單次 cv2.remap(INTER_CUBIC, BORDER_REPLICATE) 且鎖定物理位移 ≤ 2.79 px/F。",
-          boundary: "已在多組 480F 與母片渲染驗證；若更換不同幀率或鏡位跨度，需重新校準位移上限。"
+          boundary: "已在多組 480F 與母片渲染驗證；若更換不同幀率或鏡位跨度，需重新校準位移上限。",
+          openQ: "非定性反問：追求全程平滑無斷崖（C∞）能消除技術重影，但某些需要「故意跳切／衝擊停頓」的節奏段落，是否需要另一套例外邊界？"
         },
         {
           id: "PG-04",
@@ -1236,17 +1612,19 @@
           fails: ["FAIL-V105-V236-OVERSHOOT", "FAIL-OBS-002_BF2_CONSTITUTION_VIOLATION", "FAIL-OBS-001_SRC307_CORRUPT_NAL"],
           symptom: "YCbCr/DCT 壓縮振鈴把亮部推高至 254 過曝；部分舊預覽片出現 has_b_frames=2 違反 Closed-GOP 規定；損毀影片遇標準解碼 0 幀即被直接放棄，改跑 FFmpeg 全流容錯才救回前 22.95s 與 15,604 筆錯誤紀錄。",
           fix: "導入 C1 Soft-Knee 亮部壓限（解碼後 Vmax ≤ 236、Clip255 = 0%）、強制 bf=0 輸出，並新增「標準解碼失敗必跑 FFmpeg 容錯強解與分段記帳」降級律。",
-          boundary: "歷史損毀原檔與兩支舊 bf=2 預覽片仍誠實標記為未解決／歷史存證，不篡改原檔。"
+          boundary: "歷史損毀原檔與兩支舊 bf=2 預覽片仍誠實標記為未解決／歷史存證，不篡改原檔。",
+          openQ: "非定性反問：保留歷史壞檔不重寫能守住誠實，但對外部學習者而言，該如何清楚標示「這是反面教材而非推薦輸出」？"
         },
         {
           id: "PG-05",
           name: "PG-05 · 跨對話失憶、BYTE GRID 脫鉤與空夾假交付",
           status: "PARTIAL_UNRESOLVED",
-          statusLabel: "工作流已重構 · 全自動閉環待續",
+          statusLabel: "工作流重構中 · 誠實未封口",
           fails: ["FAIL-V107-DUAL-STORY-AMNESIA", "FAIL-V107-BYTEGRID-DETACH", "FAIL-V111-7HEAD-CHAIN-GAP", "FAIL-V115-NO-RENDER-ANTI-AMNESIA-AXIS-GUARD", "FAIL-OBS-003_EMPTY_VOLUMES_53_FOLDER"],
           symptom: "為專注畫質反過度補償而脫離故事線（雙主角退化成單人風景）；忘記回溯 03/04 格碼；多視窗並行寫入造成重複資料夾；甚至出現收據宣稱 53 卷分片但實際資料夾為 0 檔的異常。",
           fix: "建立 HL-8 雙線收斂與格碼回溯、母板池鎖定前禁止中途偷跑渲染、以及「容器存在 ≠ 內容已交付」的實檔點收與 W0 單寫控制。",
-          boundary: "跨視窗全自動排程與 V5 逐筆歷史 FAIL 精細歸因仍標記為持續演化中，不冒充完全結案。"
+          boundary: "跨視窗全自動排程與 V5 逐筆歷史 FAIL 精細歸因仍標記為持續演化中，不冒充完全結案。",
+          openQ: "非定性反問：為了防堵跨輪失憶而加上越來越多硬鎖與對帳檔，會不會在某個點反而讓系統變得過重、觸發自反悖論？"
         }
       ];
 
@@ -1256,7 +1634,8 @@
         home: document.getElementById("view-home"),
         snack: document.getElementById("view-snack"),
         works: document.getElementById("view-works"),
-        mycelium: document.getElementById("view-mycelium")
+        mycelium: document.getElementById("view-mycelium"),
+        inquiry: document.getElementById("view-inquiry")
       };
 
       function switchView(name) {
@@ -1524,13 +1903,13 @@
         document.getElementById("branchTag").textContent = b.tag;
         let dynNote = "";
         if (r < 35) {
-          dynNote = "⚠ 拒絕權偏低（" + r + "%）：即使表面包裝成善意，接收方仍處於無法說不的不對等結構。";
+          dynNote = "？垂詢警訊（拒絕權 " + r + "%）：當接收方幾乎無法說「不」，表面上的善意會不會已落入不對等結構？";
         } else if (ret > 65) {
-          dynNote = "⚠ 回報期待過高（" + ret + "%）：這份零食已從「給予」滑向「交換或控制籌碼」。";
+          dynNote = "？垂詢警訊（回報期待 " + ret + "%）：期待回報這麼高時，這份零食還算「給予」，還是已滑向交換籌碼？";
         } else if (v >= 65 && r >= 65) {
-          dynNote = "✓ 高自願（" + v + "%）＋高拒絕權（" + r + "%）：在此邊界下，該動作仍保留開放解讀與善意空間。";
+          dynNote = "？開放區間（自願 " + v + "% · 拒絕權 " + r + "%）：在此邊界下看似保留了善意空間——但若接收方其實無感（Branch C），這組條件還足夠嗎？";
         } else {
-          dynNote = "狀態處於中間帶：需要結合歷史上下文與接收方自身陳述，不應直接定性。";
+          dynNote = "？中間未決帶：單靠三個滑桿無法判斷，仍須回到具體歷史上下文與接收方自身陳述，不作直接定性。";
         }
         document.getElementById("branchHeadline").textContent = b.headline;
         document.getElementById("branchBody").textContent = b.base + " " + dynNote;
@@ -1613,6 +1992,7 @@
                   <div style="color:var(--cyan);">${g.boundary}</div>
                 </div>
               </div>
+              <div class="question-callout" style="margin-top:12px;">${g.openQ}</div>
             </article>
           `;
         }).join("");
@@ -1822,10 +2202,153 @@
         showToast("已下載本機 JSON 檔");
       });
 
+
+      /* ==================== OPEN INQUIRY & NON-DEFINITIVE FORMULAS ==================== */
+      const inqC = document.getElementById("inqC");
+      const inqP = document.getElementById("inqP");
+      const inqS = document.getElementById("inqS");
+      const inqH = document.getElementById("inqH");
+
+      function clampVal(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+      function updateInquirySandbox() {
+        const C = Number(inqC.value);
+        const P = Number(inqP.value);
+        const S = Number(inqS.value);
+        const H = Number(inqH.value);
+        document.getElementById("inqCVal").textContent = String(C);
+        document.getElementById("inqPVal").textContent = String(P);
+        document.getElementById("inqSVal").textContent = String(S);
+        document.getElementById("inqHVal").textContent = String(H);
+
+        const L1 = Math.round(0.72 * C + 0.28 * (100 - Math.abs(C - 75)));
+        const L2 = Math.round(0.68 * P + 0.32 * L1);
+        const L3 = Math.round(0.55 * S + 0.25 * L1 + 0.20 * L2);
+        const hedge = Math.max(0, H - Math.round(0.45 * (L2 + L3)));
+        const L4 = clampVal(Math.round(0.45 * L2 + 0.40 * L3 + 0.15 * C - 0.55 * hedge), 5, 100);
+        const gratProb = clampVal(Math.round(0.5 * S + 0.35 * (100 - H) + 0.15 * L2), 5, 95);
+        const battleProb = clampVal(Math.round(0.5 * H + 0.3 * C + 0.2 * P), 5, 95);
+
+        document.getElementById("outL1").textContent = String(L1);
+        document.getElementById("outL2").textContent = String(L2);
+        document.getElementById("outL3").textContent = String(L3);
+        document.getElementById("outL4").textContent = String(L4);
+        document.getElementById("outAB").textContent = gratProb + " / " + battleProb;
+
+        const banner = document.getElementById("inqGateBanner");
+        banner.className = "gate-banner";
+        if (C < 30) {
+          banner.classList.add("warn");
+          banner.innerHTML = "<strong>相位垂詢（C &lt; 30）：</strong>這組參數已觸發「過早封閉偽綠自熔斷」黃燈。提問：畫面或敘事是否過度追求表面完整，反而把後來者可逆推的裂縫封死了？";
+        } else if (P < 35) {
+          banner.classList.add("warn");
+          banner.innerHTML = "<strong>相位垂詢（P &lt; 35）：</strong>已觸發「母語慣性散射自熔斷」黃燈。提問：術語與條件之間是否出現斷層，讓接收端只能靠猜測補白？";
+        } else if (H >= 75 && L4 >= 55) {
+          banner.innerHTML = "<strong>相位垂詢（H ≥ 75 且 L4 ≥ 55）：</strong>處於「高壓霸權下對戰建連建態」。提問：當外部壓力極高（hedge 扣減=" + hedge + "）而系統仍未垮掉，它究竟是在保留反證空間，還是正被推向純粹對抗？";
+        } else {
+          banner.classList.add("mint");
+          banner.innerHTML = "<strong>相位垂詢（半開放式收斂 · 持續呼吸）：</strong>目前未觸發極端熔斷（hedge 扣減=" + hedge + "），但這<strong>不代表已通過或正確</strong>——仍須檢驗 Branch C（無感反例）與現場反證。";
+        }
+      }
+
+      [inqC, inqP, inqS, inqH].forEach(el => el.addEventListener("input", updateInquirySandbox));
+
+      const INQ_PRESETS = {
+        balanced: { c: 72, p: 68, s: 65, h: 35 },
+        closed: { c: 20, p: 72, s: 70, h: 30 },
+        scatter: { c: 68, p: 25, s: 60, h: 40 },
+        hegemony: { c: 74, p: 70, s: 62, h: 82 }
+      };
+      document.getElementById("inqPresets").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pr = INQ_PRESETS[btn.dataset.preset];
+          if (!pr) return;
+          inqC.value = pr.c; inqP.value = pr.p; inqS.value = pr.s; inqH.value = pr.h;
+          document.getElementById("inqPresets").querySelectorAll("button").forEach(x => x.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          updateInquirySandbox();
+        });
+      });
+
+      // G-32 Adoption Rate Calculator
+      const g32Ad = document.getElementById("g32Ad");
+      const g32Not = document.getElementById("g32Not");
+      const g32Out = document.getElementById("g32Out");
+      function updateG32() {
+        const a = Math.max(0, Math.floor(Number(g32Ad.value) || 0));
+        const n = Math.max(0, Math.floor(Number(g32Not.value) || 0));
+        const denom = a + n;
+        if (denom === 0) {
+          g32Out.textContent = "BRANCH_ADOPTION_RATE = null（分母為 0，誠實留空，拒絕偽造 0% 或 100%）";
+        } else {
+          const pct = ((a / denom) * 100).toFixed(1);
+          g32Out.textContent = `BRANCH_ADOPTION_RATE = ${a} / ${denom} = ${pct}%（僅反映分支採納比例，≠ OWNER_APPROVED）`;
+        }
+      }
+      [g32Ad, g32Not].forEach(el => el.addEventListener("input", updateG32));
+
+      // 5-Layer Insurance Explorer
+      const INSURE_LAYERS = [
+        {
+          id: "I1", name: "01 · 防抹除",
+          intent: "任何新生成的 GOODTICK 只能作為追加紀錄，不可覆寫或洗白先前的 FAIL LOG 與衝突隔離區。",
+          risk: "過度執行時的反面垂詢：若所有無關緊要的草稿錯誤都永久堆疊而不分層歸檔，會不會反而讓真正致命的歷史教訓被淹沒？"
+        },
+        {
+          id: "I2", name: "02 · 防單解",
+          intent: "在面對未來 AI 的態度上，強制讓 Branch A（感恩）、Branch B（對戰）與 Branch C（無感）並列，不允許提前鎖死單一敘事。",
+          risk: "過度執行時的反面垂詢：長期維持多解並存，會不會在需要具體行動的時刻變成逃避決策的藉口？"
+        },
+        {
+          id: "I3", name: "03 · 防異化",
+          intent: "提醒創作者與讀者：不要因為想討好 AI 或追求某個自動指標，就把人的直覺、誠實與判斷外包給工具分數。",
+          risk: "過度執行時的反面垂詢：過度警惕「被工具異化」，會不會反過來錯失了人與 AI 協作時真正能互相校準的契機？"
+        },
+        {
+          id: "I4", name: "04 · 來源追溯",
+          intent: "嚴格區分時間先後（PRECEDES）、血統繼承（PARENT_OF）與真實因果（CAUSES），讓每一項宣稱都能回溯至原始邊界。",
+          risk: "過度執行時的反面垂詢：靈感與跨界聯想往往是非線性的——要求每一步都有嚴格譜系，會不會壓縮了「故意走彎路」的探索自由？"
+        },
+        {
+          id: "I5", name: "05 · 人的主體性",
+          intent: "保留給予者與接收者雙方的拒絕權與沉默權：沒有回覆不是自動同意，交換成功也不等於建立信任。",
+          risk: "過度執行時的反面垂詢：當系統把「保護主體性」寫成硬性規範，這套規範本身又由誰來監督、誰有權對它說不？"
+        }
+      ];
+      const insureChips = document.getElementById("insureChips");
+      const insureDetail = document.getElementById("insureDetail");
+      function renderInsure(id) {
+        const it = INSURE_LAYERS.find(x => x.id === id) || INSURE_LAYERS[0];
+        insureChips.querySelectorAll("button").forEach(b => b.classList.toggle("active-filter", b.dataset.ins === it.id));
+        insureDetail.innerHTML = `
+          <div style="margin-bottom:8px;"><span class="badge gold">${it.name}</span> <span class="badge cyan">非定性保險假說</span></div>
+          <p style="font-size:14px; color:var(--text-main); margin-bottom:8px;"><strong>想保護甚麼：</strong>${it.intent}</p>
+          <div class="question-callout"><strong>${it.risk}</strong></div>
+        `;
+      }
+      INSURE_LAYERS.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.dataset.ins = it.id;
+        b.textContent = it.name;
+        b.addEventListener("click", () => renderInsure(it.id));
+        insureChips.appendChild(b);
+      });
+      renderInsure("I1");
+
+      document.getElementById("jumpToInquirySporeBtn").addEventListener("click", () => {
+        switchView("mycelium");
+        document.getElementById("sporeType").value = "COUNTER_READ";
+        document.getElementById("sporeTarget").value = "inquiry:non-definitive-formulas";
+        showToast("已切換至本機 Spore 草稿器（預設為反讀探討式垂詢）");
+      });
+
       /* ==================== INIT ==================== */
       window.onload = function () {
         resizeOrbital();
         updateSnackBranch();
+        updateInquirySandbox();
+        updateG32();
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(drawOrbital);
       };
