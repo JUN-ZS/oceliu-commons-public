@@ -6,8 +6,8 @@
   "release_authority_repo": "ACCESS_CONTROLLED_PRIVATE_RELEASE_AUTHORITY_ROLE",
   "entry_artifact": {
     "path": "index.html",
-    "sha256": "996816bfdd989e35c8634e69f57e6d27f2f91ef5a8060be801ea9d6116c1d32d",
-    "size_bytes": 61568,
+    "sha256": "41ecf3f9f3e9629edcf48717240cc7e35af43637d77c1ea95803381f4d1844ba",
+    "size_bytes": 61582,
     "zero_cdn": true,
     "privacy_scrubbed": true,
     "generated_from_patch_input": "patch_input_artifact.sha256"
@@ -61,6 +61,10 @@
     {
       "selector": "#orbitalCanvas",
       "purpose": "3d_relationship_orbit_canvas"
+    },
+    {
+      "selector": "#view-mycelium #mycelium",
+      "purpose": "legacy_reconciliation_fragment_anchor"
     }
   ],
   "invariants": {
