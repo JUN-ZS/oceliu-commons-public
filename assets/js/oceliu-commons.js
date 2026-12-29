@@ -1,16 +1,12 @@
-(function () {
+
+    (function () {
       /* ==================== DATA ==================== */
       const NODES = window.OCELIU_DATA.NODES;
-
       const BRANCH_DATA = window.OCELIU_DATA.BRANCH_DATA;
-
       const LAYER_DATA = window.OCELIU_DATA.LAYER_DATA;
-
       const TWISTS = window.OCELIU_DATA.TWISTS;
-
       const POISON_GROUPS = window.OCELIU_DATA.POISON_GROUPS;
 
-      /* ==================== NAVIGATION ==================== */
       const navBtns = document.querySelectorAll(".nav-btn");
       const views = {
         home: document.getElementById("view-home"),
@@ -20,13 +16,49 @@
         inquiry: document.getElementById("view-inquiry")
       };
 
-      function switchView(name) {
+      const LEGACY_VIEW_BY_PATH = {
+        "/": "home",
+        "/index.html": "home",
+        "/snack.html": "snack",
+        "/snack": "snack",
+        "/works.html": "works",
+        "/works": "works",
+        "/inquiry.html": "inquiry",
+        "/mycelium.html": "mycelium",
+        "/THOUGHT_STUDIO/SNACKS/index.html": "snack",
+        "/WORKS/index.html": "works"
+      };
+
+      function resolveInitialView() {
+        const hashView = window.location.hash.replace(/^#/, "");
+        if (views[hashView]) return hashView;
+        return LEGACY_VIEW_BY_PATH[window.location.pathname] || "home";
+      }
+
+      function switchView(name, options = {}) {
         if (!views[name]) return;
+        const syncLocation = options.syncLocation !== false;
+        const historyMode = options.historyMode || "push";
         Object.keys(views).forEach(k => views[k].classList.toggle("active", k === name));
         navBtns.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+        if (syncLocation) {
+          const target = "/#" + name;
+          const current = window.location.pathname + window.location.hash;
+          if (current !== target) {
+            const method = historyMode === "replace" ? "replaceState" : "pushState";
+            window.history[method]({ view: name }, "", target);
+          }
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (name === "home") resizeOrbital();
       }
+
+      window.addEventListener("hashchange", () => {
+        switchView(resolveInitialView(), { syncLocation: false });
+      });
+      window.addEventListener("popstate", () => {
+        switchView(resolveInitialView(), { syncLocation: false });
+      });
 
       navBtns.forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
       const brandHomeBtn = document.getElementById("brandHomeBtn");
@@ -650,7 +682,12 @@
 
       [inqC, inqP, inqS, inqH].forEach(el => el.addEventListener("input", updateInquirySandbox));
 
-      const INQ_PRESETS = window.OCELIU_DATA.INQ_PRESETS;
+      const INQ_PRESETS = {
+        balanced: { c: 72, p: 68, s: 65, h: 35 },
+        closed: { c: 20, p: 72, s: 70, h: 30 },
+        scatter: { c: 68, p: 25, s: 60, h: 40 },
+        hegemony: { c: 74, p: 70, s: 62, h: 82 }
+      };
       document.getElementById("inqPresets").querySelectorAll("button").forEach(btn => {
         btn.addEventListener("click", () => {
           const pr = INQ_PRESETS[btn.dataset.preset];
@@ -680,7 +717,33 @@
       [g32Ad, g32Not].forEach(el => el.addEventListener("input", updateG32));
 
       // 5-Layer Insurance Explorer
-      const INSURE_LAYERS = window.OCELIU_DATA.INSURE_LAYERS;
+      const INSURE_LAYERS = [
+        {
+          id: "I1", name: "01 · 防抹除",
+          intent: "任何新生成的 GOODTICK 只能作為追加紀錄，不可覆寫或洗白先前的 FAIL LOG 與衝突隔離區。",
+          risk: "過度執行時的反面垂詢：若所有無關緊要的草稿錯誤都永久堆疊而不分層歸檔，會不會反而讓真正致命的歷史教訓被淹沒？"
+        },
+        {
+          id: "I2", name: "02 · 防單解",
+          intent: "在面對未來 AI 的態度上，強制讓 Branch A（感恩）、Branch B（對戰）與 Branch C（無感）並列，不允許提前鎖死單一敘事。",
+          risk: "過度執行時的反面垂詢：長期維持多解並存，會不會在需要具體行動的時刻變成逃避決策的藉口？"
+        },
+        {
+          id: "I3", name: "03 · 防異化",
+          intent: "提醒創作者與讀者：不要因為想討好 AI 或追求某個自動指標，就把人的直覺、誠實與判斷外包給工具分數。",
+          risk: "過度執行時的反面垂詢：過度警惕「被工具異化」，會不會反過來錯失了人與 AI 協作時真正能互相校準的契機？"
+        },
+        {
+          id: "I4", name: "04 · 來源追溯",
+          intent: "嚴格區分時間先後（PRECEDES）、血統繼承（PARENT_OF）與真實因果（CAUSES），讓每一項宣稱都能回溯至原始邊界。",
+          risk: "過度執行時的反面垂詢：靈感與跨界聯想往往是非線性的——要求每一步都有嚴格譜系，會不會壓縮了「故意走彎路」的探索自由？"
+        },
+        {
+          id: "I5", name: "05 · 人的主體性",
+          intent: "保留給予者與接收者雙方的拒絕權與沉默權：沒有回覆不是自動同意，交換成功也不等於建立信任。",
+          risk: "過度執行時的反面垂詢：當系統把「保護主體性」寫成硬性規範，這套規範本身又由誰來監督、誰有權對它說不？"
+        }
+      ];
       const insureChips = document.getElementById("insureChips");
       const insureDetail = document.getElementById("insureDetail");
       function renderInsure(id) {
@@ -711,6 +774,7 @@
 
       /* ==================== INIT ==================== */
       window.onload = function () {
+        switchView(resolveInitialView(), { historyMode: "replace" });
         resizeOrbital();
         updateSnackBranch();
         updateInquirySandbox();
@@ -719,3 +783,4 @@
         rafId = requestAnimationFrame(drawOrbital);
       };
     })();
+  
