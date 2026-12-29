@@ -1,0 +1,17 @@
+{
+  "package": "oceliu-commons-public",
+  "generated_at_utc": "2026-12-29T12:54:39.634396+00:00",
+  "index_html_bytes": 83611,
+  "index_html_sha256": "ae1768f91586a957f7588bce48c2c85fa51ebf60e92964cdc8b305639aedb0bc",
+  "privacy_audit_passed": true,
+  "checks": {
+    "email_hits": 0,
+    "drive_url_hits": 0,
+    "known_private_id_hits": 0,
+    "external_cdn_hits": 0,
+    "raw_media_hits": 0
+  },
+  "external_cdn_dependencies": 0,
+  "raw_media_included": false,
+  "git_history_included": false
+}
