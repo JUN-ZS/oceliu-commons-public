@@ -111,7 +111,8 @@
       "target_url": "/#mycelium",
       "migration": "SOURCE_LINK_UPDATED_TO_CANONICAL_MYCELIUM_FRAGMENT",
       "expected_http_status": 200,
-      "meaning": "Receiver-owned reconciliation demonstration now lives in the MYCELIUM inquiry view; Network Base remains a separate static protocol page."
+      "meaning": "Receiver-owned reconciliation demonstration now lives in the MYCELIUM inquiry view; Network Base remains a separate static protocol page.",
+      "source_href": "../index.html#mycelium"
     }
   ]
 }
