@@ -267,6 +267,10 @@ def main() -> int:
     if media_files:
         raise ValueError("raw media files are forbidden in public surface: " + ", ".join(media_files[:10]))
 
+    expected_order = [
+        "assets/js/oceliu-data.js",
+        "assets/js/oceliu-commons.js",
+    ]
     print(json.dumps({
         "verifier": "verify_option_b_contract.py",
         "status": "PASS",
