@@ -54,10 +54,10 @@ GitHub Actions runs the same structural, local-reference, schema, privacy-patter
 
 For an optional headless interaction smoke (Playwright + Chromium; no dependency is added to the site's runtime):
 
-    npm install --no-save playwright
-    npx playwright install chromium
-    python3 -m http.server 8000
-    BASE_URL=http://127.0.0.1:8000 node tests/browser_smoke.cjs
+    npm install --prefix /tmp/oceliu-playwright playwright
+    /tmp/oceliu-playwright/node_modules/.bin/playwright install chromium
+    python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/oceliu-http.log 2>&1 &
+    NODE_PATH=/tmp/oceliu-playwright/node_modules BASE_URL=http://127.0.0.1:8000 node tests/browser_smoke.cjs
 
 See docs/BROWSER_ACCEPTANCE.md for the latest exact-commit test receipt and its limits.
 
