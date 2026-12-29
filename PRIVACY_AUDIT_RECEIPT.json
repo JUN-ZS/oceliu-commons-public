@@ -1,12 +1,20 @@
 {
-  "schema": "oceliu.public_privacy_audit.v3",
-  "audited_at_utc": "2026-12-29T14:17:00.150614+00:00",
-  "target": "index.html (full-site non-definitive open inquiry refactor)",
-  "mode": "FULL_SITE_OPEN_INQUIRY_NON_DEFINITIVE",
-  "byte_size": 119010,
-  "external_cdn_count": 0,
-  "personal_info_hits": 0,
-  "js_syntax_check": "PASS",
+  "artifact": "oceliu_commons_public.html",
+  "deploy_target": "index.html",
   "status": "PASS",
-  "hits": {}
+  "js_syntax_check": "PASS (node --check rc=0)",
+  "size_bytes": 135534,
+  "privacy_hits": {
+    "email": 0,
+    "drive_url": 0,
+    "external_cdn": 0,
+    "vm_path": 0,
+    "known_drive_ids": 0
+  },
+  "track_separation_verified": true,
+  "v5_closed_with_gaps_disclosed": true,
+  "v5_formulas_synced": 6,
+  "poison_groups_total": 11,
+  "poison_groups_v5_native": 6,
+  "poison_groups_gate0016_separated": 5
 }
