@@ -152,8 +152,14 @@ const { chromium } = require("playwright");
 
     for (const viewportWidth of [320, 360, 390, 430, 768, 1024, 1440]) {
       await page.setViewportSize({ width: viewportWidth, height: 844 });
+      await page.evaluate(() => new Promise(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      ));
       for (const view of ["home", "snack", "works", "mycelium", "inquiry"]) {
         await page.locator('.nav-btn[data-view="' + view + '"]').click();
+        await page.evaluate(() => new Promise(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        ));
         const width = await page.evaluate(() => ({
           scroll: document.documentElement.scrollWidth,
           body: document.body.scrollWidth,
