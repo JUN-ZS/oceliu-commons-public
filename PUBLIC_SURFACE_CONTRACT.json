@@ -2,14 +2,15 @@
   "contract_schema_version": "1.0.0",
   "architecture_mode": "OPTION_B_SINGLE_WRITER_BY_DOMAIN",
   "public_ui_single_writer_repo": "JUN-ZS/oceliu-commons-public",
-  "private_exporter_consumer_repo": "oceliu-commons",
-  "release_authority_repo": "oceliu-core",
+  "private_exporter_consumer_repo": "ACCESS_CONTROLLED_PRIVATE_EXPORTER_ROLE",
+  "release_authority_repo": "ACCESS_CONTROLLED_PRIVATE_RELEASE_AUTHORITY_ROLE",
   "entry_artifact": {
     "path": "index.html",
-    "sha256": "c7ba238a8f03b2b3bf347ac617912cfb197aaaf32592e0ade5efffa1334eabbf",
-    "size_bytes": 137703,
+    "sha256": "996816bfdd989e35c8634e69f57e6d27f2f91ef5a8060be801ea9d6116c1d32d",
+    "size_bytes": 61568,
     "zero_cdn": true,
-    "privacy_scrubbed": true
+    "privacy_scrubbed": true,
+    "generated_from_patch_input": "patch_input_artifact.sha256"
   },
   "modular_surface_paths": [
     "index.html",
@@ -75,5 +76,24 @@
       1280,
       1440
     ]
+  },
+  "patch_input_artifact": {
+    "path": "index.html",
+    "sha256": "c7ba238a8f03b2b3bf347ac617912cfb197aaaf32592e0ade5efffa1334eabbf",
+    "size_bytes": 137703,
+    "role": "ORIGINAL_OPTION_B_PATCH_INPUT_BEFORE_MODULAR_EXTRACTION"
+  },
+  "required_modular_assets": [
+    "assets/css/oceliu-commons.css",
+    "assets/js/oceliu-data.js",
+    "assets/js/oceliu-commons.js"
+  ],
+  "verification_contract": {
+    "contract_version": "1.0.0",
+    "verify_entry_bytes": true,
+    "verify_all_nine_compat_routes": true,
+    "verify_observed_production_routes": true,
+    "scan_all_public_runtime_assets": true,
+    "verify_external_scripts_and_stylesheet_order": true
   }
 }
