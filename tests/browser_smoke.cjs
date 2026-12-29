@@ -38,14 +38,16 @@ const { chromium } = require("playwright");
     check("home visible", await page.locator("#view-home").isVisible());
 
     for (const view of ["home", "snack", "works", "inquiry", "mycelium"]) {
-      const routeResponse = await page.goto(baseURL + "/#" + view, { waitUntil: "networkidle" });
-      await page.waitForSelector("#view-" + view + ".active");
+      const routePage = await page.context().newPage();
+      const routeResponse = await routePage.goto(baseURL + "/#" + view, { waitUntil: "networkidle" });
+      await routePage.waitForSelector("#view-" + view + ".active");
       check(
         "direct hash route: " + view,
         routeResponse?.status() === 200 &&
-        await page.locator("#view-" + view).evaluate(node => node.classList.contains("active")) &&
-        await page.evaluate(() => window.location.hash) === "#" + view
+        await routePage.locator("#view-" + view).evaluate(node => node.classList.contains("active")) &&
+        await routePage.evaluate(() => window.location.hash) === "#" + view
       );
+      await routePage.close();
     }
     await page.goto(baseURL + "/#home", { waitUntil: "networkidle" });
     await page.locator('[data-view="snack"]').click();
