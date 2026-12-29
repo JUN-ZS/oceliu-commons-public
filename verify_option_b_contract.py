@@ -123,9 +123,15 @@ def verify_entry_and_modules(contract: dict, parser: HtmlAudit) -> list[str]:
         raise ValueError("Works table must expose tabindex=0 and role=region")
 
     found_assets = [local_asset_path(ref) for _, ref in parser.assets]
+    asset_refs = {local_asset_path(ref): ref for _, ref in parser.assets}
+    required_prefix = contract.get("required_runtime_asset_prefix")
+    if required_prefix != "/assets/":
+        raise ValueError("runtime module references must use the root-absolute /assets/ prefix")
     for required in required_assets:
         if required not in found_assets:
             raise ValueError(f"required modular asset is not linked by index.html: {required}")
+        if not asset_refs[required].startswith(required_prefix):
+            raise ValueError(f"deep-route runtime asset must be root-absolute: {required}")
         path = ROOT / required
         if not path.is_file() or path.is_symlink():
             raise ValueError(f"required modular asset missing or symlinked: {required}")
