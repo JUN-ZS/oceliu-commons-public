@@ -68,7 +68,37 @@
     }
   ],
   "notes": [
-    "All legacy Production HTML paths must return HTTP 200 or 308 permanent redirect with zero 404 regressions.",
-    "verify_site_only.py must assert every route in this file exists in the exported output or vercel.json rewrites."
+    "The original nine contract routes are retained unchanged in routes[].",
+    "observed_production_routes[] adds exact deep paths discovered in the currently deployed multi-page site; route closure must cover both arrays.",
+    "All listed SPA compatibility routes must resolve to the shell with HTTP 200 and the correct initial view; release-manifest.json and the Network Base page are direct static files with HTTP 200.",
+    "A 200 shell response is not sufficient: the browser must activate the mapped view, and the release manifest / static Network Base path must contain the expected file bytes.",
+    "The release-manifest.json file is generated only by the private exporter from the exact pinned source and output manifest; it is not fabricated by the public UI repository."
+  ],
+  "observed_production_routes": [
+    {
+      "legacy_path": "/THOUGHT_STUDIO/SNACKS/index.html",
+      "target_view": "snack",
+      "target_url": "/#snack",
+      "strategy": "VERCEL_REWRITE_TO_SPA",
+      "expected_http_status": 200,
+      "observed_on_current_production": true
+    },
+    {
+      "legacy_path": "/WORKS/index.html",
+      "target_view": "works",
+      "target_url": "/#works",
+      "strategy": "VERCEL_REWRITE_TO_SPA",
+      "expected_http_status": 200,
+      "observed_on_current_production": true
+    },
+    {
+      "legacy_path": "/NETWORK_BASE_V1/PUBLIC_NETWORK_PAGE.html",
+      "target_view": "NONE_STATIC_PAGE",
+      "target_url": "/NETWORK_BASE_V1/PUBLIC_NETWORK_PAGE.html",
+      "strategy": "DIRECT_SERVE_STATIC_COMPAT_PAGE",
+      "expected_http_status": 200,
+      "observed_on_current_production": true,
+      "note": "Keep the distinct Network Base protocol page as a static document; do not silently map it to the local Spore tool."
+    }
   ]
 }
