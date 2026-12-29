@@ -52,7 +52,7 @@ Run the validator and tests with Python 3.12+ and Node 22+:
 
 GitHub Actions runs the same structural, local-reference, schema, privacy-pattern and JavaScript syntax checks. These checks do not replace an interactive browser acceptance test or a rights review.
 
-For an optional headless interaction smoke (Playwright + Chromium; no dependency is added to the site's runtime):
+For a repeatable headless interaction smoke (Playwright + Chromium), covering all five views and seven viewport widths from 320px to 1440px; no dependency is added to the site's runtime:
 
     npm install --prefix /tmp/oceliu-playwright playwright
     /tmp/oceliu-playwright/node_modules/.bin/playwright install chromium
