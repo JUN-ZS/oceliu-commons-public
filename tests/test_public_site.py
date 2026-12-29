@@ -12,6 +12,16 @@ class PublicSiteTests(unittest.TestCase):
     def test_static_site_validation(self):
         self.assertEqual(check(), [])
 
+    def test_runtime_modules_use_root_absolute_urls_for_legacy_rewrites(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/assets/css/oceliu-commons.css"', index)
+        self.assertIn('src="/assets/js/oceliu-data.js"', index)
+        self.assertIn('src="/assets/js/oceliu-commons.js"', index)
+        self.assertLess(
+            index.index('src="/assets/js/oceliu-data.js"'),
+            index.index('src="/assets/js/oceliu-commons.js"'),
+        )
+
     def test_five_existing_views_are_indexed(self):
         data = json.loads((ROOT / "data/MODULE_INDEX.json").read_text(encoding="utf-8"))
         self.assertEqual(

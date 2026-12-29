@@ -79,10 +79,20 @@ def check() -> list[str]:
         if pattern.search(assets):
             errors.append(f"pattern scan hit: {label}")
 
-    if '<script src="assets/js/oceliu-data.js"></script>' not in index:
-        errors.append("structured data script is not loaded before application behavior")
-    if '<script src="assets/js/oceliu-commons.js"></script>' not in index:
-        errors.append("application behavior script is not referenced")
+    required_runtime_refs = [
+        ("href", "/assets/css/oceliu-commons.css"),
+        ("src", "/assets/js/oceliu-data.js"),
+        ("src", "/assets/js/oceliu-commons.js"),
+    ]
+    for ref in required_runtime_refs:
+        if ref not in parser.values:
+            errors.append(f"required root-absolute runtime asset is not referenced: {ref[1]}")
+    script_refs = [value for kind, value in parser.values if kind == "src" and value.endswith(".js")]
+    data_ref = "/assets/js/oceliu-data.js"
+    app_ref = "/assets/js/oceliu-commons.js"
+    if data_ref in script_refs and app_ref in script_refs:
+        if script_refs.index(data_ref) >= script_refs.index(app_ref):
+            errors.append("structured data script is not loaded before application behavior")
     if "<style" in index.lower() or "<script>" in index.lower():
         errors.append("inline style or inline script remains in index.html")
 
