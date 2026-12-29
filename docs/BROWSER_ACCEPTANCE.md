@@ -3,11 +3,11 @@
 **Date:** 2026-12-29  
 **Repository:** JUN-ZS/oceliu-commons-public  
 **Branch:** refactor/modular-commons-structure-v1  
-**Browser-tested source commit:** 6caad03ab6fbb40c776756b39bef4447e107a0c4
+**Browser-tested source commit:** 8ca630502327a156150822cefcf607b513fc0fed
 
 ## Result
 
-**29 / 29 browser smoke checks passed.** The test ran against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
+**59 / 59 browser smoke checks passed.** The test ran against the exact source commit above, served locally from 127.0.0.1 in an isolated Vercel sandbox using Playwright and Chromium 161.0.8219.4.
 
 The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to the published site's runtime.
 
@@ -21,26 +21,28 @@ The repeatable test is tests/browser_smoke.cjs. It does not add a dependency to 
 - MYCELIUM receive, replay idempotence, conflicting-byte quarantine, ignored source-claimed ACK, receiver-local ACK, and reset behave as specified by the local simulation.
 - Spore draft follows oceliu.local_spore_draft.v1, retains LOCAL_ONLY_NO_PERSONAL_INFO, and downloads as oceliu_local_spore_draft.json.
 - G-32 calculates 3 / 4 as 75.0%; the Open Inquiry slider updates its output.
-- Each view was checked at 390 × 844. All five had documentElement.scrollWidth === innerWidth === 390.
+- Responsive layout was checked at seven viewport widths (320, 360, 390, 430, 768, 1024 and 1440px) across all five views: **35 / 35 checks passed** with no document or body horizontal overflow.
 - No console errors, failed requests, or external requests initiated by the page were observed.
 
 ## Defects found and corrected
 
 1. The Works view's three-column V5 / GATE-0016 comparison table initially expanded the document to 503px on a 390px viewport. It is now contained in a constrained, horizontally scrollable region with a keyboard focus target and accessible region label.
 2. The brand home control had role=button and tabindex=0 but only a mouse click handler. Enter and Space handlers have been added and tested.
+3. At 320px, one-column CSS grid fallbacks using 1fr retained intrinsic min-content width. The narrow breakpoints now use minmax(0, 1fr).
+4. Long FAIL identifiers inside evidence badges could force a flex item wider than its card. Badges now allow shrinking and emergency wrapping with min-width: 0, max-width: 100% and overflow-wrap: anywhere.
 
-Both defects were found by browser tests, not inferred from static source inspection.
+These defects were found by browser tests, not inferred only from static source inspection. The final 59-check rerun passed after all four fixes.
 
 ## Additional validation
 
 - node --check — data, behavior, and browser smoke files passed.
 - python3 tools/validate_public_site.py — PASS.
 - python3 -m unittest discover -s tests -v — 4 / 4 passed.
-- GitHub Actions run #10 (52553984580) — success on browser-tested source commit 6caad03ab6fbb40c776756b39bef4447e107a0c4. This is the repository's static / syntax / Python test workflow; it does not run Playwright. The browser smoke was run separately in the isolated sandbox.
+- GitHub Actions run #18 (52555200374) — success on browser-tested source commit 8ca630502327a156150822cefcf607b513fc0fed. This is the repository's static / syntax / Python test workflow; it does not run Playwright. The browser smoke was run separately in the isolated sandbox.
 
 ## Boundaries not implied by this receipt
 
-This is an automated browser smoke, not a full accessibility certification, cross-browser/device matrix, rights clearance, or security audit. It does not establish live server intake, account identity, remote Spore submission, cryptographic signing, or live Peer Mesh transport. XDL V5 remains CLOSED_WITH_GAPS / 0x00_UNSEALED; GATE-0016 remains a separate LOCKED_OFF reference track.
+This is an automated Chromium browser smoke across viewport widths, not a full accessibility certification, multi-browser/device matrix, rights clearance, or security audit. It does not establish live server intake, account identity, remote Spore submission, cryptographic signing, or live Peer Mesh transport. XDL V5 remains CLOSED_WITH_GAPS / 0x00_UNSEALED; GATE-0016 remains a separate LOCKED_OFF reference track.
 
 The test does not approve publication of private source media or any other asset whose rights have not been cleared. No deployment or merge to main is implied by this receipt.
 
