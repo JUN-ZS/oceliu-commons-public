@@ -45,6 +45,21 @@ const { chromium } = require("playwright");
       check("navigation: " + view, active);
     }
 
+    await page.locator('[data-view="works"]').click();
+    await page.locator("#brandHomeBtn").focus();
+    await page.keyboard.press("Enter");
+    check(
+      "brand home activates with Enter",
+      await page.locator("#view-home").evaluate(node => node.classList.contains("active"))
+    );
+    await page.locator('[data-view="works"]').click();
+    await page.locator("#brandHomeBtn").focus();
+    await page.keyboard.press("Space");
+    check(
+      "brand home activates with Space",
+      await page.locator("#view-home").evaluate(node => node.classList.contains("active"))
+    );
+
     await page.locator('[data-view="snack"]').click();
     const branches = [];
     for (const branch of ["A", "B", "C"]) {
@@ -71,6 +86,11 @@ const { chromium } = require("playwright");
     check(
       "XDL boundary labels remain visible",
       worksText.includes("CLOSED_WITH_GAPS") && worksText.includes("LOCKED_OFF")
+    );
+    await page.locator(".table-wrap").focus();
+    check(
+      "XDL comparison table is keyboard-focusable",
+      await page.locator(".table-wrap").evaluate(node => document.activeElement === node)
     );
 
     await page.locator('[data-view="mycelium"]').click();
