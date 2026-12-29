@@ -52,13 +52,25 @@ Run the validator and tests with Python 3.12+ and Node 22+:
 
 GitHub Actions runs the same structural, local-reference, schema, privacy-pattern and JavaScript syntax checks. These checks do not replace an interactive browser acceptance test or a rights review.
 
-For a repeatable headless interaction smoke (Playwright + Chromium), covering all five views and seven viewport widths from 320px to 1440px; no dependency is added to the site's runtime:
+For a repeatable headless interaction smoke (Playwright + Chromium), covering the five views, 3D node/canvas input, the 20-segment XDL reading map, and seven viewport widths from 320px to 1440px. The latest run passed 67 / 67 checks; no dependency is added to the site's runtime.
+
+Linux / macOS:
 
     npm install --prefix /tmp/oceliu-playwright playwright
     /tmp/oceliu-playwright/node_modules/.bin/playwright install chromium
     python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/oceliu-http.log 2>&1 &
     NODE_PATH=/tmp/oceliu-playwright/node_modules BASE_URL=http://127.0.0.1:8000 node tests/browser_smoke.cjs
 
-See docs/BROWSER_ACCEPTANCE.md for the latest exact-commit test receipt and its limits.
+Windows PowerShell:
+
+    npm install --prefix "$env:TEMP\oceliu-playwright" playwright
+    npx --prefix "$env:TEMP\oceliu-playwright" playwright install chromium
+    $env:NODE_PATH = "$env:TEMP\oceliu-playwright\node_modules"
+    $env:BASE_URL = "http://127.0.0.1:8000"
+    python -m http.server 8000
+    # In a second PowerShell window:
+    node tests/browser_smoke.cjs
+
+See docs/BROWSER_ACCEPTANCE.md for the exact tested commit, full coverage, and limits.
 
 Detailed XDL V5 records are split into TECHNICAL_FORMULAS.md (six formula cards) and POISON_GROUPS.md (all 11 track-labelled groups).
