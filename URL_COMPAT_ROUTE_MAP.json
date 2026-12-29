@@ -72,7 +72,8 @@
     "observed_production_routes[] adds exact deep paths discovered in the currently deployed multi-page site; route closure must cover both arrays.",
     "All listed SPA compatibility routes must resolve to the shell with HTTP 200 and the correct initial view; release-manifest.json and the Network Base page are direct static files with HTTP 200.",
     "A 200 shell response is not sufficient: the browser must activate the mapped view, and the release manifest / static Network Base path must contain the expected file bytes.",
-    "The release-manifest.json file is generated only by the private exporter from the exact pinned source and output manifest; it is not fabricated by the public UI repository."
+    "The release-manifest.json file is generated only by the private exporter from the exact pinned source and output manifest; it is not fabricated by the public UI repository.",
+    "The former Network Base #reconciliation fragment is normalized to #mycelium. The MYCELIUM entry heading exposes id=mycelium; the SPA hash resolver activates the mycelium view."
   ],
   "observed_production_routes": [
     {
@@ -99,6 +100,18 @@
       "expected_http_status": 200,
       "observed_on_current_production": true,
       "note": "Keep the distinct Network Base protocol page as a static document; do not silently map it to the local Spore tool."
+    }
+  ],
+  "fragment_compatibility": [
+    {
+      "source_page": "/NETWORK_BASE_V1/PUBLIC_NETWORK_PAGE.html",
+      "former_fragment": "reconciliation",
+      "target_view": "mycelium",
+      "target_fragment": "mycelium",
+      "target_url": "/#mycelium",
+      "migration": "SOURCE_LINK_UPDATED_TO_CANONICAL_MYCELIUM_FRAGMENT",
+      "expected_http_status": 200,
+      "meaning": "Receiver-owned reconciliation demonstration now lives in the MYCELIUM inquiry view; Network Base remains a separate static protocol page."
     }
   ]
 }
