@@ -235,6 +235,16 @@ def main() -> int:
 
     app_js = (ROOT / "assets/js/oceliu-commons.js").read_text(encoding="utf-8")
     route_count = verify_route_contract(route_map, app_js)
+    fragment_aliases = route_map.get("fragment_compatibility", [])
+    for alias in fragment_aliases:
+        if alias.get("target_view") not in {"home", "snack", "works", "inquiry", "mycelium"}:
+            raise ValueError("unsupported legacy fragment target view")
+        if alias.get("target_fragment") not in parser.ids:
+            raise ValueError("legacy fragment target anchor is missing from public SPA")
+        if alias.get("target_url") != "/#" + alias["target_fragment"]:
+            raise ValueError("legacy fragment target URL mismatch")
+        if f'"{alias["target_fragment"]}"' not in app_js:
+            raise ValueError("SPA hash resolver does not recognize legacy fragment target")
 
     scan_paths = [
         INDEX_FILE,
@@ -280,6 +290,7 @@ def main() -> int:
         "patch_input_sha256": contract["patch_input_artifact"]["sha256"],
         "views_checked": len(contract["required_views"]),
         "compat_routes_checked": route_count,
+        "fragment_aliases_checked": len(fragment_aliases),
         "modular_assets_loaded_in_order": expected_order,
         "privacy_hits": 0,
         "raw_private_media_files": 0,
