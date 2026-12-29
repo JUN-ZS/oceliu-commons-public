@@ -29,7 +29,14 @@
       }
 
       navBtns.forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
-      document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
+      const brandHomeBtn = document.getElementById("brandHomeBtn");
+      brandHomeBtn.addEventListener("click", () => switchView("home"));
+      brandHomeBtn.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          switchView("home");
+        }
+      });
       document.querySelectorAll("[data-jump]").forEach(el => {
         el.addEventListener("click", () => switchView(el.dataset.jump));
       });
