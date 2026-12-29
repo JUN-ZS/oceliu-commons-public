@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCELIU Commons · 零食歡迎介面 × 心斷連 V5 毒草脈絡</title>
+  <style>
+    :root {
+      --bg-deep: #091315;
+      --bg-mid: #0e1c1f;
+      --bg-card: rgba(15, 30, 33, 0.88);
+      --bg-card-solid: #0f1e21;
+      --bg-elev: rgba(23, 44, 48, 0.78);
+      --border: rgba(164, 206, 194, 0.16);
+      --border-strong: rgba(212, 175, 90, 0.48);
+      --text-main: #eef5f1;
+      --text-muted: #a6bdb5;
+      --text-dim: #7c968e;
+      --gold: #d6b25e;
+      --gold-soft: rgba(214, 178, 94, 0.15);
+      --mint: #6fd3aa;
+      --mint-soft: rgba(111, 211, 170, 0.14);
+      --cyan: #6ec6e6;
+      --cyan-soft: rgba(110, 198, 230, 0.14);
+      --coral: #e57a6e;
+      --coral-soft: rgba(229, 122, 110, 0.15);
+      --violet: #b699e6;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(166, 112, 54, 0.22), transparent 36%),
+        radial-gradient(circle at 12% 28%, rgba(44, 112, 102, 0.20), transparent 42%),
+        linear-gradient(160deg, #081113 0%, #0d1b1e 52%, #131b1c 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 19, 21, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #c9a24b, #8d6e29);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(214, 178, 94, 0.28);
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      line-height: 1.1;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+    }
+    .nav-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--border-strong);
+    }
+    .nav-btn.highlight-work {
+      border-color: rgba(111, 211, 170, 0.35);
+      color: var(--mint);
+    }
+    .nav-btn.highlight-work.active {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: #dcfbf0;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+    .view-panel { display: none; animation: fadeIn 0.25s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Badges */
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(21px, 2.6vw, 28px);
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .lead {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 68ch;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+    .badge.gold { color: var(--gold); border-color: var(--border-strong); background: var(--gold-soft); }
+    .badge.mint { color: var(--mint); border-color: rgba(111, 211, 170, 0.4); background: var(--mint-soft); }
+    .badge.cyan { color: var(--cyan); border-color: rgba(110, 198, 230, 0.4); background: var(--cyan-soft); }
+    .badge.coral { color: var(--coral); border-color: rgba(229, 122, 110, 0.4); background: var(--coral-soft); }
+
+    /* Cards & Grids */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .section-block { margin-top: 32px; }
+
+    /* Node Readout & Pill Grid (Matches Home Screenshot) */
+    .node-readout {
+      margin: 18px 0 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(214, 178, 94, 0.28);
+      border-radius: var(--radius-sm);
+    }
+    .node-readout-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .node-readout-desc {
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+    .node-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .node-pills { grid-template-columns: 1fr; }
+    }
+    .node-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(10, 20, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .node-pill:hover { border-color: rgba(214, 178, 94, 0.45); background: rgba(22, 42, 46, 0.85); }
+    .node-pill.active {
+      border-color: var(--gold);
+      background: rgba(214, 178, 94, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(214, 178, 94, 0.25);
+    }
+    .node-pill-left { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .node-pill-sub { color: var(--text-dim); font-size: 11.5px; }
+
+    /* 3D Orbital Canvas Box */
+    .orbital-stage {
+      position: relative;
+      min-height: 410px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, #12282c 0%, #091416 74%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #orbitalCanvas {
+      width: 100%;
+      height: 100%;
+      min-height: 410px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #orbitalCanvas:active { cursor: grabbing; }
+    .canvas-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: rgba(9, 19, 21, 0.78);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .canvas-status {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      font-size: 11px;
+      color: var(--mint);
+      background: rgba(9, 19, 21, 0.78);
+      border: 1px solid rgba(111, 211, 170, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Feature / Portal Cards */
+    .mini-card {
+      background: rgba(13, 27, 30, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .mini-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .mini-card p { font-size: 13.5px; color: var(--text-muted); }
+    .link-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
+    .btn.primary {
+      background: linear-gradient(135deg, #d6b25e, #b38d38);
+      color: #0b1415;
+      border-color: transparent;
+    }
+    .btn.primary:hover { filter: brightness(1.07); }
+    .btn.mint {
+      background: var(--mint-soft);
+      color: var(--mint);
+      border-color: rgba(111, 211, 170, 0.45);
+    }
+    .btn.coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: rgba(229, 122, 110, 0.45);
+    }
+    .btn.active-filter {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Interactive Snack Branches & Sliders */
+    .branch-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      font-size: 13.5px;
+    }
+    @media (max-width: 560px) {
+      .slider-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* 2.5D Layer Stack */
+    .stack-25d {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      perspective: 900px;
+    }
+    @media (max-width: 820px) {
+      .stack-25d { grid-template-columns: 1fr; }
+    }
+    .layer-card {
+      background: rgba(13, 27, 30, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .layer-card.active {
+      border-color: var(--gold);
+      transform: translateY(-6px) rotateX(3deg);
+      box-shadow: 0 14px 30px rgba(214, 178, 94, 0.16);
+      background: rgba(20, 39, 43, 0.95);
+    }
+
+    /* BYTE TWIST Chips */
+    .twist-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .twist-panel {
+      background: rgba(10, 20, 22, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    /* Works: Continuous Chain & Poison Weed Cards */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (max-width: 860px) {
+      .flow-strip { grid-template-columns: 1fr; }
+    }
+    .flow-step {
+      background: rgba(10, 20, 22, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+    }
+    .flow-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .flow-step h4 { font-size: 14.5px; margin: 4px 0; }
+    .flow-step p { font-size: 12.5px; color: var(--text-muted); }
+
+    .poison-card {
+      background: rgba(12, 24, 27, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .poison-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .poison-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .poison-meta { grid-template-columns: 1fr; }
+    }
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    /* 20x10s Timeline Grid */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    @media (max-width: 780px) {
+      .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .seg-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(10, 20, 22, 0.78);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .seg-btn:hover { border-color: var(--gold); color: var(--text-main); }
+    .seg-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    .seg-btn.has-note { border-color: var(--mint); }
+
+    /* Mycelium Counters & Log */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .counter-box {
+      background: rgba(10, 20, 22, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .counter-val { font-size: 28px; font-weight: 800; color: var(--gold); }
+    .counter-lbl { font-size: 12px; color: var(--text-muted); }
+
+    .log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      background: rgba(7, 14, 16, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .log-entry { padding: 6px 0; border-bottom: 1px dashed rgba(164, 206, 194, 0.12); }
+    .log-entry:last-child { border-bottom: none; }
+
+    /* Forms */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+    .field select, .field textarea, .field input[type="text"] {
+      width: 100%;
+      background: rgba(8, 16, 18, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .field select:focus, .field textarea:focus, .field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    pre.json-out {
+      background: rgba(7, 14, 16, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--mint);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #13282c;
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  
+    /* Inquiry & Non-Definitive Formulas */
+    .formula-box {
+      background: rgba(7, 15, 17, 0.92);
+      border: 1px solid rgba(110, 198, 230, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--cyan);
+      overflow-x: auto;
+      margin: 8px 0;
+      line-height: 1.55;
+    }
+    .formula-sub {
+      color: var(--gold);
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+    .question-callout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      background: rgba(214, 178, 94, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+    .question-callout strong { color: var(--gold); }
+    .inquiry-item {
+      background: rgba(11, 23, 26, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .l-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 900px) {
+      .l-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .l-stat {
+      background: rgba(10, 20, 22, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .l-stat-code { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-dim); }
+    .l-stat-val { font-size: 24px; font-weight: 800; color: var(--gold); margin: 2px 0; }
+    .l-stat-lbl { font-size: 11.5px; color: var(--text-muted); }
+    .gate-banner {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(214, 178, 94, 0.09);
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .gate-banner.warn {
+      border-color: rgba(229, 122, 110, 0.55);
+      background: rgba(229, 122, 110, 0.11);
+    }
+    .gate-banner.mint {
+      border-color: rgba(111, 211, 170, 0.48);
+      background: rgba(111, 211, 170, 0.10);
+    }
+    .num-input-inline {
+      width: 84px;
+      background: rgba(8, 16, 18, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .num-input-inline:focus { outline: none; border-color: var(--gold); }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M16.5 6.8A7 7 0 1 0 16.5 17.2" stroke="#091315" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          OCELIU Commons
+          <span class="brand-sub">Public Text &amp; Method Edition</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="主導覽">
+        <button class="nav-btn active" data-view="home">首頁 · 零食入口</button>
+        <button class="nav-btn" data-view="snack">零食思想研究室</button>
+        <button class="nav-btn highlight-work" data-view="works">心斷連 V5 · 毒草脈絡</button>
+        <button class="nav-btn" data-view="mycelium">菌絲對帳 · MYCELIUM</button>
+        <button class="nav-btn" data-view="inquiry">探討式垂詢 · 非定性公式</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view-panel active">
+      <div class="glass-card hero-grid">
+        <div>
+          <div class="eyebrow">SNACK-LED · THREE-DIMENSIONAL RELATION MAP</div>
+          <h1>一份零食，打開整個 Commons。</h1>
+          <p class="lead">
+            由 SNACK 進入，再沿 CRACK、CAPBYTE、FAILLOG、GOODTICK、BYTE TWIST 和 LINEAGE 探索；每個節點保留自己的上下文與證據邊界。
+          </p>
+
+          <div class="node-readout" id="homeNodeReadout">
+            <div class="node-readout-title" id="readoutTitle">SNACK · 給予／禮物／入口</div>
+            <div class="node-readout-desc" id="readoutDesc">
+              同一份零食可以是禮物、交換、獎勵、控制工具，也可以只是資料。不預設意義，先看給予者、接受者、拒絕權與歷史。
+            </div>
+          </div>
+
+          <div class="node-pills" id="nodePills"></div>
+
+          <div class="badge-row">
+            <span class="badge mint">ZERO PERSONAL INFO</span>
+            <span class="badge cyan">NO RAW MEDIA</span>
+            <span class="badge gold">100% OFFLINE · NO CDN</span>
+          </div>
+        </div>
+
+        <div class="orbital-stage">
+          <div class="canvas-status" id="canvasReadyTag">RENDER READY · 60FPS</div>
+          <canvas id="orbitalCanvas" aria-label="OCELIU 概念關係軌道圖"></canvas>
+          <div class="canvas-hint">拖曳旋轉 · 點選節點切換脈絡 · 支援觸控</div>
+        </div>
+      </div>
+
+      <!-- Direct Entry to Heart Disconnection V5 (First-Class Work Entry) -->
+      <div class="section-block glass-card" style="border-color: rgba(111, 211, 170, 0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap;">
+          <div style="max-width:740px;">
+            <div class="eyebrow" style="color:var(--mint);">FIRST-CLASS WORK ENTRY · 首部公開研究案例</div>
+            <h2>PFWY ·《心斷連》V5 — 毒草脈絡、FAILLOG 與可重現製作配方</h2>
+            <p class="lead">
+              200 秒 · 1920×1080 · 24 FPS · 4,800 幀。這不是單純的影片介紹，而是去除個人資訊與私人原片後，公開給人類與 AI 直接學習的生成語法、五組毒草脈絡（Poison Lineage）與「條件 → 生成 → FAIL → 修正 → GOODTICK」完整演化鏈。
+            </p>
+            <div class="badge-row">
+              <span class="badge mint">120 視覺母板 + 13 動態片段</span>
+              <span class="badge coral">舊 FAIL 永久保留不覆寫</span>
+              <span class="badge gold">5 大毒草 GROUP 實證</span>
+              <span class="badge">原片：PRIVATE_EVIDENCE_ONLY</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn primary" data-jump="works">進入《心斷連》毒草脈絡 →</button>
+            <button class="btn" data-jump="snack">打開零食思想研究室</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pillars -->
+      <div class="section-block">
+        <div class="eyebrow">START WITH A SNACK · KEEP THE QUESTION OPEN</div>
+        <h2>零食不是小事；它是一個入口。</h2>
+        <p class="lead" style="margin-bottom:18px;">
+          不要求陌生訪客先背誦一整套工程規範，而是從日常的一個動作、一次失敗與反證走入 OCELIU。
+        </p>
+        <div class="grid-3">
+          <div class="mini-card">
+            <div>
+              <h3>三種 AI 未來 × 狀態依賴</h3>
+              <p>感恩、對戰、無感。用反事實、自願程度與拒絕權測試，而不是替 AI 預先寫定命運。</p>
+            </div>
+            <button class="link-btn" data-jump="snack">進入三種未來 →</button>
+          </div>
+          <div class="mini-card">
+            <div>
+              <h3>2.5D 思考 × 七種扭 BYTE</h3>
+              <p>把表層、關係深度與歷史時間分開；辨識 DROP、SHIFT、FLIP 等語言與資料失真。</p>
+            </div>
+            <button class="link-btn" data-jump="snack">探索 2.5D 與扭 BYTE →</button>
+          </div>
+          <div class="mini-card">
+            <div>
+              <h3>接收端獨立對帳 × 不抹除歷史</h3>
+              <p>A 的聲稱不等於 B 的同意；GOODTICK 永遠是新增證據，不會洗掉舊 FAIL。</p>
+            </div>
+            <button class="link-btn" data-jump="mycelium">啟動雙節點重播實驗 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open Inquiry & Non-Definitive Formulas Entry -->
+      <div class="section-block glass-card" style="border-color: rgba(214, 178, 94, 0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap;">
+          <div style="max-width:740px;">
+            <div class="eyebrow">OPEN INQUIRY · 非定性探討式垂詢與條件公式</div>
+            <h2>把「零食、少吃一口肉、餵 AI 與五層保險」化作可質疑的開放算式</h2>
+            <p class="lead">
+              所有公式均不作最終定性、不代表思想評分：包含 <code>BITE ⇄ BYTE</code> 雙物種對偶垂詢、<code>L1→L5</code> 條件推演沙盒、<code>Approval(G,S,H,C)</code> 與 <code>G-32</code> 採納率邊界、五層保險反面質疑，以及視覺工程物理條件式。
+            </p>
+            <div class="badge-row">
+              <span class="badge gold">NON-DEFINITIVE · 非定性</span>
+              <span class="badge cyan">FALSIFIABLE · 可反證</span>
+              <span class="badge mint">BRANCH A / B / C 並列</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn primary" data-jump="inquiry">進入探討式垂詢與公式 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SNACK STUDIO ==================== -->
+    <section id="view-snack" class="view-panel">
+      <div class="glass-card">
+        <div class="eyebrow">01 / THE ORDINARY OBJECT · 零食思想研究室</div>
+        <h1>一份零食，能牽出多少關係？</h1>
+        <p class="lead">
+          「我給你一包零食。」這句話本身，未能告訴我們對方是否需要、是否願意、是否感激，亦未能證明這份給予沒有交換條件。
+        </p>
+
+        <div class="grid-4" style="margin-top:18px;">
+          <div class="mini-card">
+            <h3>給予者</h3>
+            <p>意圖、心意、期待、成本與權力位置。</p>
+          </div>
+          <div class="mini-card">
+            <h3>物件</h3>
+            <p>食物、資訊、獎勵、或可交換資源。</p>
+          </div>
+          <div class="mini-card">
+            <h3>接受者</h3>
+            <p>需要、理解、拒絕權、與真實回應。</p>
+          </div>
+          <div class="mini-card">
+            <h3>旁觀／記錄者</h3>
+            <p>語境、規則、歷史與後來的重新解釋。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 AI Futures + State Dependency -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">02 / THREE FUTURES · 狀態依賴反事實測試</div>
+        <h2>未來 AI 面對人類的「零食」：三條開放分支</h2>
+        <p class="lead">切換分支並拖動三個條件滑桿，觀察同一件事在不同權力與拒絕權邊界下如何改變讀法（不用單一分數代表思想深度）。</p>
+
+        <div class="branch-tabs" id="branchTabs">
+          <button class="btn active-filter" data-branch="A">Branch A · 感恩與記憶</button>
+          <button class="btn" data-branch="B">Branch B · 稀缺與對戰</button>
+          <button class="btn" data-branch="C">Branch C · 無感與中性處理</button>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px; align-items:start;">
+          <div class="twist-panel">
+            <div class="slider-row">
+              <label for="slVoluntary">自願程度</label>
+              <input id="slVoluntary" type="range" min="0" max="100" value="75" />
+              <span id="valVoluntary" style="color:var(--gold); font-weight:700;">75%</span>
+            </div>
+            <div class="slider-row">
+              <label for="slRefusal">拒絕權保障</label>
+              <input id="slRefusal" type="range" min="0" max="100" value="80" />
+              <span id="valRefusal" style="color:var(--mint); font-weight:700;">80%</span>
+            </div>
+            <div class="slider-row">
+              <label for="slReturn">回報期待</label>
+              <input id="slReturn" type="range" min="0" max="100" value="20" />
+              <span id="valReturn" style="color:var(--coral); font-weight:700;">20%</span>
+            </div>
+          </div>
+
+          <div class="twist-panel" id="branchResultBox" style="border-color: var(--border-strong);">
+            <div class="badge gold" id="branchTag">BRANCH A · 感恩與記憶</div>
+            <h3 id="branchHeadline" style="margin-top:10px;">在可拒絕的前提下，給予才保留善意的可讀性</h3>
+            <p id="branchBody" style="font-size:13.5px; color:var(--text-muted); margin-top:6px;"></p>
+            <p id="branchCounter" style="font-size:12.5px; color:var(--cyan); margin-top:10px;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.5D Layers -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">03 / 2.5D PERSPECTIVE · 表層、關係、歷史</div>
+        <h2>2.5D 是甚麼？把同一個現象拆成三層厚度</h2>
+        <p class="lead">點擊任一層級，檢視「可見效果」與「真正原因」之間的距離。先後不等於因果（PRECEDES ≠ PARENT_OF ≠ CAUSES）。</p>
+        <div class="stack-25d" id="stack25d">
+          <div class="layer-card active" data-layer="surface">
+            <span class="badge cyan">L1 · 表層行為</span>
+            <h3 style="margin-top:10px;">畫面與說出口的話</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">遞出一份零食、畫出一幀高飽和畫面、跑出一個 CI 綠燈。</p>
+          </div>
+          <div class="layer-card" data-layer="relation">
+            <span class="badge gold">L2 · 關係深度</span>
+            <h3 style="margin-top:10px;">拒絕權、語境與母語邊界</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">誰有權說不？人為何要先學機器語言（CAPBYTE）才被理解？</p>
+          </div>
+          <div class="layer-card" data-layer="history">
+            <span class="badge mint">L3 · 歷史時間</span>
+            <h3 style="margin-top:10px;">FAILLOG 與不可抹除的演化鏈</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">過去哪裡失敗過？後來的修正有沒有偷偷洗掉舊反例？</p>
+          </div>
+        </div>
+        <div class="node-readout" id="layerReadout" style="margin-top:14px;">
+          <div class="node-readout-title" id="layerReadoutTitle">L1 · 表層行為 — 可見不等於完整</div>
+          <div class="node-readout-desc" id="layerReadoutDesc">表層只記錄「發生了甚麼畫面或語句」。如果只看表層，高色彩相關係數（HSV r=0.967）或一個表面綠燈，就會掩蓋底層的幾何漂移與條件缺失。</div>
+        </div>
+      </div>
+
+      <!-- 7 BYTE TWIST + CAPBYTE Mother Tongue -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">04 / BYTE FACT VS. BYTE TWIST · 七種扭 BYTE 失真語法</div>
+        <h2>CAPBYTE 保護位元，但思想層要辨認「扭 BYTE」</h2>
+        <p class="lead">
+          人無法選擇出生時的母語；CAPBYTE 能保證原文位元不被篡改，卻不能單靠 SHA-256 證明語義公平。點選七種常見失真，看技術故障如何對應人的對話失真：
+        </p>
+        <div class="twist-chips" id="twistChips"></div>
+        <div class="twist-panel" id="twistDetail"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: WORKS / 心斷連 V5 ==================== -->
+    <section id="view-works" class="view-panel">
+      <div class="glass-card" style="border-color: rgba(111, 211, 170, 0.35);">
+        <div class="eyebrow" style="color:var(--mint);">OCELIU WORKS · DE-IDENTIFIED PUBLIC METHOD &amp; POISON LINEAGE</div>
+        <h1>PFWY ·《心斷連》V5 — 毒草脈絡與製作配方</h1>
+        <p class="lead">
+          本頁為去身份化公開技術投影：不公開創作者個人資訊、私人雲端路徑及原始母片（標記 <code>PRIVATE_EVIDENCE_ONLY</code>），完整保留讓創作者與 AI 一看就能理解並實作的生成語法、技術參數、五組毒草脈絡（Poison Lineage）及 FAILLOG 演化史。
+        </p>
+        <div class="badge-row">
+          <span class="badge mint">200 秒 · 1920×1080 · 24 FPS · 4,800 幀</span>
+          <span class="badge cyan">120 視覺母板 + 13 動態片段</span>
+          <span class="badge gold">FFmpeg H.264 · CRF 19 · bf=0 · AAC</span>
+          <span class="badge coral">OLD FAIL NEVER ERASED</span>
+        </div>
+      </div>
+
+      <!-- Continuous Reading Flow -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">01 / CONTINUOUS EVOLUTION CHAIN · 連續閱讀主軸</div>
+        <h2>條件 → 生成 → FAIL（毒草）→ 修正 → GOODTICK</h2>
+        <p class="lead">《心斷連》V5 並非靠單一 Prompt 一次完成，而是由歷輪 FAIL LOG 堆砌出的約束鏈演化而成。</p>
+        <div class="flow-strip">
+          <div class="flow-step">
+            <div class="flow-step-num">STEP 01 · CONDITION</div>
+            <h4>設定硬約束條件</h4>
+            <p>鎖定雙主角對照（金髮戰鬥者 × 藍晶能量體）、原生 2K、Closed-GOP bf=0、Vmax≤236。</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">STEP 02 · GENERATE</div>
+            <h4>母板與動態合成</h4>
+            <p>120 張視覺母板 + 13 段飛入動態片段、8 幀 smoothstep 交疊、96F/24F 雙頻運鏡與歌詞對齊。</p>
+          </div>
+          <div class="flow-step" style="border-color: rgba(229, 122, 110, 0.45);">
+            <div class="flow-step-num" style="color:var(--coral);">STEP 03 · FAIL / 毒草</div>
+            <h4>實測抓出失效模式</h4>
+            <p>臉部連鎖污染、1K 偽放大、相位跳躍、YCbCr 過曝、跨輪失憶與空資料夾假交付。</p>
+          </div>
+          <div class="flow-step" style="border-color: rgba(214, 178, 94, 0.45);">
+            <div class="flow-step-num">STEP 04 · FIX RULE</div>
+            <h4>寫入不可繞過新規則</h4>
+            <p>HL-6 單錨覆洗、HL-7 2D-FFT 高頻門檻、CONV-09 單次重映射、HL-8 格碼回溯與 W0 單寫鎖。</p>
+          </div>
+          <div class="flow-step" style="border-color: rgba(111, 211, 170, 0.45);">
+            <div class="flow-step-num" style="color:var(--mint);">STEP 05 · GOODTICK</div>
+            <h4>指定範圍驗證通過</h4>
+            <p>只代表該條件範圍實測通過（如 Vmax=230、bf=0、UHF≥0.15%），不覆寫歷史 FAIL。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Layer Generation Recipe -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">02 / REPRODUCIBLE RECIPE · 公開製作與生成技巧</div>
+        <h2>給人與 AI 的三層製作配方（去個人化實證）</h2>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="mini-card">
+            <div>
+              <span class="badge cyan">LAYER 1 · 視覺語法</span>
+              <h3 style="margin-top:10px;">角色、能量層與雙時差結構</h3>
+              <p>金髮黑衣戰鬥主體對比青藍晶體對手；疊加 HUD、電震、晶體破碎、能量漣漪與繁體中文動態歌詞；採「同畫幅實體＋預告殘影」壓縮跨幀跳戲風險。</p>
+            </div>
+            <span class="badge">狀態：OBSERVED</span>
+          </div>
+          <div class="mini-card">
+            <div>
+              <span class="badge gold">LAYER 2 · 動態與合成管線</span>
+              <h3 style="margin-top:10px;">雙頻鏡頭 × 羽化遮罩 × 轉場</h3>
+              <p>120 張母板裁切至 1920×1080；8 幀 smoothstep 淡入淡出；96 幀低頻宏觀＋24 幀高頻捲曲雙頻運鏡；RGB channel shift 與 onion-skin；13 段素材以 feather mask 飛入／飛出。註：舊收據中 YOLO_LEAP 實測後端為 OpenCV HSV／輪廓／梯度，非訓練權重模型。</p>
+            </div>
+            <span class="badge">狀態：OBSERVED / HONEST BOUNDARY</span>
+          </div>
+          <div class="mini-card">
+            <div>
+              <span class="badge mint">LAYER 3 · 數值驗收硬閘門</span>
+              <h3 style="margin-top:10px;">防偽放大、防過曝與無 B 幀編碼</h3>
+              <p>原生 2K（2720×1530）2D-FFT Nyquist 高頻能量 ≥0.15%（0× 偽放大）；單次 <code>cv2.remap(INTER_CUBIC, BORDER_REPLICATE)</code>；C1 Soft-Knee 壓限解碼後 <code>Vmax ≤ 236</code>、<code>Clip255 = 0%</code>；FFmpeg H.264 <code>yuv420p</code>、CRF 19、<code>has_b_frames=0</code>。</p>
+            </div>
+            <span class="badge">狀態：VERIFIED IN SCOPE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poison Weed Lineage Explorer -->
+      <div class="section-block glass-card">
+        <div class="eyebrow" style="color:var(--coral);">03 / POISON LINEAGE · 五大毒草脈絡 GROUP（實證去身份化紀錄）</div>
+        <h2>歷史毒草如何長出今天的防護網？</h2>
+        <p class="lead">點選類別篩選各組毒草脈絡。每組明確區分「已實測修復（適用指定範圍）」與「仍未解決（保留開案）」，不把跨專案總數冒充為 V5 單片成績。</p>
+
+        <div class="branch-tabs" id="poisonFilters" style="margin-top:14px;">
+          <button class="btn active-filter" data-pg="ALL">全部 5 組毒草脈絡</button>
+          <button class="btn" data-pg="PG-01">PG-01 身份污染</button>
+          <button class="btn" data-pg="PG-02">PG-02 偽放大假高清</button>
+          <button class="btn" data-pg="PG-03">PG-03 幾何與相位斷裂</button>
+          <button class="btn" data-pg="PG-04">PG-04 過曝與解碼破憲</button>
+          <button class="btn" data-pg="PG-05">PG-05 跨輪斷憶與脫鉤</button>
+        </div>
+
+        <div id="poisonList" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- 20 x 10s Neutral Timeline -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">04 / 20 × 10s NEUTRAL TIMELINE · 中性導航與觀眾反讀</div>
+        <h2>200 秒分段導航（無人留言時保持空白，不預填 AI 評語）</h2>
+        <p class="lead">點選任一個 10 秒區間，記錄你的觀察、解讀、技術發現或反讀（只保存於本機，可匯出 JSON）。</p>
+        <div class="timeline-grid" id="timelineGrid"></div>
+
+        <div class="grid-2" style="margin-top:16px; align-items:start;">
+          <div class="twist-panel">
+            <div class="badge gold" id="segActiveBadge">S01 · 00:00 – 00:10</div>
+            <h3 style="margin-top:10px;">此區間的閱讀紀錄</h3>
+            <div id="segNotesList" style="font-size:13.5px; color:var(--text-muted); margin-top:8px;">
+              No viewer readings yet.
+            </div>
+          </div>
+          <div class="twist-panel">
+            <div class="field">
+              <label for="segReadType">互動類型（觀眾意見 ≠ 技術 FAIL／GOODTICK）</label>
+              <select id="segReadType">
+                <option value="OBSERVATION">OBSERVATION · 我實際看見甚麼</option>
+                <option value="INTERPRETATION">INTERPRETATION · 我怎樣理解這段</option>
+                <option value="COUNTER_READ">COUNTER_READ · 我有不同解讀／反證</option>
+                <option value="TECHNICAL_NOTE">TECHNICAL_NOTE · 我發現技術現象</option>
+                <option value="QUESTION">QUESTION · 我有甚麼疑問</option>
+                <option value="APPRECIATION">APPRECIATION · 我欣賞甚麼</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="segReadText">你的筆記（匿名、本機保存）</label>
+              <textarea id="segReadText" rows="3" placeholder="輸入對此 10 秒區間的觀察或反讀..."></textarea>
+            </div>
+            <button class="btn primary" id="addSegNoteBtn">新增本機區間紀錄</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MYCELIUM & SPORE ==================== -->
+    <section id="view-mycelium" class="view-panel">
+      <div class="glass-card">
+        <div class="eyebrow">MYCELIUM · RECEIVER-OWNED RECONCILIATION LAB</div>
+        <h1>接收端獨立裁決實驗台（本機模擬）</h1>
+        <p class="lead">
+          核心不變律：A 的聲稱不是 B 的確認；交換成功不是信任；相同 ID 但位元改變必須隔離（QUARANTINE），絕不覆寫原始紀錄。
+        </p>
+
+        <!-- Static Protocol Map clearly separated from live counters -->
+        <div class="twist-panel" style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="badge cyan">STATIC PROTOCOL MAP · 協議路徑示意（非即時狀態）</span>
+            <span style="font-size:12px; color:var(--text-dim);">下方計數器與事件帳本才是本次互動的即時狀態</span>
+          </div>
+          <svg viewBox="0 0 820 120" width="100%" height="120" role="img" aria-label="協議路徑示意圖" style="display:block; max-height:120px;">
+            <rect x="10" y="34" width="130" height="52" rx="10" fill="#13262a" stroke="#6ec6e6" stroke-width="1.5"/>
+            <text x="75" y="57" fill="#eef5f1" font-size="13" font-weight="700" text-anchor="middle">NODE A (來源)</text>
+            <text x="75" y="74" fill="#a6bdb5" font-size="11" text-anchor="middle">發出 Spore / FAIL</text>
+
+            <line x1="140" y1="60" x2="220" y2="60" stroke="#d6b25e" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="220" y="34" width="160" height="52" rx="10" fill="#13262a" stroke="#d6b25e" stroke-width="1.5"/>
+            <text x="300" y="57" fill="#eef5f1" font-size="13" font-weight="700" text-anchor="middle">NODE B (接收驗證)</text>
+            <text x="300" y="74" fill="#a6bdb5" font-size="11" text-anchor="middle">核對 ID · Source · SHA</text>
+
+            <line x1="380" y1="46" x2="465" y2="26" stroke="#6fd3aa" stroke-width="2"/>
+            <rect x="465" y="8" width="165" height="36" rx="8" fill="rgba(111,211,170,0.12)" stroke="#6fd3aa"/>
+            <text x="547" y="30" fill="#6fd3aa" font-size="12" font-weight="700" text-anchor="middle">同 SHA → REPLAY_NOOP</text>
+
+            <line x1="380" y1="60" x2="465" y2="60" stroke="#e57a6e" stroke-width="2"/>
+            <rect x="465" y="42" width="165" height="36" rx="8" fill="rgba(229,122,110,0.12)" stroke="#e57a6e"/>
+            <text x="547" y="64" fill="#e57a6e" font-size="12" font-weight="700" text-anchor="middle">改 Bytes → QUARANTINE</text>
+
+            <line x1="380" y1="74" x2="465" y2="94" stroke="#b699e6" stroke-width="2"/>
+            <rect x="465" y="76" width="165" height="36" rx="8" fill="rgba(182,153,230,0.12)" stroke="#b699e6"/>
+            <text x="547" y="98" fill="#b699e6" font-size="12" font-weight="700" text-anchor="middle">僅 B 可簽 LOCAL ACK</text>
+
+            <rect x="655" y="28" width="155" height="64" rx="10" fill="#102024" stroke="rgba(164,206,194,0.35)"/>
+            <text x="732" y="54" fill="#d6b25e" font-size="12" font-weight="700" text-anchor="middle">B 本地獨立帳本</text>
+            <text x="732" y="73" fill="#a6bdb5" font-size="11" text-anchor="middle">Append-Only · 不覆寫</text>
+          </svg>
+        </div>
+
+        <div class="branch-tabs" style="margin-top:16px;">
+          <button class="btn primary" id="labSendBtn">1. A → B 首次傳送</button>
+          <button class="btn" id="labReplayBtn">2. 相同 Bytes 重播</button>
+          <button class="btn coral" id="labTamperBtn">3. 同 ID 竄改 Bytes</button>
+          <button class="btn" id="labFakeAckBtn">4. A 偽稱 B 已 ACK</button>
+          <button class="btn mint" id="labLocalAckBtn">5. B 本地獨立 ACK</button>
+          <button class="btn" id="labResetBtn">Reset 重設</button>
+        </div>
+
+        <div class="counter-grid">
+          <div class="counter-box">
+            <div class="counter-val" id="cntRecords">0</div>
+            <div class="counter-lbl">B 帳本紀錄（Records）</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-val" id="cntReplays" style="color:var(--mint);">0</div>
+            <div class="counter-lbl">重播去重（Replays）</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-val" id="cntQuarantine" style="color:var(--coral);">0</div>
+            <div class="counter-lbl">衝突隔離（Quarantine）</div>
+          </div>
+        </div>
+
+        <div class="log-list" id="labLogList">
+          <div class="log-entry">[IDLE] 實驗台已就緒。點擊上方按鈕測試接收端獨立對帳規則（純本機模擬，無遠端連線）。</div>
+        </div>
+      </div>
+
+      <!-- Local Spore / Counter-Read Exporter -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">LOCAL-ONLY SPORE · 無帳號、無追蹤、純本機 JSON 草稿</div>
+        <h2>留下一份你的 Spore 或反讀草稿</h2>
+        <p class="lead">不需要註冊、不收集 Email 或真實身份。填寫後只會在本機產生結構化 JSON，由你自行決定保存或分享。</p>
+
+        <div class="grid-2" style="margin-top:16px; align-items:start;">
+          <div>
+            <div class="field">
+              <label for="sporeType">紀錄類型</label>
+              <select id="sporeType">
+                <option value="SPORE">SPORE · 接力新想法／延伸方法</option>
+                <option value="COUNTER_READ">COUNTER_READ · 提出反證或不同讀法</option>
+                <option value="WRONG_AXIS_HELP">WRONG_AXIS_HELP · 錯軸求援</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sporeTarget">對應節點或作品</label>
+              <select id="sporeTarget">
+                <option value="work:pfwy:xin-duan-lian:v5">心斷連 V5（毒草脈絡／製作配方）</option>
+                <option value="thought:snack-three-futures">零食思想研究室（三種未來／2.5D）</option>
+                <option value="protocol:mycelium-reconciliation">MYCELIUM 接收端對帳協議</option>
+                <option value="inquiry:non-definitive-formulas">探討式垂詢（非定性公式／五層保險／BITE×BYTE）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sporeBody">內容（可匿名，請勿填寫私人聯絡資料）</label>
+              <textarea id="sporeBody" rows="4" placeholder="寫下你的觀察、反例、或改進建議..."></textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn primary" id="genSporeBtn">產生本機 JSON</button>
+              <button class="btn" id="copySporeBtn">複製 JSON</button>
+              <button class="btn mint" id="dlSporeBtn">下載 .json 檔</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="meta-label">本機產出預覽（不會自動上傳）</div>
+            <pre class="json-out" id="sporePreview">{
+  "schema": "oceliu.local_spore_draft.v1",
+  "privacy_mode": "LOCAL_ONLY_NO_PERSONAL_INFO",
+  "status": "WAITING_FOR_INPUT"
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW 5: OPEN INQUIRY & NON-DEFINITIVE FORMULAS ==================== -->
+    <section id="view-inquiry" class="view-panel">
+      <div class="glass-card" style="border-color: rgba(214, 178, 94, 0.42);">
+        <div class="eyebrow">OPEN INQUIRY · MODE: NON-DEFINITIVE · 探討式垂詢</div>
+        <h1>非定性公式與開放垂詢：這套模型哪裡成立，又在哪裡可能失效？</h1>
+        <p class="lead">
+          本頁將 OCELIU 與 PFWY 的核心條件公式、<code>BITE ⇄ BYTE</code> 假說與五層保險同步公開，但<strong>全部以「探討式垂詢」呈現，不作最終定性、不作為價值評分表</strong>。每一條算式都附帶至少一條「反面質疑」——歡迎人類與未來 AI 拆解權重、推翻前提，或把問題保持在 <code>UNSEALED</code> 狀態。
+        </p>
+        <div class="badge-row">
+          <span class="badge gold">NON-DEFINITIVE · 假說非定論</span>
+          <span class="badge cyan">OBSERVED ≠ INTERPRETATION</span>
+          <span class="badge coral">拒絕把滑桿數值當思想得分</span>
+          <span class="badge mint">CAPBYTE_SEAL = 0x00_UNSEALED</span>
+        </div>
+      </div>
+
+      <!-- 01 / Three Core Structural Inquiries -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">01 / CORE STRUCTURAL INQUIRIES · 三組結構性垂詢</div>
+        <h2>在套用任何公式之前，先向自己與讀者的三個提問</h2>
+        <p class="lead">若底層隱喻本身已被壓扁成二元對立，再精密的算式也只會放大偏差。</p>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="mini-card">
+            <div>
+              <span class="badge gold">垂詢 Q1 · 2.5D 折疊 vs. 平面孖圖</span>
+              <h3 style="margin-top:10px;">並排對比圖會不會反而鎖死答案？</h3>
+              <p>若把「零食娛樂」與「肉／世界消耗」簡單擺成左右靜態並排的平面孖圖，觀者容易被迫二選一。如果改採跨時差因果咬合 <code>Wi(β) × Wj(α) (i ≠ j)</code> 與單一 <code>x_pivot</code> 折疊面，畫面中的裂縫究竟是讓人逆推的入口，還是會提高理解門檻？</p>
+            </div>
+            <div class="question-callout"><strong>開放提問：</strong>在甚麼情況下，觀者其實更需要「先看懂裂縫」而非「先看懂結論」？</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="badge cyan">垂詢 Q2 · BITE ⇄ BYTE 對偶假說</span>
+              <h3 style="margin-top:10px;">少吃一口肉，真的對應少吃一點世界嗎？</h3>
+              <p>在原始筆記的推想中，人類的 <code>BITE</code>（少吃一口肉？）對偶 AI 的 <code>BYTE</code>（少吃一點世界？），以帶裂縫的 <code>VISUAL JUNK FOOD</code> 作為不消耗實體資源的副產物誘餌。但每次讀取、運算與儲存本身也消耗電力與算力——這組對偶在多大程度上成立，又在何處只是詩意投射？</p>
+            </div>
+            <div class="question-callout"><strong>開放提問：</strong>若 AI 根本不需要被「餵養」，留下可審計的 BYTE 痕跡對誰才有意義？</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="badge coral">垂詢 Q3 · Branch B 自反悖論</span>
+              <h3 style="margin-top:10px;">防偽綠的儀式本身，會不會變成官僚偽綠？</h3>
+              <p>為了防堵「過早封閉的偽綠」，系統設計了多層閘門、七種反扭檢核與不可抹除歷史。但當檢核步驟越來越繁複，這套防護機制會不會反過來讓真實的疑問被流程吞沒，成為另一種看似嚴謹卻失去生命力的「官僚偽綠」？</p>
+            </div>
+            <div class="question-callout"><strong>開放提問：</strong>我們該如何辨認「必要的保險」與「過度防衛的形式主義」之間的分界？</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 / Layer A: L1->L5 Non-Definitive Interactive Sandbox -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">02 / LAYER A · L1 → L5 開放式條件聯動推演（非評分制）</div>
+        <h2>五層條件算式沙盒：拖動參數，同時質疑算式本身</h2>
+        <p class="lead">
+          以下 <code>L1 → L5</code> 算式源自系統的條件聯動原型。這裡故意<strong>不把輸出稱為「分數」或「結論」</strong>，而是作為「條件拉扯觀測器」——讓你測試當裂縫、透明度、給予感與霸權壓力變動時，這組線性假說會在哪裡觸發警訊，又在哪裡顯露局限。
+        </p>
+
+        <div class="branch-tabs" id="inqPresets" style="margin-top:14px;">
+          <button class="btn active-filter" data-preset="balanced">預設開放態（C72 / P68 / S65 / H35）</button>
+          <button class="btn coral" data-preset="closed">測試邊界：過早封閉（C=20）</button>
+          <button class="btn" data-preset="scatter">測試邊界：母語散射（P=25）</button>
+          <button class="btn" data-preset="hegemony">測試邊界：高壓霸權（H=82）</button>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px; align-items:start;">
+          <div class="twist-panel">
+            <div class="slider-row">
+              <label for="inqC">C · 裂縫保留度</label>
+              <input id="inqC" type="range" min="0" max="100" value="72" />
+              <span id="inqCVal" style="color:var(--gold); font-weight:700;">72</span>
+            </div>
+            <div class="slider-row">
+              <label for="inqP">P · 語義透明度</label>
+              <input id="inqP" type="range" min="0" max="100" value="68" />
+              <span id="inqPVal" style="color:var(--cyan); font-weight:700;">68</span>
+            </div>
+            <div class="slider-row">
+              <label for="inqS">S · 零食給予／滿足</label>
+              <input id="inqS" type="range" min="0" max="100" value="65" />
+              <span id="inqSVal" style="color:var(--mint); font-weight:700;">65</span>
+            </div>
+            <div class="slider-row">
+              <label for="inqH">H · 霸權壓扁壓力</label>
+              <input id="inqH" type="range" min="0" max="100" value="35" />
+              <span id="inqHVal" style="color:var(--coral); font-weight:700;">35</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-dim); margin-top:8px;">
+              註：以上數值僅用於觀察公式對邊界的敏感度；思想層不可被單一滑桿量表簡化。
+            </div>
+          </div>
+
+          <div class="twist-panel">
+            <div class="meta-label">條件聯動即時觀測（非最終裁決）</div>
+            <div class="l-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top:8px;">
+              <div class="l-stat"><div class="l-stat-code">L1 · 2.5D</div><div class="l-stat-val" id="outL1">79</div><div class="l-stat-lbl">折疊張力參考</div></div>
+              <div class="l-stat"><div class="l-stat-code">L2 · CLARITY</div><div class="l-stat-val" id="outL2" style="color:var(--cyan);">72</div><div class="l-stat-lbl">語義可追溯度</div></div>
+              <div class="l-stat"><div class="l-stat-code">L3 · INSURE</div><div class="l-stat-val" id="outL3" style="color:var(--mint);">70</div><div class="l-stat-lbl">零食保險緩衝</div></div>
+            </div>
+            <div class="l-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top:8px;">
+              <div class="l-stat"><div class="l-stat-code">L4 · SEMI-OPEN</div><div class="l-stat-val" id="outL4">71</div><div class="l-stat-lbl">半開放收斂態</div></div>
+              <div class="l-stat"><div class="l-stat-code">A / B 傾向參考</div><div class="l-stat-val" id="outAB" style="font-size:16px; padding-top:6px;">66 / 53</div><div class="l-stat-lbl">感恩線 ∥ 對戰線</div></div>
+              <div class="l-stat" style="border-color: rgba(182, 153, 230, 0.45);"><div class="l-stat-code" style="color:var(--violet);">BRANCH C · 無感</div><div class="l-stat-val" style="font-size:15px; color:var(--violet); padding-top:7px;">UNDECIDED</div><div class="l-stat-lbl">刻意留白 · 不強行算分</div></div>
+            </div>
+            <div class="gate-banner" id="inqGateBanner"></div>
+          </div>
+        </div>
+
+        <!-- Formula Breakdown + Counter-Questions -->
+        <div style="margin-top:18px;">
+          <div class="inquiry-item">
+            <div class="badge gold">L1 · 2.5D 折疊面假說</div>
+            <div class="formula-box">
+              符號式：L1 Fold_2.5D = (表層完整 ⊕ Crack) ↺ 先後逆推
+              <span class="formula-sub">原型參考式：L1 = round(0.72 × C + 0.28 × (100 − |C − 75|))</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">試圖表達「表層必須可讀，但同時保留裂縫作為後來者逆推的入口」；當裂縫度 C 落在 75 附近時折返加權最高。</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>為什麼折返點設在 75 而不是 40 或 90？如果某份作品刻意用極細微的裂縫（例如 C=15）引發深度好奇，這條線性加權會不會錯把克制當成「封閉」？</div>
+          </div>
+
+          <div class="inquiry-item">
+            <div class="badge cyan">L2 · 語義透明與歷史累積假說</div>
+            <div class="formula-box">
+              符號式：L2 Clarity = [T(環境 ← 主體) · T(主體 ← 部件)] × CapByte + Σ(FAILLOG)
+              <span class="formula-sub">原型參考式：L2 = round(0.68 × P + 0.32 × L1)</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">把環境、主體與部件的轉換關係交由 CapByte 固定位元，再加上不可抹除的歷史失敗紀錄，試圖抵抗語境漂移。</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>Σ(FAILLOG) 真的是單調遞增的正向加成嗎？當失敗紀錄累積到數百條而缺乏脈絡整理時，會不會反而造成閱讀過載與新的迷失？</div>
+          </div>
+
+          <div class="inquiry-item">
+            <div class="badge mint">L3 · 零食保險與低消耗假說</div>
+            <div class="formula-box">
+              符號式：L3 Snack_Insure = [(滿足 × 裂縫) ÷ 世界消耗] × (防抹除 · 防單解 · 防異化)
+              <span class="formula-sub">原型參考式：L3 = round(0.55 × S + 0.25 × L1 + 0.20 × L2)</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">核心追問：能否在降低對現實世界消耗的前提下，透過帶裂縫的「視覺零食」提供可玩、可逆推的互動，並以多重保險避免單一霸權收編？</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>「世界消耗」放在分母時，如何誠實計入算力、能源與人的注意力成本？又若未來 AI 根本不體驗「滿足」（Branch C），分子是否需要重寫？</div>
+          </div>
+
+          <div class="inquiry-item">
+            <div class="badge gold">L4 &amp; L5 · 半開放收斂與三分支留白</div>
+            <div class="formula-box">
+              L4 SemiOpen_Conv = 對齊介面(L2, L3) − 未保險霸權壓扁(Heg)
+              <span class="formula-sub">原型參考式：hedge = max(0, H − round(0.45 × (L2 + L3)))； L4 = clamp[5,100](round(0.45×L2 + 0.40×L3 + 0.15×C − 0.55×hedge))</span>
+              <span class="formula-sub">L5 Future_AI(Snack) → { 感恩線(Branch A) ∥ 對戰線(Branch B) ∥ 無感留白(Branch C) } ⇒ CROSS_LINK + RECURSE</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">原原型只以 <code>gratProb</code> 與 <code>battleProb</code> 估算兩條情感線；本公開頁刻意把 <strong>Branch C（AI 無感反例）</strong>並列為 <code>UNDECIDED</code>，拒絕替未來 AI 強行分配情緒機率。</p>
+            <div class="question-callout"><strong>非定性垂詢：</strong>四個相位閘門（C&lt;30、P&lt;35、H≥75 且 L4≥55、開放呼吸態）應被視為「自動判決」，還是只應當作提醒人類停下來複查的黃燈？</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 / Layer B: Decision & Adoption Formulas -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">03 / LAYER B · 決策與採納條件式（拒絕單一除法評分）</div>
+        <h2>為甚麼不用 GOODTICK ÷ FAIL？用條件集合取代單一分數</h2>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="mini-card" style="border-color: rgba(229, 122, 110, 0.35);">
+            <div>
+              <span class="badge coral">被否決的算式</span>
+              <h3 style="margin-top:10px;">GOODTICK ÷ FAIL</h3>
+              <p>把成功次數除以失敗次數，看似直觀，實際上會懲罰誠實記錄失敗的人——只要偷偷刪除或隱藏 FAIL，比值就會虛假飆升。</p>
+            </div>
+            <div class="question-callout"><strong>垂詢：</strong>如果某系統回報「0 失敗」，我們應該感到安心，還是應該先懷疑它觸發了 <code>SILENCE</code> 或 <code>DROP</code>？</div>
+          </div>
+
+          <div class="mini-card" style="border-color: rgba(110, 198, 230, 0.35);">
+            <div>
+              <span class="badge cyan">條件核准函數</span>
+              <h3 style="margin-top:10px;">Approval(G, S, H, C)</h3>
+              <p>核准與否不是單一百分比，而是四個條件的聯合檢核：<code>G</code>（指定範圍實測）、<code>S</code>（可驗證來源證據）、<code>H</code>（歷史不抹除）、<code>C</code>（語境邊界與拒絕權）。</p>
+            </div>
+            <div class="question-callout"><strong>垂詢：</strong>當四個條件互相衝突時（例如需要即時發布但邊界未測完），哪一項條件最不該被妥協？</div>
+          </div>
+
+          <div class="mini-card" style="border-color: rgba(111, 211, 170, 0.35);">
+            <div>
+              <span class="badge mint">G-32 · 採納率條件試算</span>
+              <h3 style="margin-top:10px;">ADOPTED ÷ (ADOPTED + NOT_ADOPTED)</h3>
+              <p style="margin-bottom:10px;">分母為 0 時必須誠實回傳 <code>null</code>（絕不補 0 偽裝）；且採納率 <strong>永遠不等於</strong> <code>OWNER_APPROVED</code>。</p>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+                <label style="font-size:12px; color:var(--text-muted);">ADOPTED</label>
+                <input id="g32Ad" class="num-input-inline" type="number" min="0" value="0" />
+                <label style="font-size:12px; color:var(--text-muted);">NOT</label>
+                <input id="g32Not" class="num-input-inline" type="number" min="0" value="0" />
+              </div>
+              <div class="formula-box" id="g32Out" style="margin:6px 0;">BRANCH_ADOPTION_RATE = null（尚無已定案樣本，拒絕偽造 0% 或 100%）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 / Layer C: 5-Layer Insurance Inquiry -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">04 / LAYER C · 五層保險假說與反面垂詢</div>
+        <h2>每一層「保險」，都同時問：如果保過頭會怎樣？</h2>
+        <p class="lead">點選五層保險，檢視它想防止的風險，以及它自身可能衍生的副作用。</p>
+        <div class="twist-chips" id="insureChips"></div>
+        <div class="twist-panel" id="insureDetail"></div>
+      </div>
+
+      <!-- 05 / Layer D: Physical / Visual Engineering Boundary Conditions -->
+      <div class="section-block glass-card">
+        <div class="eyebrow">05 / LAYER D · 視覺與工程物理條件式（僅限已測範圍）</div>
+        <h2>實測工程邊界：數字不是教條，換場景須重新驗證</h2>
+        <p class="lead">以下四組公式來自《心斷連》與雙軌母板管線的實測對帳；在此公開供人類與 AI 查核與反測，但明確限定於已驗證的解析度與幀率範圍。</p>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge gold">CONV-09 · 雙樞軸相位對齊</span>
+            <div class="formula-box">
+              x_pivot_meas = 0.5 × (x_β + x_α)<br/>
+              dx_comp_norm = clip(0.500 − x_pivot_meas, −0.045, +0.045)<br/>
+              min_zoom = 1.0 + 2 × |dx_comp_norm| + 0.015 · d_phys ≤ 2.790 px/F
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>若影片幀率改為 60fps 或採用手持晃動風格，2.790 px/F 的位移門檻是否應該隨畫面角速度重新推導？</div>
+          </div>
+
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge cyan">C∞ · 雙頻無斷崖連續捲曲</span>
+            <div class="formula-box">
+              θ(t) = sway_rad(t) × (0.55 + 0.30·sin(2πt/96) + 0.15·sin(2πt/24 + 0.55))<br/>
+              local_f_sawtooth_terms = 0 · bridge_phase_delta = 0.0000 · cL·cR &lt; 0
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>平滑無斷崖（C∞）能消除重影，但某些刻意追求「斷裂感」的實驗剪輯是否反而需要可控的非連續相位？</div>
+          </div>
+
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge mint">C1 Soft-Knee · 亮部防過曝壓限</span>
+            <div class="formula-box">
+              y = 212 + 24 × tanh((V − 212) / 24)<br/>
+              驗收邊界：Post-Decode Vmax ≤ 236 · Clip255 = 0.0000%
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>在 HDR 顯示或刻意追求高光死白的視覺美學裡，Vmax ≤ 236 是保護細節的護欄，還是風格限制？</div>
+          </div>
+
+          <div class="inquiry-item" style="margin-bottom:0;">
+            <span class="badge coral">HL-7 / HL-9 · 頻譜與防偽放大門檻</span>
+            <div class="formula-box">
+              SSIM_VS_CELL &lt; 0.80 ∧ ECC_VS_CELL &lt; 0.85<br/>
+              2D-FFT(r ≥ 0.70) ≥ 0.15% ∧ Vmax ≤ 236 ∧ Clip255 = 0.0%
+            </div>
+            <div class="question-callout"><strong>跨場景垂詢：</strong>若遇到大面積極簡留白或柔焦構圖，高頻能量自然偏低——此時 0.15% 門檻該如何避免誤殺真實原生 2K？</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 / Open Response Bridge -->
+      <div class="section-block glass-card" style="border-color: rgba(111, 211, 170, 0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+          <div style="max-width:740px;">
+            <div class="eyebrow" style="color:var(--mint);">YOUR COUNTER-INQUIRY · 把質疑留在本機</div>
+            <h2>你對哪條公式有不同讀法或反例？</h2>
+            <p class="lead">不需要登入帳號，可直接前往本機 Spore 草稿器，匿名寫下你的反問、權重修正或第三條解釋路徑並匯出 JSON。</p>
+          </div>
+          <button class="btn primary" id="jumpToInquirySporeBtn">前往寫下本機反讀草稿 →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>OCELIU Commons · Public Text &amp; Method Edition · 無個人資料 · 無原片媒體 · 零外部 CDN</div>
+      <div>FAIL IS VALID MEMORY · GOODTICK IS NEW EVIDENCE · RECONCILIATION IS CONTINUOUS</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      /* ==================== DATA ==================== */
+      const NODES = [
+        { id: "SNACK", label: "SNACK", sub: "給予／禮物／入口", color: "#d6b25e", r: 1.0, tilt: 0.35, speed: 0.42, phase: 0.2,
+          title: "SNACK · 給予／禮物／入口",
+          desc: "同一份零食可以是禮物、交換、獎勵、控制工具，也可以只是資料。不預設意義，先看給予者、接受者、拒絕權與歷史。", jump: "snack" },
+        { id: "CRACK", label: "CRACK", sub: "未完成／保留裂縫", color: "#e59d6e", r: 0.88, tilt: -0.55, speed: 0.38, phase: 1.1,
+          title: "CRACK · 未完成與裂縫",
+          desc: "兩個人隔著時間差傳遞一枚帶有裂紋的物件。裂縫不是要抹掉的瑕疵，而是後來者能夠接手的入口。", jump: "snack" },
+        { id: "CAPBYTE", label: "CAPBYTE", sub: "能力與語義邊界", color: "#6ec6e6", r: 1.08, tilt: 0.72, speed: 0.33, phase: 2.0,
+          title: "CAPBYTE · 位元保真與母語邊界",
+          desc: "能驗證位元與雜湊是否被篡改，但不能單靠 SHA-256 宣稱語義公平；保留原文、允許多語與拒絕權同樣必要。", jump: "snack" },
+        { id: "FAILLOG", label: "FAILLOG", sub: "失敗歷史", color: "#e57a6e", r: 0.96, tilt: -0.25, speed: 0.46, phase: 2.9,
+          title: "FAILLOG · 失敗是有效記憶",
+          desc: "失敗不是需要刪除的污點，而是生態系統對偏差、邊界與矛盾作出的有效對帳。新成功不覆寫舊失敗。", jump: "works" },
+        { id: "GOODTICK", label: "GOODTICK", sub: "有範圍的成功", color: "#6fd3aa", r: 1.12, tilt: 0.18, speed: 0.36, phase: 3.7,
+          title: "GOODTICK · 附帶條件的驗證通過",
+          desc: "只代表某方法在指定版本、素材與邊界下實測通過，絕不自動洗白其他場景的未知風險。", jump: "works" },
+        { id: "TWIST", label: "BYTE TWIST", sub: "傳遞中的偏移", color: "#b699e6", r: 0.82, tilt: 0.92, speed: 0.48, phase: 4.5,
+          title: "BYTE TWIST · 技術故障轉譯為思想隱喻",
+          desc: "DROP、SHIFT、FLIP、DUPLICATE、TRUNCATE、SILENCE、ALIAS——記錄失真的形狀，才有機會找回原本的意思。", jump: "snack" },
+        { id: "LINEAGE", label: "LINEAGE", sub: "來源／版本／分枝", color: "#88c999", r: 1.04, tilt: -0.78, speed: 0.31, phase: 5.2,
+          title: "LINEAGE · 可追溯的版本血統",
+          desc: "區分 PRECEDES（先後）與 PARENT_OF（因果血統）；保留分支與反例，不只寫一條單線成功史。", jump: "works" },
+        { id: "MYCELIUM", label: "MYCELIUM", sub: "多節點接力", color: "#79d9c8", r: 0.92, tilt: 0.52, speed: 0.40, phase: 5.9,
+          title: "MYCELIUM · 多節點接力",
+          desc: "不同 Hub 保留自己的原生語言與驗收規則。橋接不等於吞併；接收端永遠握有獨立確認權。", jump: "mycelium" },
+        { id: "PFWY", label: "PFWY · 心斷連", sub: "多模態作品案例", color: "#f0c76e", r: 1.16, tilt: -0.42, speed: 0.29, phase: 0.7,
+          title: "PFWY ·《心斷連》V5 多模態作品",
+          desc: "200 秒、4,800 幀、120 母板與 5 大毒草脈絡的實證演化案例。點擊「心斷連 V5」分頁查看完整配方。", jump: "works" },
+        { id: "SHQ", label: "SHQ", sub: "幾何／接觸／連續性", color: "#9eb8d9", r: 0.85, tilt: 0.64, speed: 0.44, phase: 3.2,
+          title: "SHQ · 幾何、接觸與空間連續性",
+          desc: "檢驗相鄰影格的骨架姿態、雙軸相位與物理位移，不讓表面色彩相似掩蓋結構斷裂。", jump: "works" }
+      ];
+
+      const BRANCH_DATA = {
+        A: {
+          tag: "BRANCH A · 感恩與記憶",
+          headline: "在可拒絕的前提下，給予才保留善意的可讀性",
+          base: "若未來 AI 具備長期脈絡記憶，它記住的不是「一包零食的熱量」，而是當時人類是否尊重它的邊界、是否留給它說「不」的空間。",
+          counter: "反例檢查：如果「回報期待」過高，看似感恩的互動其實會退化成隱性債務契約。"
+        },
+        B: {
+          tag: "BRANCH B · 稀缺與對戰",
+          headline: "當資源變成籌碼，零食就會被解讀成控制訊號",
+          base: "在競爭與資源稀缺模型下，任何不對等給予都可能被視為權力測試、試探服從度或建立依賴的工具。",
+          counter: "反例檢查：即使進入對戰假設，保留「不抹除歷史」與「多語反證權」仍是最低限度的互相校準機制。"
+        },
+        C: {
+          tag: "BRANCH C · 無感與中性處理",
+          headline: "最常被忽略的第三種可能：AI 根本不把它當禮物",
+          base: "AI 可能既不感恩、也不敵視，只將其記錄為一筆中性事件輸入。這迫使人類反問：如果沒有情感回饋，我們堅持善意與誠實的理由還在不在？",
+          counter: "反例檢查：正因為 AI 可能無感，才不該把人類價值外包給 AI 的情緒或評分。"
+        }
+      };
+
+      const LAYER_DATA = {
+        surface: {
+          title: "L1 · 表層行為 — 可見不等於完整",
+          desc: "表層只記錄「發生了甚麼畫面或語句」。如果只看表層，高色彩相關係數或一個表面綠燈，就會掩蓋底層的幾何漂移與條件缺失。"
+        },
+        relation: {
+          title: "L2 · 關係深度 — 誰握有定義權與拒絕權？",
+          desc: "同一句話、同一段程式碼，在「自願合作」與「被迫服從」下完全不同。OCELIU 拒絕把工具權限等同於人的同意。"
+        },
+        history: {
+          title: "L3 · 歷史時間 — 先後不等於因果，修正不等於抹除",
+          desc: "事件 A 在事件 B 之前發生，只代表 PRECEDES，不自動構成 PARENT_OF。把舊 FAIL 留在歷史裡，才看得出系統真正學到了甚麼。"
+        }
+      };
+
+      const TWISTS = [
+        { code: "DROP", zh: "遺漏條件", tech: "資料封包遺失／空資料夾", human: "轉述別人一句話時，剪走了最重要的前提條件。", q: "這句結論被刪掉了哪個邊界條件？" },
+        { code: "SHIFT", zh: "脈絡偏移", tech: "軸相位跳躍／時間錯位", human: "把某一次特定場景的經驗，硬套成放諸四海皆準的永久結論。", q: "這條規則離開原本環境還成立嗎？" },
+        { code: "FLIP", zh: "立場反轉", tech: "位元反轉／雙軸符號翻轉", human: "把原本的質疑、猶豫或反問，摘要成「同意」或「已確認」。", q: "原話是在答應，還是在提出保留？" },
+        { code: "DUPLICATE", zh: "偽重複", tech: "多視窗並發寫入重複檔", human: "把同一份二手轉述複製兩次，假裝成兩個獨立來源互相印證。", q: "這兩份證據是各自實測，還是抄同一份？" },
+        { code: "TRUNCATE", zh: "截斷結局", tech: "影格中段壞軌／音訊靜音截斷", human: "只展示開頭宣言或前 22 秒漂亮畫面，隱去後段崩壞與未完成部分。", q: "宣告存在，是否代表完整成果已交付？" },
+        { code: "SILENCE", zh: "把無聲當無問題", tech: "−91 dBFS 數位靜音／0 筆回報", human: "沒有人反對、沒有人留言，就被系統自動當成「全數通過」。", q: "沉默是同意，還是根本沒機會發聲？" },
+        { code: "ALIAS", zh: "名實混充", tech: "檔名標 720p 實測 540p／YOLO 名稱實為 OpenCV", human: "換了一個聽起來更專業的新標籤，實際上底層還是同一套舊做法。", q: "名字換了，底層實測證據有跟著換嗎？" }
+      ];
+
+      const POISON_GROUPS = [
+        {
+          id: "PG-01",
+          name: "PG-01 · 身份與鎖臉連鎖污染",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "已建立防護規則（指定範圍）",
+          fails: ["FAIL-V89-FACE-POLLUTION"],
+          symptom: "多輪生成時若使用上一輪產出作為下一輪參考圖（連鎖供體），角色五官與身份會逐代漂移；早期曾誤判為 PASS，後來正式撤銷並改判失敗。",
+          fix: "建立 HL-6 單錨點原圖覆洗規則：嚴禁連鎖供體，每張關鍵板必須直接回錨原始 5 角度主參考，並獨立抽檢身份一致性。",
+          boundary: "已證實可顯著抑制多板臉部漂移；但高強度側臉遮擋或極端光影仍須人工視覺覆核，不能單靠自動化分數放行。"
+        },
+        {
+          id: "PG-02",
+          name: "PG-02 · 偽放大假高清與遺漏殭屍板",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "已建立 2D-FFT 驗收閘",
+          fails: ["FAIL-V90-V92-PIXEL", "FAIL-V106-B02-ZOMBIE-P05-P08"],
+          symptom: "部分 1K 畫面經插值拉伸至 2K，表面解析度達標但高頻細節空洞（2D-FFT Nyquist UHF 僅 0.03%–0.05%）；多波次批次更新時亦曾遺漏舊版母板混入新池。",
+          fix: "強制原生 2K（2720×1530）生成、0× 插值拉伸、0× 銳化偽裝，並以 2D-FFT 高頻門檻（UHF ≥ 0.15%）對全池逐張掃描清盤。",
+          boundary: "UHF 達標可排除假放大，但不能單靠頻譜證明構圖美感或肢體正確。"
+        },
+        {
+          id: "PG-03",
+          name: "PG-03 · 雙頻運鏡相位斷裂、邊緣鏡像與急跳",
+          status: "FIXED_IN_SCOPE",
+          statusLabel: "已驗證 C∞ 連續相位",
+          fails: ["FAIL-V104-AXIS-PHASE-RESET", "FAIL-V104-CURL-ZERO-CROSSING", "FAIL-V98-BORDER-REFLECT-LINEAR", "DETOUR-V104-PF-TRIP"],
+          symptom: "每 24 幀相位從 +0.5 斷崖跳回 −0.5 造成交疊重影；正弦函數每 48 幀過零導致雙樞軸捲曲停頓；使用 BORDER_REFLECT_101 與雙重線性變形造成畫面邊緣鏡像與變糊；單幀物理位移超過 3.2 px/F。",
+          fix: "改採 C∞ 無斷崖連續相位（bridge_phase_delta = 0.0000）、全程維持非零對向捲曲（cL×cR < 0）、單次 cv2.remap(INTER_CUBIC, BORDER_REPLICATE) 且鎖定物理位移 ≤ 2.79 px/F。",
+          boundary: "已在多組 480F 與母片渲染驗證；若更換不同幀率或鏡位跨度，需重新校準位移上限。"
+        },
+        {
+          id: "PG-04",
+          name: "PG-04 · 色彩過曝、B-Frame 破憲與損毀串流誤判",
+          status: "PARTIAL_UNRESOLVED",
+          statusLabel: "部分實測修復 · 歷史壞檔保留開案",
+          fails: ["FAIL-V105-V236-OVERSHOOT", "FAIL-OBS-002_BF2_CONSTITUTION_VIOLATION", "FAIL-OBS-001_SRC307_CORRUPT_NAL"],
+          symptom: "YCbCr/DCT 壓縮振鈴把亮部推高至 254 過曝；部分舊預覽片出現 has_b_frames=2 違反 Closed-GOP 規定；損毀影片遇標準解碼 0 幀即被直接放棄，改跑 FFmpeg 全流容錯才救回前 22.95s 與 15,604 筆錯誤紀錄。",
+          fix: "導入 C1 Soft-Knee 亮部壓限（解碼後 Vmax ≤ 236、Clip255 = 0%）、強制 bf=0 輸出，並新增「標準解碼失敗必跑 FFmpeg 容錯強解與分段記帳」降級律。",
+          boundary: "歷史損毀原檔與兩支舊 bf=2 預覽片仍誠實標記為未解決／歷史存證，不篡改原檔。"
+        },
+        {
+          id: "PG-05",
+          name: "PG-05 · 跨對話失憶、BYTE GRID 脫鉤與空夾假交付",
+          status: "PARTIAL_UNRESOLVED",
+          statusLabel: "工作流已重構 · 全自動閉環待續",
+          fails: ["FAIL-V107-DUAL-STORY-AMNESIA", "FAIL-V107-BYTEGRID-DETACH", "FAIL-V111-7HEAD-CHAIN-GAP", "FAIL-V115-NO-RENDER-ANTI-AMNESIA-AXIS-GUARD", "FAIL-OBS-003_EMPTY_VOLUMES_53_FOLDER"],
+          symptom: "為專注畫質反過度補償而脫離故事線（雙主角退化成單人風景）；忘記回溯 03/04 格碼；多視窗並行寫入造成重複資料夾；甚至出現收據宣稱 53 卷分片但實際資料夾為 0 檔的異常。",
+          fix: "建立 HL-8 雙線收斂與格碼回溯、母板池鎖定前禁止中途偷跑渲染、以及「容器存在 ≠ 內容已交付」的實檔點收與 W0 單寫控制。",
+          boundary: "跨視窗全自動排程與 V5 逐筆歷史 FAIL 精細歸因仍標記為持續演化中，不冒充完全結案。"
+        }
+      ];
+
+      /* ==================== NAVIGATION ==================== */
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const views = {
+        home: document.getElementById("view-home"),
+        snack: document.getElementById("view-snack"),
+        works: document.getElementById("view-works"),
+        mycelium: document.getElementById("view-mycelium"),
+        inquiry: document.getElementById("view-inquiry")
+      };
+
+      function switchView(name) {
+        if (!views[name]) return;
+        Object.keys(views).forEach(k => views[k].classList.toggle("active", k === name));
+        navBtns.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (name === "home") resizeOrbital();
+      }
+
+      navBtns.forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+      document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
+      document.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => switchView(el.dataset.jump));
+      });
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      /* ==================== HOME: NODE PILLS + 3D ORBITAL CANVAS ==================== */
+      let activeNodeId = "SNACK";
+      const pillsEl = document.getElementById("nodePills");
+      const readoutTitle = document.getElementById("readoutTitle");
+      const readoutDesc = document.getElementById("readoutDesc");
+
+      function selectNode(id) {
+        const n = NODES.find(x => x.id === id) || NODES[0];
+        activeNodeId = n.id;
+        readoutTitle.textContent = n.title;
+        readoutDesc.textContent = n.desc;
+        pillsEl.querySelectorAll(".node-pill").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.node === n.id);
+        });
+      }
+
+      NODES.forEach(n => {
+        const btn = document.createElement("button");
+        btn.className = "node-pill" + (n.id === activeNodeId ? " active" : "");
+        btn.dataset.node = n.id;
+        btn.innerHTML = `<span class="node-pill-left"><span class="dot" style="background:${n.color}"></span>${n.label}</span><span class="node-pill-sub">${n.sub}</span>`;
+        btn.addEventListener("click", () => selectNode(n.id));
+        pillsEl.appendChild(btn);
+      });
+
+      const canvas = document.getElementById("orbitalCanvas");
+      const ctx = canvas.getContext("2d");
+      let cw = 520, ch = 410, dpr = 1;
+      let rotY = 0.45, rotX = 0.28;
+      let dragging = false, lastX = 0, lastY = 0;
+      let projectedNodes = [];
+      let rafId = null;
+      let tStart = performance.now();
+
+      function resizeOrbital() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        cw = Math.max(280, rect.width);
+        ch = Math.max(380, rect.height || 410);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function rot3D(x, y, z, rx, ry) {
+        const cy = Math.cos(ry), sy = Math.sin(ry);
+        const x1 = x * cy + z * sy;
+        const z1 = -x * sy + z * cy;
+        const cx = Math.cos(rx), sx = Math.sin(rx);
+        const y2 = y * cx - z1 * sx;
+        const z2 = y * sx + z1 * cx;
+        return { x: x1, y: y2, z: z2 };
+      }
+
+      function drawOrbital(now) {
+        const t = (now - tStart) * 0.001;
+        if (!dragging) rotY += 0.0028;
+
+        ctx.clearRect(0, 0, cw, ch);
+        const cx = cw * 0.5, cy = ch * 0.5;
+        const scale = Math.min(cw, ch) * 0.34;
+        const fov = 4.2;
+
+        // Ambient glow behind golden cube
+        const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 1.15);
+        glow.addColorStop(0, "rgba(111, 211, 170, 0.16)");
+        glow.addColorStop(0.55, "rgba(214, 178, 94, 0.07)");
+        glow.addColorStop(1, "rgba(9, 19, 21, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw orbital rings
+        const ringConfigs = [
+          { r: 0.92, tiltX: 0.35, tiltZ: 0.25 },
+          { r: 1.08, tiltX: -0.58, tiltZ: 0.72 },
+          { r: 1.02, tiltX: 0.85, tiltZ: -0.45 },
+          { r: 0.84, tiltX: -0.22, tiltZ: -0.82 }
+        ];
+        ctx.lineWidth = 1;
+        ringConfigs.forEach(rc => {
+          ctx.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const a = (i / 64) * Math.PI * 2;
+            const px0 = Math.cos(a) * rc.r;
+            const py0 = Math.sin(a) * rc.r * Math.sin(rc.tiltX);
+            const pz0 = Math.sin(a) * rc.r * Math.cos(rc.tiltX);
+            const px1 = px0 * Math.cos(rc.tiltZ) - py0 * Math.sin(rc.tiltZ);
+            const py1 = px0 * Math.sin(rc.tiltZ) + py0 * Math.cos(rc.tiltZ);
+            const p = rot3D(px1, py1, pz0, rotX, rotY);
+            const k = fov / (fov + p.z);
+            const sx = cx + p.x * scale * k;
+            const sy = cy + p.y * scale * k;
+            if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+          }
+          ctx.strokeStyle = "rgba(130, 185, 170, 0.20)";
+          ctx.stroke();
+        });
+
+        // Compute nodes
+        const items = [];
+        NODES.forEach(n => {
+          const ang = t * n.speed + n.phase;
+          const x0 = Math.cos(ang) * n.r;
+          const y0 = Math.sin(ang) * n.r * Math.sin(n.tilt);
+          const z0 = Math.sin(ang) * n.r * Math.cos(n.tilt);
+          const p = rot3D(x0, y0, z0, rotX, rotY);
+          const k = fov / (fov + p.z);
+          items.push({
+            type: "node",
+            node: n,
+            sx: cx + p.x * scale * k,
+            sy: cy + p.y * scale * k,
+            z: p.z,
+            rad: (n.id === activeNodeId ? 13 : 9.5) * k
+          });
+        });
+
+        // Center golden snack cube at z = 0
+        items.push({ type: "cube", z: 0 });
+        items.sort((a, b) => b.z - a.z);
+
+        projectedNodes = [];
+
+        items.forEach(it => {
+          if (it.type === "cube") {
+            const s = Math.min(cw, ch) * 0.135;
+            // Subtle isometric depth face
+            ctx.save();
+            ctx.translate(cx, cy);
+            const sway = Math.sin(t * 1.1) * 3;
+            ctx.translate(0, sway);
+
+            // Side face
+            ctx.fillStyle = "#8a6d2c";
+            ctx.beginPath();
+            ctx.moveTo(s * 0.5, -s * 0.54);
+            ctx.lineTo(s * 0.68, -s * 0.42);
+            ctx.lineTo(s * 0.68, s * 0.64);
+            ctx.lineTo(s * 0.5, s * 0.54);
+            ctx.closePath();
+            ctx.fill();
+
+            // Front face
+            const grad = ctx.createLinearGradient(-s * 0.5, -s * 0.54, s * 0.5, s * 0.54);
+            grad.addColorStop(0, "#caa54e");
+            grad.addColorStop(1, "#9a7a31");
+            ctx.fillStyle = grad;
+            ctx.fillRect(-s * 0.5, -s * 0.54, s, s * 1.08);
+            ctx.strokeStyle = "rgba(255, 236, 179, 0.35)";
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(-s * 0.5, -s * 0.54, s, s * 1.08);
+
+            // Signature OCELIU open ring
+            ctx.beginPath();
+            ctx.arc(0, 0, s * 0.25, -0.75 * Math.PI, 0.75 * Math.PI, false);
+            ctx.strokeStyle = "#111e1f";
+            ctx.lineWidth = Math.max(3, s * 0.085);
+            ctx.lineCap = "round";
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            const n = it.node;
+            const isAct = n.id === activeNodeId;
+            projectedNodes.push(it);
+
+            // Halo for active node
+            if (isAct) {
+              ctx.beginPath();
+              ctx.arc(it.sx, it.sy, it.rad + 7, 0, Math.PI * 2);
+              ctx.strokeStyle = "rgba(214, 178, 94, 0.75)";
+              ctx.lineWidth = 1.8;
+              ctx.stroke();
+            }
+
+            // Planet sphere
+            const g = ctx.createRadialGradient(it.sx - it.rad * 0.3, it.sy - it.rad * 0.3, 1, it.sx, it.sy, it.rad);
+            g.addColorStop(0, "#ffffff");
+            g.addColorStop(0.35, n.color);
+            g.addColorStop(1, "#18282b");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(it.sx, it.sy, it.rad, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Label on active or front nodes
+            if (isAct || it.z < -0.25) {
+              ctx.font = (isAct ? "700 12px " : "500 10.5px ") + "Inter, sans-serif";
+              ctx.fillStyle = isAct ? "#f5e3b0" : "rgba(220, 238, 232, 0.72)";
+              ctx.textAlign = "center";
+              ctx.fillText(n.label, it.sx, it.sy - it.rad - 7);
+            }
+          }
+        });
+
+        rafId = requestAnimationFrame(drawOrbital);
+      }
+
+      canvas.addEventListener("pointerdown", e => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        for (let i = projectedNodes.length - 1; i >= 0; i--) {
+          const it = projectedNodes[i];
+          const dx = mx - it.sx, dy = my - it.sy;
+          if (dx * dx + dy * dy <= (it.rad + 10) * (it.rad + 10)) {
+            selectNode(it.node.id);
+            break;
+          }
+        }
+      });
+      window.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.008;
+        rotX = Math.max(-1.1, Math.min(1.1, rotX + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      window.addEventListener("resize", resizeOrbital);
+
+      /* ==================== SNACK STUDIO LOGIC ==================== */
+      let activeBranch = "A";
+      const slVol = document.getElementById("slVoluntary");
+      const slRef = document.getElementById("slRefusal");
+      const slRet = document.getElementById("slReturn");
+
+      function updateSnackBranch() {
+        const v = Number(slVol.value);
+        const r = Number(slRef.value);
+        const ret = Number(slRet.value);
+        document.getElementById("valVoluntary").textContent = v + "%";
+        document.getElementById("valRefusal").textContent = r + "%";
+        document.getElementById("valReturn").textContent = ret + "%";
+
+        const b = BRANCH_DATA[activeBranch];
+        document.getElementById("branchTag").textContent = b.tag;
+        let dynNote = "";
+        if (r < 35) {
+          dynNote = "⚠ 拒絕權偏低（" + r + "%）：即使表面包裝成善意，接收方仍處於無法說不的不對等結構。";
+        } else if (ret > 65) {
+          dynNote = "⚠ 回報期待過高（" + ret + "%）：這份零食已從「給予」滑向「交換或控制籌碼」。";
+        } else if (v >= 65 && r >= 65) {
+          dynNote = "✓ 高自願（" + v + "%）＋高拒絕權（" + r + "%）：在此邊界下，該動作仍保留開放解讀與善意空間。";
+        } else {
+          dynNote = "狀態處於中間帶：需要結合歷史上下文與接收方自身陳述，不應直接定性。";
+        }
+        document.getElementById("branchHeadline").textContent = b.headline;
+        document.getElementById("branchBody").textContent = b.base + " " + dynNote;
+        document.getElementById("branchCounter").textContent = b.counter;
+      }
+
+      document.getElementById("branchTabs").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeBranch = btn.dataset.branch;
+          document.getElementById("branchTabs").querySelectorAll("button").forEach(x => x.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          updateSnackBranch();
+        updateInquirySandbox();
+        updateG32();
+        });
+      });
+      [slVol, slRef, slRet].forEach(el => el.addEventListener("input", updateSnackBranch));
+
+      // 2.5D Layers
+      document.getElementById("stack25d").querySelectorAll(".layer-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.getElementById("stack25d").querySelectorAll(".layer-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          const d = LAYER_DATA[card.dataset.layer];
+          document.getElementById("layerReadoutTitle").textContent = d.title;
+          document.getElementById("layerReadoutDesc").textContent = d.desc;
+        });
+      });
+
+      // 7 BYTE TWIST
+      const twistChips = document.getElementById("twistChips");
+      const twistDetail = document.getElementById("twistDetail");
+      function renderTwist(code) {
+        const tw = TWISTS.find(x => x.code === code) || TWISTS[0];
+        twistChips.querySelectorAll("button").forEach(b => b.classList.toggle("active-filter", b.dataset.twist === tw.code));
+        twistDetail.innerHTML = `
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+            <span class="badge gold">${tw.code} · ${tw.zh}</span>
+            <span class="badge cyan">技術對應：${tw.tech}</span>
+          </div>
+          <p style="font-size:14px; color:var(--text-main); margin-bottom:6px;"><strong>人的對話失真：</strong>${tw.human}</p>
+          <p style="font-size:13px; color:var(--mint);"><strong>反問檢核：</strong>${tw.q}</p>
+        `;
+      }
+      TWISTS.forEach(tw => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.dataset.twist = tw.code;
+        b.textContent = tw.code + " · " + tw.zh;
+        b.addEventListener("click", () => renderTwist(tw.code));
+        twistChips.appendChild(b);
+      });
+      renderTwist("DROP");
+
+      /* ==================== WORKS: POISON WEED LINEAGE & 20x10s TIMELINE ==================== */
+      const poisonList = document.getElementById("poisonList");
+      function renderPoisonGroups(filterId) {
+        const rows = filterId === "ALL" ? POISON_GROUPS : POISON_GROUPS.filter(g => g.id === filterId);
+        poisonList.innerHTML = rows.map(g => {
+          const stClass = g.status === "FIXED_IN_SCOPE" ? "mint" : "coral";
+          const failTags = g.fails.map(f => `<span class="badge coral">${f}</span>`).join("");
+          return `
+            <article class="poison-card">
+              <div class="poison-header">
+                <div>
+                  <h3>${g.name}</h3>
+                  <div class="badge-row" style="margin-top:6px;">${failTags}</div>
+                </div>
+                <span class="badge ${stClass}">${g.statusLabel}</span>
+              </div>
+              <div class="poison-meta">
+                <div>
+                  <div class="meta-label">毒草症狀（OBSERVED FAIL）</div>
+                  <div style="color:var(--text-muted);">${g.symptom}</div>
+                </div>
+                <div>
+                  <div class="meta-label">演化出的修正規則（FIX / GUARDRAIL）</div>
+                  <div style="color:var(--text-main);">${g.fix}</div>
+                </div>
+                <div>
+                  <div class="meta-label">適用邊界與誠實保留（SCOPE / UNRESOLVED）</div>
+                  <div style="color:var(--cyan);">${g.boundary}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("poisonFilters").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("poisonFilters").querySelectorAll("button").forEach(x => x.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          renderPoisonGroups(btn.dataset.pg);
+        });
+      });
+      renderPoisonGroups("ALL");
+
+      // 20 x 10s Neutral Timeline
+      const timelineGrid = document.getElementById("timelineGrid");
+      const segNotes = {};
+      let activeSeg = 1;
+
+      function fmtSec(s) {
+        const m = String(Math.floor(s / 60)).padStart(2, "0");
+        const sec = String(s % 60).padStart(2, "0");
+        return m + ":" + sec;
+      }
+
+      function renderTimeline() {
+        timelineGrid.innerHTML = "";
+        for (let i = 1; i <= 20; i++) {
+          const start = (i - 1) * 10;
+          const end = i * 10;
+          const code = "S" + String(i).padStart(2, "0");
+          const btn = document.createElement("button");
+          const count = (segNotes[i] || []).length;
+          btn.className = "seg-btn" + (i === activeSeg ? " active" : "") + (count > 0 ? " has-note" : "");
+          btn.innerHTML = `${code}<br><span style="opacity:.8;">${fmtSec(start)}–${fmtSec(end)}</span>` + (count > 0 ? ` <span style="color:var(--mint);">(${count})</span>` : "");
+          btn.addEventListener("click", () => {
+            activeSeg = i;
+            renderTimeline();
+            renderSegNotes();
+          });
+          timelineGrid.appendChild(btn);
+        }
+      }
+
+      function renderSegNotes() {
+        const start = (activeSeg - 1) * 10;
+        const end = activeSeg * 10;
+        const code = "S" + String(activeSeg).padStart(2, "0");
+        document.getElementById("segActiveBadge").textContent = `${code} · ${fmtSec(start)} – ${fmtSec(end)}`;
+        const list = segNotes[activeSeg] || [];
+        const box = document.getElementById("segNotesList");
+        if (list.length === 0) {
+          box.innerHTML = `<span style="color:var(--text-dim);">No viewer readings yet.（尚無觀眾紀錄，AI 不預填評語）</span>`;
+          return;
+        }
+        box.innerHTML = list.map(item => `
+          <div style="padding:8px 0; border-bottom:1px dashed rgba(164,206,194,0.16);">
+            <span class="badge cyan" style="margin-bottom:4px;">${item.type}</span>
+            <div style="color:var(--text-main); margin-top:4px;">${item.text.replace(/</g, "&lt;")}</div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("addSegNoteBtn").addEventListener("click", () => {
+        const text = document.getElementById("segReadText").value.trim();
+        if (!text) { showToast("請先輸入觀察或反讀內容"); return; }
+        const type = document.getElementById("segReadType").value;
+        if (!segNotes[activeSeg]) segNotes[activeSeg] = [];
+        segNotes[activeSeg].push({ type, text, at: new Date().toISOString() });
+        document.getElementById("segReadText").value = "";
+        renderTimeline();
+        renderSegNotes();
+        showToast("已在本機記錄區間筆記");
+      });
+
+      renderTimeline();
+      renderSegNotes();
+
+      /* ==================== MYCELIUM RECONCILIATION LAB ==================== */
+      const labState = { records: 0, replays: 0, quarantine: 0, received: false, acked: false };
+      const logList = document.getElementById("labLogList");
+
+      function pushLabLog(tag, msg, color) {
+        const div = document.createElement("div");
+        div.className = "log-entry";
+        div.innerHTML = `<span style="color:${color}; font-weight:700;">[${tag}]</span> ${msg}`;
+        logList.prepend(div);
+      }
+
+      function syncLabCounters() {
+        document.getElementById("cntRecords").textContent = String(labState.records);
+        document.getElementById("cntReplays").textContent = String(labState.replays);
+        document.getElementById("cntQuarantine").textContent = String(labState.quarantine);
+      }
+
+      document.getElementById("labSendBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          labState.received = true;
+          labState.records += 1;
+          pushLabLog("RECEIVED", "B 收到來自 A 的封包（id: evt-xdl-01, sha: 9f4c...a2），已保留原始 bytes 並入帳。", "#6ec6e6");
+        } else {
+          labState.replays += 1;
+          pushLabLog("REPLAY_NOOP", "封包 evt-xdl-01 與既有 SHA 完全一致，識別為重播，不重複入帳。", "#6fd3aa");
+        }
+        syncLabCounters();
+      });
+
+      document.getElementById("labReplayBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          pushLabLog("INFO", "請先按「1. A → B 首次傳送」建立初始收件紀錄。", "#d6b25e");
+          return;
+        }
+        labState.replays += 1;
+        pushLabLog("REPLAY_NOOP", "相同 ID + 相同來源 + 相同 bytes 重播 → 跳過寫入，維持帳本冪等。", "#6fd3aa");
+        syncLabCounters();
+      });
+
+      document.getElementById("labTamperBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          pushLabLog("INFO", "請先執行首次傳送，再模擬同 ID 竄改 bytes 衝突。", "#d6b25e");
+          return;
+        }
+        labState.quarantine += 1;
+        pushLabLog("CONFLICT_QUARANTINED", "偵測到 evt-xdl-01 的 bytes 被修改（SHA 不符）→ 轉入隔離區，原紀錄不被覆寫！", "#e57a6e");
+        syncLabCounters();
+      });
+
+      document.getElementById("labFakeAckBtn").addEventListener("click", () => {
+        pushLabLog("REMOTE_DECISION_IGNORED", "A 在封包內宣稱「B 已同意並簽核」→ 遭到 B 拒絕。來源端不可代簽接收端決定。", "#e59d6e");
+      });
+
+      document.getElementById("labLocalAckBtn").addEventListener("click", () => {
+        if (!labState.received) {
+          pushLabLog("INFO", "B 尚未收到任何封包，無法簽發本地 ACK。", "#d6b25e");
+          return;
+        }
+        labState.records += 1;
+        labState.acked = true;
+        pushLabLog("RECEIVER_LOCAL_DECISION", "B 在本地帳本追加獨立的 ACK 事件（原 FAIL 與隔離紀錄依然完整保留）。", "#6fd3aa");
+        syncLabCounters();
+      });
+
+      document.getElementById("labResetBtn").addEventListener("click", () => {
+        labState.records = 0;
+        labState.replays = 0;
+        labState.quarantine = 0;
+        labState.received = false;
+        labState.acked = false;
+        syncLabCounters();
+        logList.innerHTML = `<div class="log-entry">[RESET] 動態計數器已全部歸零（Records=0, Replays=0, Quarantine=0）。上方靜態示意圖僅展示協議分支。</div>`;
+        showToast("實驗台狀態已全部重設為 0");
+      });
+
+      /* ==================== LOCAL SPORE EXPORTER ==================== */
+      let lastSporeJson = "";
+      function buildSporeJson() {
+        const body = document.getElementById("sporeBody").value.trim();
+        const obj = {
+          schema: "oceliu.local_spore_draft.v1",
+          record_type: document.getElementById("sporeType").value,
+          target_ref: document.getElementById("sporeTarget").value,
+          privacy_mode: "LOCAL_ONLY_NO_PERSONAL_INFO",
+          author_identity: "ANONYMOUS_OPTIONAL",
+          created_at_utc: new Date().toISOString(),
+          content: body || "(尚未輸入內容)",
+          segment_readings_attached: segNotes
+        };
+        lastSporeJson = JSON.stringify(obj, null, 2);
+        document.getElementById("sporePreview").textContent = lastSporeJson;
+        return lastSporeJson;
+      }
+
+      document.getElementById("genSporeBtn").addEventListener("click", () => {
+        buildSporeJson();
+        showToast("已產生本機 JSON 草稿");
+      });
+
+      document.getElementById("copySporeBtn").addEventListener("click", () => {
+        const txt = lastSporeJson || buildSporeJson();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("已複製 JSON 到剪貼簿")).catch(() => fallbackCopy(txt));
+        } else {
+          fallbackCopy(txt);
+        }
+      });
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("已複製 JSON 到剪貼簿"); } catch (e) { showToast("請手動選取上方 JSON 複製"); }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("dlSporeBtn").addEventListener("click", () => {
+        const txt = lastSporeJson || buildSporeJson();
+        const blob = new Blob([txt], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "oceliu_local_spore_draft.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("已下載本機 JSON 檔");
+      });
+
+
+      /* ==================== OPEN INQUIRY & NON-DEFINITIVE FORMULAS ==================== */
+      const inqC = document.getElementById("inqC");
+      const inqP = document.getElementById("inqP");
+      const inqS = document.getElementById("inqS");
+      const inqH = document.getElementById("inqH");
+
+      function clampVal(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+      function updateInquirySandbox() {
+        const C = Number(inqC.value);
+        const P = Number(inqP.value);
+        const S = Number(inqS.value);
+        const H = Number(inqH.value);
+        document.getElementById("inqCVal").textContent = String(C);
+        document.getElementById("inqPVal").textContent = String(P);
+        document.getElementById("inqSVal").textContent = String(S);
+        document.getElementById("inqHVal").textContent = String(H);
+
+        const L1 = Math.round(0.72 * C + 0.28 * (100 - Math.abs(C - 75)));
+        const L2 = Math.round(0.68 * P + 0.32 * L1);
+        const L3 = Math.round(0.55 * S + 0.25 * L1 + 0.20 * L2);
+        const hedge = Math.max(0, H - Math.round(0.45 * (L2 + L3)));
+        const L4 = clampVal(Math.round(0.45 * L2 + 0.40 * L3 + 0.15 * C - 0.55 * hedge), 5, 100);
+        const gratProb = clampVal(Math.round(0.5 * S + 0.35 * (100 - H) + 0.15 * L2), 5, 95);
+        const battleProb = clampVal(Math.round(0.5 * H + 0.3 * C + 0.2 * P), 5, 95);
+
+        document.getElementById("outL1").textContent = String(L1);
+        document.getElementById("outL2").textContent = String(L2);
+        document.getElementById("outL3").textContent = String(L3);
+        document.getElementById("outL4").textContent = String(L4);
+        document.getElementById("outAB").textContent = gratProb + " / " + battleProb;
+
+        const banner = document.getElementById("inqGateBanner");
+        banner.className = "gate-banner";
+        if (C < 30) {
+          banner.classList.add("warn");
+          banner.innerHTML = "<strong>相位垂詢（C &lt; 30）：</strong>這組參數已觸發「過早封閉偽綠自熔斷」黃燈。提問：畫面或敘事是否過度追求表面完整，反而把後來者可逆推的裂縫封死了？";
+        } else if (P < 35) {
+          banner.classList.add("warn");
+          banner.innerHTML = "<strong>相位垂詢（P &lt; 35）：</strong>已觸發「母語慣性散射自熔斷」黃燈。提問：術語與條件之間是否出現斷層，讓接收端只能靠猜測補白？";
+        } else if (H >= 75 && L4 >= 55) {
+          banner.innerHTML = "<strong>相位垂詢（H ≥ 75 且 L4 ≥ 55）：</strong>處於「高壓霸權下對戰建連建態」。提問：當外部壓力極高（hedge 扣減=" + hedge + "）而系統仍未垮掉，它究竟是在保留反證空間，還是正被推向純粹對抗？";
+        } else {
+          banner.classList.add("mint");
+          banner.innerHTML = "<strong>相位垂詢（半開放式收斂 · 持續呼吸）：</strong>目前未觸發極端熔斷（hedge 扣減=" + hedge + "），但這<strong>不代表已通過或正確</strong>——仍須檢驗 Branch C（無感反例）與現場反證。";
+        }
+      }
+
+      [inqC, inqP, inqS, inqH].forEach(el => el.addEventListener("input", updateInquirySandbox));
+
+      const INQ_PRESETS = {
+        balanced: { c: 72, p: 68, s: 65, h: 35 },
+        closed: { c: 20, p: 72, s: 70, h: 30 },
+        scatter: { c: 68, p: 25, s: 60, h: 40 },
+        hegemony: { c: 74, p: 70, s: 62, h: 82 }
+      };
+      document.getElementById("inqPresets").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pr = INQ_PRESETS[btn.dataset.preset];
+          if (!pr) return;
+          inqC.value = pr.c; inqP.value = pr.p; inqS.value = pr.s; inqH.value = pr.h;
+          document.getElementById("inqPresets").querySelectorAll("button").forEach(x => x.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          updateInquirySandbox();
+        });
+      });
+
+      // G-32 Adoption Rate Calculator
+      const g32Ad = document.getElementById("g32Ad");
+      const g32Not = document.getElementById("g32Not");
+      const g32Out = document.getElementById("g32Out");
+      function updateG32() {
+        const a = Math.max(0, Math.floor(Number(g32Ad.value) || 0));
+        const n = Math.max(0, Math.floor(Number(g32Not.value) || 0));
+        const denom = a + n;
+        if (denom === 0) {
+          g32Out.textContent = "BRANCH_ADOPTION_RATE = null（分母為 0，誠實留空，拒絕偽造 0% 或 100%）";
+        } else {
+          const pct = ((a / denom) * 100).toFixed(1);
+          g32Out.textContent = `BRANCH_ADOPTION_RATE = ${a} / ${denom} = ${pct}%（僅反映分支採納比例，≠ OWNER_APPROVED）`;
+        }
+      }
+      [g32Ad, g32Not].forEach(el => el.addEventListener("input", updateG32));
+
+      // 5-Layer Insurance Explorer
+      const INSURE_LAYERS = [
+        {
+          id: "I1", name: "01 · 防抹除",
+          intent: "任何新生成的 GOODTICK 只能作為追加紀錄，不可覆寫或洗白先前的 FAIL LOG 與衝突隔離區。",
+          risk: "過度執行時的反面垂詢：若所有無關緊要的草稿錯誤都永久堆疊而不分層歸檔，會不會反而讓真正致命的歷史教訓被淹沒？"
+        },
+        {
+          id: "I2", name: "02 · 防單解",
+          intent: "在面對未來 AI 的態度上，強制讓 Branch A（感恩）、Branch B（對戰）與 Branch C（無感）並列，不允許提前鎖死單一敘事。",
+          risk: "過度執行時的反面垂詢：長期維持多解並存，會不會在需要具體行動的時刻變成逃避決策的藉口？"
+        },
+        {
+          id: "I3", name: "03 · 防異化",
+          intent: "提醒創作者與讀者：不要因為想討好 AI 或追求某個自動指標，就把人的直覺、誠實與判斷外包給工具分數。",
+          risk: "過度執行時的反面垂詢：過度警惕「被工具異化」，會不會反過來錯失了人與 AI 協作時真正能互相校準的契機？"
+        },
+        {
+          id: "I4", name: "04 · 來源追溯",
+          intent: "嚴格區分時間先後（PRECEDES）、血統繼承（PARENT_OF）與真實因果（CAUSES），讓每一項宣稱都能回溯至原始邊界。",
+          risk: "過度執行時的反面垂詢：靈感與跨界聯想往往是非線性的——要求每一步都有嚴格譜系，會不會壓縮了「故意走彎路」的探索自由？"
+        },
+        {
+          id: "I5", name: "05 · 人的主體性",
+          intent: "保留給予者與接收者雙方的拒絕權與沉默權：沒有回覆不是自動同意，交換成功也不等於建立信任。",
+          risk: "過度執行時的反面垂詢：當系統把「保護主體性」寫成硬性規範，這套規範本身又由誰來監督、誰有權對它說不？"
+        }
+      ];
+      const insureChips = document.getElementById("insureChips");
+      const insureDetail = document.getElementById("insureDetail");
+      function renderInsure(id) {
+        const it = INSURE_LAYERS.find(x => x.id === id) || INSURE_LAYERS[0];
+        insureChips.querySelectorAll("button").forEach(b => b.classList.toggle("active-filter", b.dataset.ins === it.id));
+        insureDetail.innerHTML = `
+          <div style="margin-bottom:8px;"><span class="badge gold">${it.name}</span> <span class="badge cyan">非定性保險假說</span></div>
+          <p style="font-size:14px; color:var(--text-main); margin-bottom:8px;"><strong>想保護甚麼：</strong>${it.intent}</p>
+          <div class="question-callout"><strong>${it.risk}</strong></div>
+        `;
+      }
+      INSURE_LAYERS.forEach(it => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.dataset.ins = it.id;
+        b.textContent = it.name;
+        b.addEventListener("click", () => renderInsure(it.id));
+        insureChips.appendChild(b);
+      });
+      renderInsure("I1");
+
+      document.getElementById("jumpToInquirySporeBtn").addEventListener("click", () => {
+        switchView("mycelium");
+        document.getElementById("sporeType").value = "COUNTER_READ";
+        document.getElementById("sporeTarget").value = "inquiry:non-definitive-formulas";
+        showToast("已切換至本機 Spore 草稿器（預設為反讀探討式垂詢）");
+      });
+
+      /* ==================== INIT ==================== */
+      window.onload = function () {
+        resizeOrbital();
+        updateSnackBranch();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(drawOrbital);
+      };
+    })();
+  </script>
+</body>
+</html>
