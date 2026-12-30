@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JUN-ZS/oceliu-commons-public/blob/main/schemas/local-spore-draft.schema.json",
+  "title": "OCELIU Local Spore Draft",
+  "description": "Describes the anonymous client-side draft emitted by the existing OCELIU Mycelium view. This schema does not imply server submission, participant verification or network acceptance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "record_type",
+    "target_ref",
+    "privacy_mode",
+    "author_identity",
+    "created_at_utc",
+    "content",
+    "segment_readings_attached"
+  ],
+  "properties": {
+    "schema": {
+      "const": "oceliu.local_spore_draft.v1"
+    },
+    "record_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "target_ref": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "privacy_mode": {
+      "const": "LOCAL_ONLY_NO_PERSONAL_INFO"
+    },
+    "author_identity": {
+      "const": "ANONYMOUS_OPTIONAL"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "content": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "segment_readings_attached": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text",
+            "at"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 10000
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    }
+  }
+}

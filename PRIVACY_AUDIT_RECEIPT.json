@@ -1,20 +1,29 @@
 {
-  "artifact": "oceliu_commons_public.html",
-  "deploy_target": "index.html",
-  "status": "PASS",
-  "js_syntax_check": "PASS (node --check rc=0)",
-  "size_bytes": 135534,
-  "privacy_hits": {
-    "email": 0,
-    "drive_url": 0,
-    "external_cdn": 0,
-    "vm_path": 0,
-    "known_drive_ids": 0
+  "schema": "oceliu.public_site_audit.v4",
+  "audited_at_utc": "2026-12-29T14:45:59Z",
+  "target": "OCELIU Commons modular static candidate",
+  "source_main_commit": "a0342f015f9fb13bf251d0fa0d08ac389eb6a0c5",
+  "candidate_content_commit": "aa6c5851cabe4bc8403d565de516bb3785efa7a1",
+  "source_index_blob_sha": "fac5ec381d643093da9578bf4fbefaf20b14098c",
+  "source_index_bytes": 111952,
+  "mode": "MODULAR_STATIC_OFFLINE_CANDIDATE",
+  "checks": {
+    "external_cdn_pattern_scan": "PASS (0 hits)",
+    "personal_info_pattern_scan": "PASS (0 email / Google Drive URL / Windows user-path hits)",
+    "html_local_asset_references": "PASS",
+    "js_syntax": "PASS (Node 22 --check on data and behavior files)",
+    "module_index_schema": "PASS",
+    "local_spore_schema": "PASS",
+    "poison_group_integrity": "PASS (11 unique records: 6 V5 + 5 GATE-0016)",
+    "python_unit_tests": "PASS (4 tests)",
+    "browser_interaction_smoke": "NOT_RUN"
   },
-  "track_separation_verified": true,
-  "v5_closed_with_gaps_disclosed": true,
-  "v5_formulas_synced": 6,
-  "poison_groups_total": 11,
-  "poison_groups_v5_native": 6,
-  "poison_groups_gate0016_separated": 5
+  "workflow": {
+    "run_id": 52544561417,
+    "url": "https://github.com/JUN-ZS/oceliu-commons-public/actions/runs/52544561417",
+    "conclusion": "success",
+    "head_sha": "aa6c5851cabe4bc8403d565de516bb3785efa7a1"
+  },
+  "status": "STATIC_CHECKS_PASS_BROWSER_SMOKE_NOT_RUN",
+  "note": "The automated checks cover static references, selected privacy patterns, syntax, structured data and unit tests. They do not prove absence of all personal/confidential information and do not replace a real browser interaction or rights review."
 }

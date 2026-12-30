@@ -1,0 +1,75 @@
+name: OCELIU Public Site Validation
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/oceliu-data.js
+          node --check assets/js/oceliu-commons.js
+          node --check tests/browser_smoke.cjs
+      - name: Validate public static structure and privacy patterns
+        run: python tools/validate_public_site.py
+      - name: Verify Option B surface, byte pin, modules, routes and privacy boundary
+        run: python verify_option_b_contract.py
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
+
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Python Playwright and Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Install Node Playwright and Chromium
+        run: |
+          npm install --prefix /tmp/oceliu-node-playwright playwright@1.55.0
+          /tmp/oceliu-node-playwright/node_modules/.bin/playwright install chromium
+      - name: Run 25-point Python responsive regression
+        run: python playwright_regression_320_390.py
+      - name: Start static site for Node browser smoke
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/oceliu-http.log 2>&1 &
+          echo $! > /tmp/oceliu-http.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/index.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/oceliu-http.log
+          exit 1
+      - name: Run 74-point Node browser smoke
+        env:
+          NODE_PATH: /tmp/oceliu-node-playwright/node_modules
+          BASE_URL: http://127.0.0.1:8000
+        run: node tests/browser_smoke.cjs

@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Zero-404 compatibility mapping from legacy multi-page Vercel Production to Option B 5-view SPA.",
+  "enforce_in_verifier": ".github/site-export/verify_site_only.py",
+  "routes": [
+    {
+      "legacy_path": "/",
+      "target_view": "home",
+      "target_url": "/#home",
+      "strategy": "DIRECT_SERVE_INDEX",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/index.html",
+      "target_view": "home",
+      "target_url": "/#home",
+      "strategy": "DIRECT_SERVE_INDEX",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/snack.html",
+      "target_view": "snack",
+      "target_url": "/#snack",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/snack",
+      "target_view": "snack",
+      "target_url": "/#snack",
+      "strategy": "VERCEL_CLEAN_URL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/works.html",
+      "target_view": "works",
+      "target_url": "/#works",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/works",
+      "target_view": "works",
+      "target_url": "/#works",
+      "strategy": "VERCEL_CLEAN_URL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/inquiry.html",
+      "target_view": "inquiry",
+      "target_url": "/#inquiry",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/mycelium.html",
+      "target_view": "mycelium",
+      "target_url": "/#mycelium",
+      "strategy": "STATIC_HTML_REDIRECT_OR_VERCEL_REWRITE",
+      "expected_http_status": 200
+    },
+    {
+      "legacy_path": "/release-manifest.json",
+      "target_view": "NONE_METADATA",
+      "target_url": "/release-manifest.json",
+      "strategy": "IMMUTABLE_JSON_LIVE_PARITY_ENDPOINT",
+      "expected_http_status": 200
+    }
+  ],
+  "notes": [
+    "The original nine contract routes are retained unchanged in routes[].",
+    "observed_production_routes[] adds exact deep paths discovered in the currently deployed multi-page site; route closure must cover both arrays.",
+    "All listed SPA compatibility routes must resolve to the shell with HTTP 200 and the correct initial view; release-manifest.json and the Network Base page are direct static files with HTTP 200.",
+    "A 200 shell response is not sufficient: the browser must activate the mapped view, and the release manifest / static Network Base path must contain the expected file bytes.",
+    "The release-manifest.json file is generated only by the private exporter from the exact pinned source and output manifest; it is not fabricated by the public UI repository.",
+    "The former Network Base #reconciliation fragment is normalized to #mycelium. The MYCELIUM entry heading exposes id=mycelium; the SPA hash resolver activates the mycelium view."
+  ],
+  "observed_production_routes": [
+    {
+      "legacy_path": "/THOUGHT_STUDIO/SNACKS/index.html",
+      "target_view": "snack",
+      "target_url": "/#snack",
+      "strategy": "VERCEL_REWRITE_TO_SPA",
+      "expected_http_status": 200,
+      "observed_on_current_production": true
+    },
+    {
+      "legacy_path": "/WORKS/index.html",
+      "target_view": "works",
+      "target_url": "/#works",
+      "strategy": "VERCEL_REWRITE_TO_SPA",
+      "expected_http_status": 200,
+      "observed_on_current_production": true
+    },
+    {
+      "legacy_path": "/NETWORK_BASE_V1/PUBLIC_NETWORK_PAGE.html",
+      "target_view": "NONE_STATIC_PAGE",
+      "target_url": "/NETWORK_BASE_V1/PUBLIC_NETWORK_PAGE.html",
+      "strategy": "DIRECT_SERVE_STATIC_COMPAT_PAGE",
+      "expected_http_status": 200,
+      "observed_on_current_production": true,
+      "note": "Keep the distinct Network Base protocol page as a static document; do not silently map it to the local Spore tool."
+    }
+  ],
+  "fragment_compatibility": [
+    {
+      "source_page": "/NETWORK_BASE_V1/PUBLIC_NETWORK_PAGE.html",
+      "former_fragment": "reconciliation",
+      "target_view": "mycelium",
+      "target_fragment": "mycelium",
+      "target_url": "/#mycelium",
+      "migration": "SOURCE_LINK_UPDATED_TO_CANONICAL_MYCELIUM_FRAGMENT",
+      "expected_http_status": 200,
+      "meaning": "Receiver-owned reconciliation demonstration now lives in the MYCELIUM inquiry view; Network Base remains a separate static protocol page.",
+      "source_href": "../index.html#mycelium"
+    }
+  ]
+}

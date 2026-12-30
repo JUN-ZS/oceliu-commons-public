@@ -1,0 +1,20 @@
+{
+  "artifact": "oceliu_commons_public.html",
+  "deploy_target": "index.html",
+  "status": "PASS",
+  "js_syntax_check": "PASS (node --check rc=0)",
+  "size_bytes": 135534,
+  "privacy_hits": {
+    "email": 0,
+    "drive_url": 0,
+    "external_cdn": 0,
+    "vm_path": 0,
+    "known_drive_ids": 0
+  },
+  "track_separation_verified": true,
+  "v5_closed_with_gaps_disclosed": true,
+  "v5_formulas_synced": 6,
+  "poison_groups_total": 11,
+  "poison_groups_v5_native": 6,
+  "poison_groups_gate0016_separated": 5
+}

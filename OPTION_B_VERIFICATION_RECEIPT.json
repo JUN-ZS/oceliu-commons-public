@@ -1,0 +1,42 @@
+{
+  "pack": "oceliu_option_b_patch_pack.zip",
+  "status": "PASS",
+  "contract_verification": {
+    "verifier": "verify_option_b_contract.py",
+    "status": "PASS",
+    "sha256": "c7ba238a8f03b2b3bf347ac617912cfb197aaaf32592e0ade5efffa1334eabbf",
+    "size_bytes": 137703,
+    "views_checked": 5,
+    "routes_checked": 9,
+    "privacy_hits": 0
+  },
+  "playwright_headless_chromium": {
+    "suite": "playwright_regression_320_390.py",
+    "status": "PASS",
+    "matrix_assertions": 25,
+    "widths_tested": [
+      320,
+      390,
+      768,
+      1280,
+      1440
+    ],
+    "views_tested": [
+      "home",
+      "inquiry",
+      "snack",
+      "works",
+      "mycelium"
+    ],
+    "console_errors": 0,
+    "works_table_a11y_scroll": "PASS",
+    "works_v5_vs_gate0016_filter_counts": {
+      "V5_ALL": 6,
+      "G16_ALL": 5
+    }
+  },
+  "limitations_disclosed": [
+    "Executed in local sandbox VM; did not mutate remote GitHub branches, PRs, or Vercel Production.",
+    "Private oceliu-core Draft PR #4 reconciliation requires authenticated GitHub repo access."
+  ]
+}
