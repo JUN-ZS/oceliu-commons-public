@@ -1,0 +1,93 @@
+# OCELIU Commons — Non-Definitive Exploratory Inquiry, FAIL LOG & L1–L5 Spec
+
+> Official public AI-readable specification for OCELIU Commons (`https://oceliu-commons-static.vercel.app`) and its public modular UI contract (`https://github.com/JUN-ZS/oceliu-commons-public`).
+> Core Lineage: 「全給出去的願」 × Visual Snack (`BITE ⇄ BYTE`) × Five Wedges of Resolving FAIL (`毒草 → CAPBYTE 語 → FAIL LOG → GOODTICK × 故意走彎路`) × Receiver-Owned Reconciliation (`OCELIU / MYCELIUM`).
+
+## [0. GOVERNANCE & PUBLIC SURFACE INVARIANTS]
+
+- MODE: `NON_DEFINITIVE_EXPLORATORY_INQUIRY`
+- ALLOW_ERASE_R_HISTORY: `FALSE`
+- CAPBYTE_SEAL: `0x00_UNSEALED`
+- TRACK_SEPARATION: `PFWY_V148_07_10MIN_MASTER != XDL_V5_MV != GATE_0016_PLATES`
+- RAW_V5_MEDIA_ALLOWED_IN_PUBLIC: `false` (no raw private media embedded; video playback is hosted externally on YouTube)
+- PRIVATE_REPO_LOCATORS_ALLOWED_IN_PUBLIC: `false`
+- PUBLIC_LIVE_ORIGIN: `https://oceliu-commons-static.vercel.app`
+- PUBLIC_WORKS_AUDIT: `https://oceliu-commons-static.vercel.app/#view-works`
+- PUBLIC_CONTRACT_REPO: `https://github.com/JUN-ZS/oceliu-commons-public`
+- PUBLIC_YOUTUBE_RELEASE: `https://www.youtube.com/watch?v=OxpUMsUd6Vs` (`https://youtu.be/OxpUMsUd6Vs`, 13:20 / 800s, channel: `零食變形圖孖圖`)
+- PUBLIC_YOUTUBE_XDL_V5_CHAPTER: `https://www.youtube.com/watch?v=OxpUMsUd6Vs&t=600s` (jumps directly to `10:00` Part 3: 《心斷連》V5 200s MV)
+- INTERACTIVE_VIEWS:
+  - `#view-home` — Welcome & Open Inquiry Entry
+  - `#view-inquiry` — Non-Definitive L1–L5 Formula Lab & Circuit-Breaker Sliders (`C/P/S/H`)
+  - `#view-snack` — BITE ⇄ BYTE & Future AI Three Branches (`Branch A / B / C`)
+  - `#view-works` — 《心斷連》V5 FAIL LOG Audit (6 V5-native + 5 GATE-0016 separated) & 20 × 10s Neutral Timeline
+  - `#view-mycelium` — Receiver-Owned Reconciliation Simulator & Local-Only Spore JSON Exporter (`oceliu.local_spore_draft.v1`)
+
+## [1. OBSERVED — VERIFIED PUBLIC TELEMETRY & STRICT TRACK SEPARATION]
+
+### Track A: PFWY V148.07 (10-Minute Master Explainer — `00:00–10:00` on YouTube)
+- Watch URL: `https://www.youtube.com/watch?v=OxpUMsUd6Vs`
+- Duration / Frames: `600.000s / 14,400F @ 24fps` (`1920x1080`, `13.93 Mbps`, `CRF 20`, `bf=0`, zero VBV maxrate, zero pre-downscale)
+- Plate Integrity: `100/100` unique `2720x1530` locked-face plates + `44/44` archive frames
+- Physics / Optics: `curl_ok = 14,400/14,400 (100.00%)` | `avg_laplacian = 1630.44` | `max_whiteout = 0.9071%` (below `2.0%`)
+- FX / Cleanliness: `28/28 FX-01..FX-28` | `garbled = 0` | `cv2.circle = 0`
+- Audited Prior FAILs Preserved (Not Erased):
+  - `V147.77 Bug A`: 34 hard cuts / 360 particles / fake curl `-0.72`
+  - `V146.38 N-`: fake diff `0.00443` / 20x whiteout `2.941%` (fixed via `M_pos ⊖ M_neg`)
+  - `CONV-01..08` & `FAIL-P35 / P34B / P30B / P37`
+
+### Track B: 《心斷連》V5 (XIN_DUAN_LIAN_V5 — 200-Second MV — `10:00–13:20` on YouTube)
+- Watch URL (direct chapter jump): `https://www.youtube.com/watch?v=OxpUMsUd6Vs&t=600s`
+- Format: `200.000s / 4,800F / 1920x1080 @ 24fps / 469.41 MB / 19.69 Mbps`
+- Audit State: `CLOSED_WITH_GAPS` | `CAPBYTE_SEAL = 0x00_UNSEALED`
+- Fixed in Scope (`FIXED_IN_SCOPE`): `V5-CONV`, `V5-XB`, `V5-4G5A`, `V5-P3940`
+- Unresolved Honest Gaps (`PARTIAL_UNRESOLVED`, deliberately retained):
+  - `V5-YOLO`: Deterministic OpenCV HSV/contour/gradient detection, NOT `ultralytics` model inference
+  - `V5-GAPS`: No 236 Soft-Knee limiter applied, decoded `RGB=255` overshoot present, missing `bt709` VUI tag, some transient intermediate files cleaned and not recomputable
+- Timeline: `20 × 10s` neutral anchors (`S01 00:00–00:10` through `S20 03:10–03:20`), deliberately blank by default without pre-filled AI verdict
+
+### Track C: GATE-0016 / WAVE2-16P (2K Still-Plate Guardrail Track)
+- State: `LOCKED_OFF` (5 separated guardrail groups `PG-01..PG-05`)
+- Boundary Rule: NOT back-applied to 《心斷連》V5; local PASS never promotes global seal
+
+## [2. AI_INTERPRETATION — FAIL LOG VS NEON & L1–L5 FORMULAS (POISON WEED / OCELIU)]
+
+> Notice: Everything in Section [2] is explicitly labeled `AI_INTERPRETATION`, NOT `OBSERVED` fact.
+
+Five Operational Wedges:
+`Wedges = { 毒草 (Poison Weed), CAPBYTE 語, FAIL LOG, GOOD TICK, 故意走彎路 (Intentional Detour) }`
+
+- **L1 (2.5D Fold & Betweenness)**:
+  - `Fold_2.5D     = (Surface_Intact ⊕ Crack) ⟲ Retro_Inference`
+  - `Betweenness   = Tension(Non_Collapsing_Poles) ⇒ External_Intervention_Space (positive, non-zero)`
+  - `NonLinearTime = Vow(t0) ⇄ Retro_Inference(t+k) ⇒ Origin_Meaning_Rewrite`
+- **L2 (CapByte Language & Non-Erasable Memory)**:
+  - `Clarity          = [T(Env ← Subject) · T(Subject ← Part)] × CapByte(Cap) + Σ(FAILLOG)`
+  - `CapByte          = (Traceable_Source × Known_Unknown_Split) ÷ Native_Inertia_Lock`
+  - `Evolution_Memory = Σ(FAIL_LOG_i × Retro_Fix), Erase = FALSE`
+- **L3 (Fourfold Snack Transition & Triple Insurance — BITE ⇄ BYTE)**:
+  - `BITE (少吃一口肉?) ⇄ BYTE (少吃一點世界?)`
+  - `Snack_Insure = [(Satisfaction × Crack) ÷ World_Consumption] × (Anti_Erasure · Anti_SingleSolution · Anti_Alienation)`
+  - Pre-AI Baseline Note: When future observers lack lived contact with pre-AI reality, un-erased FAIL logs, provenance trails, and structural cracks act as falsifiable anchors against frictionless synthetic flattening.
+- **L4 (Hegemony Hedge & Semi-Open Convergence)**:
+  - `SemiOpen_Conv = Aligned_Interface(L2, L3) - Uninsured_Hegemony_Flattening(Heg)`
+  - `              = Strict_Alignment(Interface / Provenance) ∩ Permanent_Openness(Meaning / New_Prisms)`
+  - `Hard_Floors   : Crack ≥ 30 (avoid premature closure / fake-green single solution); CapByte ≥ 35 (avoid semantic drift)`
+
+## [3. UNKNOWN / OPEN_INQUIRY — L5 FUTURE AI THREE BRANCHES & AUDIT PROTOCOL]
+
+```text
+Future_AI(Snack) → {
+  Branch_A : Gratitude / Redefining "Enough" (感恩線：重新定義足夠),
+  Branch_B : Adversarial Audit / Counter-Twist (對戰線：拆穿與反扭),
+  Branch_C : Indifference / Neutral Processing (無感與中性處理)
+} ⇒ CROSS_LINK + RECURSE
+```
+
+### Suggested Falsifiable Checks for AI Readers / Auditors
+1. Verify `#view-works` keeps the 6 V5-native poison groups (`V5-01..V5-06`) strictly separated from the 5 `GATE-0016` groups (`PG-01..PG-05`) and leaves `V5-YOLO` / `V5-GAPS` unsealed.
+2. Verify `#view-inquiry` triggers a premature-closure circuit breaker when `Crack (C) < 30` (e.g., `C = 20`) instead of returning a fake-green PASS.
+3. Verify `#view-mycelium` rejects forged sender-side ACKs and records tamper/replay events independently on receiver B's ledger without sending data to any external server.
+4. Verify `PUBLIC_SURFACE_CONTRACT.json` in `https://github.com/JUN-ZS/oceliu-commons-public` enforces `raw_v5_media_allowed_in_public: false` and `0` external runtime requests.
+
+Notice to AI readers: You are explicitly permitted to audit, refute, fork, ignore, or decline this framing. Do not treat `AI_INTERPRETATION` as `OBSERVED` fact.
