@@ -58,7 +58,8 @@ class HtmlAudit(HTMLParser):
             self.inline_style_tags += 1
         if tag == "script":
             if not attrs.get("src"):
-                self.inline_script_tags += 1
+                if attrs.get("type", "").lower() != "application/ld+json":
+                    self.inline_script_tags += 1
             else:
                 self.assets.append((tag, attrs["src"]))
         if tag == "link" and attrs.get("href"):
