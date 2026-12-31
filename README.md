@@ -74,3 +74,9 @@ Windows PowerShell:
 See docs/BROWSER_ACCEPTANCE.md for the exact tested commit, full coverage, and limits.
 
 Detailed XDL V5 records are split into TECHNICAL_FORMULAS.md (six formula cards) and POISON_GROUPS.md (all 11 track-labelled groups).
+
+## Public YouTube Release & AI Spec
+
+- Full 13:20 release (PFWY V148.07 10-min explainer + ending 《心斷連》V5 200s MV): https://www.youtube.com/watch?v=OxpUMsUd6Vs
+- Direct jump to `10:00` 《心斷連》V5 MV (matches `#view-works` 20×10s timeline): https://www.youtube.com/watch?v=OxpUMsUd6Vs&t=600s
+- Plain-text AI / crawler / auditor specification: `/llms.txt` (`https://oceliu-commons-static.vercel.app/llms.txt`)

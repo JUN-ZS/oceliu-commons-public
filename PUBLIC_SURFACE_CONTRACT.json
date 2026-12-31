@@ -6,14 +6,15 @@
   "release_authority_repo": "ACCESS_CONTROLLED_PRIVATE_RELEASE_AUTHORITY_ROLE",
   "entry_artifact": {
     "path": "index.html",
-    "sha256": "d9339e513df22c43f550b973f388637e9236a0a0a437695f2fdf8b97a9862edb",
-    "size_bytes": 61585,
+    "sha256": "834ab2d387e092aecd5537f3fe8e655887bb07c7585e4e91d54524f9a8cf0d03",
+    "size_bytes": 65762,
     "zero_cdn": true,
     "privacy_scrubbed": true,
     "generated_from_patch_input": "patch_input_artifact.sha256"
   },
   "modular_surface_paths": [
     "index.html",
+    "llms.txt",
     "assets/css/oceliu-commons.css",
     "assets/js/oceliu-commons.js",
     "assets/js/oceliu-data.js",
