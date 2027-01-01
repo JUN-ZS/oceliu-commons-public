@@ -6,8 +6,8 @@
   "release_authority_repo": "ACCESS_CONTROLLED_PRIVATE_RELEASE_AUTHORITY_ROLE",
   "entry_artifact": {
     "path": "index.html",
-    "sha256": "1fe73b419a3eecc936d46caec93c3484441b27e4f176b1c0aec0949297af19ec",
-    "size_bytes": 68019,
+    "sha256": "ac790613ef6edd894461231f82fcb12d19822d13aa7e6a46a77eefcf840ef968",
+    "size_bytes": 68013,
     "zero_cdn": true,
     "privacy_scrubbed": true,
     "generated_from_patch_input": "patch_input_artifact.sha256"
