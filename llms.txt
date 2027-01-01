@@ -12,7 +12,7 @@
 - RAW_V5_MEDIA_ALLOWED_IN_PUBLIC: `false` (no raw private media embedded; video playback is hosted externally on YouTube)
 - PRIVATE_REPO_LOCATORS_ALLOWED_IN_PUBLIC: `false`
 - PUBLIC_LIVE_ORIGIN: `https://oceliu-commons-static.vercel.app`
-- PUBLIC_WORKS_AUDIT: `https://oceliu-commons-static.vercel.app/#view-works`
+- PUBLIC_WORKS_AUDIT: `https://oceliu-commons-static.vercel.app/works`
 - PUBLIC_CONTRACT_REPO: `https://github.com/JUN-ZS/oceliu-commons-public`
 - PUBLIC_YOUTUBE_RELEASE: `https://www.youtube.com/watch?v=OxpUMsUd6Vs` (`https://youtu.be/OxpUMsUd6Vs`, 13:20 / 800s, channel: `零食變形圖孖圖`)
 - PUBLIC_YOUTUBE_XDL_V5_CHAPTER: `https://www.youtube.com/watch?v=OxpUMsUd6Vs&t=600s` (jumps directly to `10:00` Part 3: 《心斷連》V5 200s MV)
