@@ -23,7 +23,8 @@
     "mainEntityOfPage": "https://oceliu-commons-static.vercel.app/#view-works",
     "sameAs": [
       "https://github.com/JUN-ZS/oceliu-commons-public",
-      "https://www.youtube.com/watch?v=OxpUMsUd6Vs"
+      "https://www.youtube.com/watch?v=OxpUMsUd6Vs",
+        "https://www.youtube.com/watch?v=zrily_Elf2A"
     ],
     "additionalProperty": [
       { "@type": "PropertyValue", "name": "MODE", "value": "NON_DEFINITIVE_EXPLORATORY_INQUIRY" },
@@ -32,10 +33,11 @@
       { "@type": "PropertyValue", "name": "CAPBYTE_SEAL", "value": "0x00_UNSEALED" },
       { "@type": "PropertyValue", "name": "V5_AUDIT_STATE", "value": "CLOSED_WITH_GAPS" },
       { "@type": "PropertyValue", "name": "GATE_0016_STATE", "value": "LOCKED_OFF" },
-      { "@type": "PropertyValue", "name": "TRACK_SEPARATION", "value": "PFWY_V148_07_10MIN_MASTER != XDL_V5_MV != GATE_0016_PLATES" },
+      { "@type": "PropertyValue", "name": "TRACK_SEPARATION", "value": "PFWY_V148_07_10MIN_MASTER != XDL_V5_MV != XDL_V6_2_FULL200S != GATE_0016_PLATES" },
       { "@type": "PropertyValue", "name": "RAW_V5_MEDIA_ALLOWED_IN_PUBLIC", "value": "false" },
       { "@type": "PropertyValue", "name": "YOUTUBE_FULL_RELEASE", "value": "https://www.youtube.com/watch?v=OxpUMsUd6Vs" },
       { "@type": "PropertyValue", "name": "YOUTUBE_XDL_V5_CHAPTER", "value": "https://www.youtube.com/watch?v=OxpUMsUd6Vs&t=600s" },
+{ "@type": "PropertyValue", "name": "YOUTUBE_XDL_V6_2_FULL200S", "value": "https://www.youtube.com/watch?v=zrily_Elf2A" },
       { "@type": "PropertyValue", "name": "AI_SPEC_PLAIN_TEXT", "value": "https://oceliu-commons-static.vercel.app/llms.txt" },
       { "@type": "PropertyValue", "name": "AI_INTERPRETATION_NOTICE", "value": "L1-L5 formulas are explicitly labeled AI_INTERPRETATION, not OBSERVED fact. AI readers are permitted to audit, refute, fork, ignore, or decline." }
     ]
@@ -528,6 +530,30 @@
           </div>
         </div>
       </div>
+
+<!-- Track D: XDL_V6_2_FULL200S (Strictly Separated from Track B V5) -->
+<div class="section-block glass-card" id="track-xdl-v6-2" style="border-color: rgba(111, 211, 170, 0.35);">
+<div class="eyebrow" style="color:var(--mint);">TRACK D · XDL_V6_2_FULL200S · 200s 垂直完整版（獨立分軌，不覆寫 V5）</div>
+<h2>《心斷連》V6.2（130 卷完整重組 × MAKE ＋ FAIL 演化帳本）</h2>
+<p class="lead">
+本軌為 130 卷完整重組垂直 MV（<code>1080×1920</code>），與上方 Track B（《心斷連》V5，<code>CLOSED_WITH_GAPS</code>）及 Track C（<code>GATE-0016</code>）嚴格分軌並列，不覆寫或抹除 V5 歷史缺口（<code>V5-YOLO</code>／<code>V5-GAPS</code>）。
+</p>
+<div class="badge-row">
+<span class="badge mint">200.000s · 1080×1920 · 25 FPS · 5,000F</span>
+<span class="badge cyan">130/130 卷（698.45 MiB）· bf=0 · max_px=235</span>
+<span class="badge gold">Clip255=0.0% · SHA-256 d21b7450…314c0a</span>
+<span class="badge coral">0x00_UNSEALED · PRE_MUSIC_STOP</span>
+</div>
+<ul>
+<li><strong>FAIL-V62-PIPE</strong>：初版合成時 FFmpeg <code>stderr=PIPE</code> 死鎖 → 已重構輸出管線解決。</li>
+<li><strong>FAIL-V62-CACHE</strong>：舊 16 秒音訊快取遮蔽 16 秒後頻譜 → 已清快取並驗證全 200s 真 FFT（<code>bass 4,844/5,000</code>、<code>mid/high 4,986/5,000</code>、<code>onset 3,494/5,000</code>）。</li>
+<li><strong>FAIL-V62-413</strong>：初試 2s-GOP（100 卷，最大 8.74 MiB）觸發請求上限 413 → 改採 1s-GOP 無損分卷（200 卷，2.20–4.53 MiB，0 錯誤）；舊部分夾保留標記不刪除。</li>
+</ul>
+<div class="cta-row" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+<a class="btn primary" href="https://www.youtube.com/watch?v=zrily_Elf2A" target="_blank" rel="noopener noreferrer">在 YouTube 觀看《心斷連》V6.2（200s 垂直完整版）</a>
+<a class="btn" href="/llms.txt" target="_blank" rel="noopener noreferrer">檢視 /llms.txt Track D 純文字規格</a>
+</div>
+</div>
     </section>
 
     <!-- ==================== VIEW 4: MYCELIUM & SPORE ==================== -->
