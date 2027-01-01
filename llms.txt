@@ -8,7 +8,7 @@
 - MODE: `NON_DEFINITIVE_EXPLORATORY_INQUIRY`
 - ALLOW_ERASE_R_HISTORY: `FALSE`
 - CAPBYTE_SEAL: `0x00_UNSEALED`
-- TRACK_SEPARATION: `PFWY_V148_07_10MIN_MASTER != XDL_V5_MV != GATE_0016_PLATES`
+- TRACK_SEPARATION: `PFWY_V148_07_10MIN_MASTER != XDL_V5_MV != XDL_V6_2_FULL200S != GATE_0016_PLATES`
 - RAW_V5_MEDIA_ALLOWED_IN_PUBLIC: `false` (no raw private media embedded; video playback is hosted externally on YouTube)
 - PRIVATE_REPO_LOCATORS_ALLOWED_IN_PUBLIC: `false`
 - PUBLIC_LIVE_ORIGIN: `https://oceliu-commons-static.vercel.app`
@@ -16,6 +16,7 @@
 - PUBLIC_CONTRACT_REPO: `https://github.com/JUN-ZS/oceliu-commons-public`
 - PUBLIC_YOUTUBE_RELEASE: `https://www.youtube.com/watch?v=OxpUMsUd6Vs` (`https://youtu.be/OxpUMsUd6Vs`, 13:20 / 800s, channel: `零食變形圖孖圖`)
 - PUBLIC_YOUTUBE_XDL_V5_CHAPTER: `https://www.youtube.com/watch?v=OxpUMsUd6Vs&t=600s` (jumps directly to `10:00` Part 3: 《心斷連》V5 200s MV)
+- PUBLIC_YOUTUBE_XDL_V6_2_FULL200S: `https://www.youtube.com/watch?v=zrily_Elf2A` (`https://youtu.be/zrily_Elf2A`, 200s vertical 1080x1920 Track D full 130-part MV)
 - INTERACTIVE_VIEWS:
   - `#view-home` — Welcome & Open Inquiry Entry
   - `#view-inquiry` — Non-Definitive L1–L5 Formula Lab & Circuit-Breaker Sliders (`C/P/S/H`)
@@ -49,6 +50,22 @@
 ### Track C: GATE-0016 / WAVE2-16P (2K Still-Plate Guardrail Track)
 - State: `LOCKED_OFF` (5 separated guardrail groups `PG-01..PG-05`)
 - Boundary Rule: NOT back-applied to 《心斷連》V5; local PASS never promotes global seal
+
+### Track D: 《心斷連》V6.2 (`XDL_V6_2_FULL200S` — 200-Second Vertical 1080×1920 Full 130-Part MV)
+- Watch URL: `https://www.youtube.com/watch?v=zrily_Elf2A` (`https://youtu.be/zrily_Elf2A`, verified live `200s`, 5/5 chapters parsed; do NOT reuse `OxpUMsUd6Vs&t=600s`, which belongs to Track B `XDL_V5_MV`)
+- Source: `130/130` parts (`PART00–PART129`, `357.99 MiB`) losslessly concatenated (AAC `44.1kHz` stereo)
+- Format: `200.000s / 5,000F / 1080x1920 vertical @ 25/1 fps / 698.45 MiB (732,375,358 bytes)`
+- Integrity: `bf=0` | `decode_errors=0` | `max_px=235` (`HL-7` C1 Soft-Knee `≤ 236`) | `Clip255=0.0%`
+- SHA-256: `d21b74501cf25133cf0a04ec7edd3c943a3147dc493fbc20e96fc58d57314c0a`
+- Live 200s Audio FFT: `bass nonzero=4,844/5,000` | `mid/high=4,986/5,000` | `onset=3,494/5,000`
+- Lossless Split Archive: `200/200` `1s-GOP` segments (`2.20–4.53 MiB`, `698.71 MiB` total; private archive IDs intentionally omitted)
+- State: `CAPBYTE_SEAL = 0x00_UNSEALED` | `S8_STATUS = PRE_MUSIC_STOP` | `ALLOW_ERASE_R_HISTORY = FALSE`
+- Engine Architecture (MAKE): 58 Persona-5 HUD cards + dynamic title, `160px` differential-motion plasma lightning (Screen Blend + 4-frame trail), 16-layer live 3D FFT spectrum mountains, 8-move 2.5D battle with 3D rear-swap inversion, 12 ARPG dialogue cues (~51% duration), 5-act self-closing loop (`M11 × M16`).
+- Preserved FAIL LOG (NOT erased):
+  - `FAIL-V62-PIPE`: FFmpeg `stderr=PIPE` deadlock → fixed by redirecting stderr / removing blocking pipe
+  - `FAIL-V62-CACHE`: Stale 16s `tmp_audio_mono.wav` cache masked FFT after 16s → purged and re-verified full 200s
+  - `FAIL-V62-413`: Initial `2s-GOP` split (100 vols, max `8.74 MiB`) hit HTTP 413 → switched to uniform `1s-GOP` (200 vols, max `4.53 MiB`, 0 errors); partial old folder retained and marked `[PARTIAL_OLD_2S_413]`
+- Boundary Rule: Strictly separated from Track B (`XDL_V5_MV`, `CLOSED_WITH_GAPS`); V6.2 does NOT overwrite or erase V5's `V5-YOLO` / `V5-GAPS` history.
 
 ## [2. AI_INTERPRETATION — FAIL LOG VS NEON & L1–L5 FORMULAS (POISON WEED / OCELIU)]
 
